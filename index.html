@@ -1,1983 +1,2149 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>شركة جودي - للحوالات المالية والصرافة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --header-bg: #6b7278;
-            --footer-bg: #737a80;
-            --bg-light: #f4f6f8;
-            --card-white: #ffffff;
-            --text-red: #e62e2d;
-            --text-green: #2b8a3e;
-            --text-dark: #2c3e50;
-            --text-muted: #6c757d;
-            --green-btn: #5ca46c;
-            --border-color: #e0e4e8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d5dce2' stroke-width='1.2' opacity='0.55'%3E%3Crect x='15' y='20' width='36' height='20' rx='3' transform='rotate(-15 33 30)'/%3E%3Ccircle cx='33' cy='30' r='4'/%3E%3Ccircle cx='85' cy='30' r='10'/%3E%3Ctext x='81' y='34' font-size='11' fill='%23d5dce2' stroke='none'%3E$%3C/text%3E%3Crect x='65' y='75' width='36' height='20' rx='3' transform='rotate(12 83 85)'/%3E%3Ccircle cx='83' cy='85' r='4'/%3E%3Ccircle cx='28' cy='88' r='9'/%3E%3C/g%3E%3C/svg%3E");
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding-bottom: 85px;
-            overflow-x: hidden;
-        }
-
-        .login-screen {
-            position: fixed;
-            inset: 0;
-            background-color: #f4f7f9;
-            background-image: url("data:image/svg+xml,%3Csvg width='140' height='120' viewBox='0 0 140 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%238fb5c9' stroke-width='0.9' fill='none' opacity='0.45'%3E%3Cpolygon points='35,10 70,30 70,70 35,90 0,70 0,30'/%3E%3Cpolygon points='105,10 140,30 140,70 105,90 70,70 70,30'/%3E%3Cline x1='35' y1='90' x2='35' y2='120'/%3E%3Cline x1='105' y1='90' x2='105' y2='120'/%3E%3C/g%3E%3Cg fill='%23236288' opacity='0.65'%3E%3Ccircle cx='35' cy='10' r='3'/%3E%3Ccircle cx='70' cy='30' r='2.5'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3Ccircle cx='35' cy='90' r='2.5'/%3E%3Ccircle cx='105' cy='10' r='2.5'/%3E%3Ccircle cx='105' cy='90' r='3'/%3E%3C/g%3E%3C/svg%3E");
-            z-index: 5000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .login-box {
-            background: rgba(255, 255, 255, 0.93);
-            backdrop-filter: blur(4px);
-            width: 100%;
-            max-width: 390px;
-            border-radius: 4px;
-            border-top: 5px solid #2e7d32;
-            padding: 28px 22px 34px;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
-            text-align: center;
-            position: relative;
-        }
-
-        .judi-emblem-wrap {
-            width: 190px;
-            margin: 0 auto 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .login-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 18px;
-        }
-
-        .login-error {
-            background: #ffe3e3;
-            color: #c92a2a;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 8px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            display: none;
-        }
-
-        .login-input-group {
-            position: relative;
-            margin-bottom: 14px;
-        }
-
-        .login-input {
-            width: 100%;
-            height: 44px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            padding: 8px 14px 8px 40px;
-            font-size: 14px;
-            color: #111827;
-            background-color: #ffffff;
-            outline: none;
-            text-align: right;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .login-input::placeholder {
-            color: #9ca3af;
-            font-weight: 600;
-        }
-
-        .login-input:focus {
-            border-color: #93c5fd;
-            box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
-        }
-
-        .login-input-icon {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 14px;
-            pointer-events: none;
-        }
-
-        .btn-login-black {
-            width: 100%;
-            height: 44px;
-            background-color: #000000;
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            margin-top: 16px;
-            transition: opacity 0.2s, transform 0.1s;
-        }
-
-        .btn-login-black:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-
-        .top-header {
-            background-color: var(--header-bg);
-            color: #fff;
-            height: 54px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 14px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-        }
-
-        .brand-section {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .dots-icon {
-            font-size: 18px;
-            letter-spacing: 2px;
-            opacity: 0.9;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo-badge {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #f5d061, #8a641c);
-            border: 1.5px solid #ffd700;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 8px;
-            font-weight: 800;
-            color: #fff;
-            text-shadow: 0 1px 2px #000;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .brand-name {
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 16px;
-        }
-
-        .header-actions i {
-            cursor: pointer;
-            opacity: 0.92;
-            transition: transform 0.2s;
-        }
-
-        .sub-nav-bar {
-            background-color: #63696e;
-            color: #f1f3f5;
-            padding: 6px 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            white-space: nowrap;
-            font-size: 11px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .sub-nav-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .company-pill {
-            background-color: #3d7a47;
-            color: #fff;
-            padding: 3px 10px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 11px;
-            flex-shrink: 0;
-        }
-
-        .sub-nav-item {
-            color: #e9ecef;
-            text-decoration: none;
-            padding: 2px 5px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-        }
-
-        .sub-nav-sep {
-            color: rgba(255,255,255,0.3);
-        }
-
-        .left-floating-bar {
-            position: fixed;
-            left: 0;
-            top: 135px;
-            background: #ffffff;
-            border-radius: 0 10px 10px 0;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.12);
-            display: flex;
-            flex-direction: column;
-            padding: 6px 4px;
-            gap: 12px;
-            z-index: 900;
-            border: 1px solid #e2e6ea;
-            border-left: none;
-        }
-
-        .left-float-btn {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #555e68;
-            font-size: 15px;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 12px 14px;
-        }
-
-        .balances-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            margin-bottom: 18px;
-        }
-
-        .balance-card {
-            background: var(--card-white);
-            border-radius: 10px;
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            border: 1px solid rgba(0,0,0,0.04);
-        }
-
-        .balance-info {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .balance-amount {
-            color: var(--text-red);
-            font-size: 20px;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        .balance-label {
-            color: var(--text-red);
-            font-size: 13px;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-
-        .balance-card.is-for-you .balance-amount,
-        .balance-card.is-for-you .balance-label {
-            color: var(--text-green);
-        }
-
-        .currency-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
-            flex-shrink: 0;
-            background: #f8f9fa;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .service-card {
-            background: var(--card-white);
-            border-radius: 12px;
-            padding: 10px 4px 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            border: 1px solid rgba(0,0,0,0.03);
-        }
-
-        .service-card:active {
-            transform: scale(0.95);
-        }
-
-        .service-icon-box {
-            width: 54px;
-            height: 54px;
-            border-radius: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-size: 24px;
-            margin-bottom: 6px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.12);
-            position: relative;
-        }
-
-        .service-title {
-            font-size: 11px;
-            font-weight: 700;
-            color: #495057;
-            line-height: 1.25;
-            white-space: nowrap;
-        }
-
-        .bg-navy { background: linear-gradient(145deg, #103c63, #092540); }
-        .bg-syria { background: linear-gradient(145deg, #2b9348, #1b6ca8); overflow: hidden; }
-        .bg-globe { background: linear-gradient(145deg, #2196f3, #1565c0); }
-        .bg-purple { background: linear-gradient(145deg, #a838d6, #7b1fa2); }
-        .bg-teal { background: linear-gradient(145deg, #26a69a, #00796b); }
-        .bg-blue { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
-        .bg-orange { background: linear-gradient(145deg, #f05a28, #d84315); }
-        .bg-gold { background: linear-gradient(145deg, #a6892c, #7c6318); }
-        .bg-crimson { background: linear-gradient(145deg, #e11d48, #be123c); }
-        .bg-green { background: linear-gradient(145deg, #22c55e, #15803d); }
-        .bg-emerald { background: linear-gradient(145deg, #10b981, #047857); }
-
-        .syria-map-badge {
-            width: 42px;
-            height: 36px;
-            background: linear-gradient(to bottom, #007a3d 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%);
-            clip-path: polygon(25% 5%, 88% 12%, 95% 35%, 65% 75%, 35% 95%, 12% 72%, 15% 35%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .syria-star {
-            color: #ce1126;
-            font-size: 7px;
-            line-height: 1;
-        }
-
-        .welcome-toast {
-            position: fixed;
-            bottom: 68px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.96);
-            padding: 6px 18px;
-            border-radius: 8px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.14);
-            font-size: 13px;
-            font-weight: 700;
-            color: #212529;
-            white-space: nowrap;
-            z-index: 950;
-            border: 1px solid #e9ecef;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background-color: var(--footer-bg);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            z-index: 1000;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.16);
-        }
-
-        .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #e9ecef;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 600;
-            gap: 4px;
-            cursor: pointer;
-            height: 100%;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .nav-item i {
-            font-size: 18px;
-        }
-
-        .nav-item.active {
-            color: #ffffff;
-            background-color: rgba(255,255,255,0.12);
-        }
-
-        .form-card {
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 10px;
-            padding: 16px 14px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            border: 1px solid #e2e6ea;
-        }
-
-        .form-group {
-            margin-bottom: 11px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            color: #343a40;
-            margin-bottom: 4px;
-            text-align: right;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .form-control {
-            width: 100%;
-            height: 38px;
-            border: 1px solid #ced4da;
-            border-radius: 5px;
-            padding: 6px 12px;
-            font-size: 13px;
-            color: #212529;
-            background-color: #ffffff;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .form-control:focus {
-            border-color: #5ca46c;
-            box-shadow: 0 0 0 2px rgba(92, 164, 108, 0.15);
-        }
-
-        .form-control[readonly] {
-            background-color: #e9ecef;
-            color: #495057;
-            cursor: not-allowed;
-        }
-
-        .input-icon-right {
-            position: absolute;
-            right: 10px;
-            color: #6c757d;
-            font-size: 12px;
-            pointer-events: none;
-        }
-
-        .has-icon {
-            padding-right: 30px;
-        }
-
-        .copy-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            margin-top: 6px;
-            margin-bottom: 12px;
-        }
-
-        .copy-btn {
-            background: none;
-            border: none;
-            color: #495057;
-            font-size: 13px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-
-        .submit-row {
-            display: flex;
-            justify-content: center;
-            margin-top: 6px;
-        }
-
-        .btn-send {
-            background-color: var(--green-btn);
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 9px 28px;
-            font-size: 14px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(92, 164, 108, 0.35);
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .page-view {
-            display: none;
-        }
-        .page-view.active {
-            display: block;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: 3000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .modal-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 445px;
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
-        }
-
-        .modal-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: #2c3e50;
-        }
-
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 18px;
-            color: #6c757d;
-            cursor: pointer;
-        }
-
-        .sync-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .balance-edit-row {
-            display: grid;
-            grid-template-columns: 1fr 92px 34px 34px;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .adj-btn {
-            height: 38px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 800;
-            color: #fff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .adj-plus {
-            background-color: #2b8a3e;
-        }
-
-        .adj-minus {
-            background-color: #c92a2a;
-        }
-
-        .client-list-box {
-            margin-top: 16px;
-            border-top: 1px solid #e9ecef;
-            padding-top: 12px;
-        }
-
-        .client-item {
-            background: #f8f9fa;
-            border: 1px solid #e2e6ea;
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-        }
-
-        .client-actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn-mini {
-            border: none;
-            border-radius: 4px;
-            padding: 4px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            color: #fff;
-        }
-
-        .receipt-modal-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-            max-height: 94vh;
-            overflow-y: auto;
-        }
-
-        .receipt-banner {
-            background: linear-gradient(135deg, #1b7a3d 0%, #24964c 55%, #166534 100%);
-            color: #ffffff;
-            padding: 16px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            border-bottom: 3px solid #eab308;
-        }
-
-        .receipt-brand-title {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-        }
-
-        .receipt-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12.5px;
-        }
-
-        .receipt-table tr {
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .receipt-table td {
-            padding: 8px 10px;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .receipt-label {
-            font-weight: 700;
-            color: #374151;
-            background: #f9fafb;
-            width: 32%;
-            border-left: 1px solid #e5e7eb;
-        }
-
-        .receipt-val {
-            font-weight: 700;
-            color: #111827;
-            width: 68%;
-        }
-
-        .receipt-code-blue {
-            color: #1d4ed8;
-            font-weight: 800;
-            direction: ltr;
-            display: inline-block;
-        }
-
-        .receipt-pin-red {
-            color: #dc2626;
-            font-weight: 800;
-        }
-
-        .receipt-amount-green {
-            color: #15803d;
-            font-weight: 800;
-            font-size: 13.5px;
-        }
-
-        .receipt-address-box {
-            padding: 10px 12px;
-            text-align: center;
-            background: #ffffff;
-        }
-
-        .receipt-address-heading {
-            font-weight: 800;
-            font-size: 12.5px;
-            color: #1f2937;
-            margin-bottom: 6px;
-        }
-
-        .receipt-address-text {
-            font-size: 11.5px;
-            font-weight: 600;
-            color: #374151;
-            line-height: 1.55;
-            word-break: break-word;
-        }
-
-        .receipt-actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding: 12px;
-            background: #f3f4f6;
-        }
-
-        .receipt-btn {
-            border: none;
-            border-radius: 5px;
-            padding: 9px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .alert-modal {
-            position: fixed;
-            top: 70px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #2b8a3e;
-            color: #fff;
-            padding: 12px 22px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-            z-index: 4000;
-            display: none;
-            max-width: 92%;
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        .alert-modal.is-error {
-            background: #c92a2a;
-        }
-
-        body.dark-mode {
-            background-color: #181a1b;
-            color: #e8e6e3;
-        }
-        body.dark-mode .balance-card,
-        body.dark-mode .service-card,
-        body.dark-mode .form-card,
-        body.dark-mode .left-floating-bar,
-        body.dark-mode .modal-card,
-        body.dark-mode .receipt-modal-card {
-            background-color: #242729;
-            border-color: #343a40;
-            color: #f8f9fa;
-        }
-        body.dark-mode .service-title,
-        body.dark-mode .form-label,
-        body.dark-mode .modal-title,
-        body.dark-mode .receipt-val,
-        body.dark-mode .receipt-address-heading,
-        body.dark-mode .receipt-address-text {
-            color: #dee2e6;
-        }
-        body.dark-mode .receipt-label,
-        body.dark-mode .receipt-address-box {
-            background-color: #1d2021;
-            border-color: #343a40;
-        }
-        body.dark-mode .form-control {
-            background-color: #1d2021;
-            border-color: #495057;
-            color: #f8f9fa;
-        }
-        body.dark-mode .client-item {
-            background-color: #1d2021;
-            border-color: #343a40;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شركة جودي للحوالات المالية | JUDI MONEY TRANSFER COMPANY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #0b2e3b;
+      --primary-green: #149647;
+      --header-bg: #103240;
+      --nav-bg: #1c2224;
+      --card-glass: rgba(255, 255, 255, 0.72);
+      --text-dark: #1b2a32;
+      --accent-gold: #d4af37;
+    }
+
+    body.dark-mode {
+      --card-glass: rgba(20, 32, 38, 0.85);
+      --text-dark: #f0f4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #5da7df 0%, #99cbe8 48%, #e4b626 55%, #846910 100%);
+      background-image:
+        linear-gradient(180deg, rgba(61, 146, 214, 0.65) 0%, rgba(164, 212, 240, 0.45) 52%, rgba(255, 214, 51, 0.25) 60%, rgba(20, 45, 18, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1080&q=80');
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      padding-top: 56px;
+      padding-bottom: 72px;
+      overflow-x: hidden;
+    }
+
+    /* ================= LOGIN OVERLAY ================= */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #0b2e3b 0%, #145369 50%, #0d3b26 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      color: #16242c;
+    }
+
+    .brand-logo-lg {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand-ys {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #f3d266 0%, #c8961e 50%, #8b6508 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-sub {
+      background: #0b2e3b;
+      color: #f3d266;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+
+    .login-box h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: #0b2e3b;
+    }
+
+    .login-box p {
+      font-size: 13px;
+      color: #5b6d77;
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #243b47;
+    }
+
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd7df;
+      font-size: 15px;
+      background: #fff;
+      color: #15252e;
+      outline: none;
+    }
+
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      border-color: var(--primary-green);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16a34a, #0f7636);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(20, 150, 71, 0.35);
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--header-bg);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-dots-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+
+    .header-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .header-logo .ys-mini {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 0.95;
+      background: linear-gradient(135deg, #ffe27a, #c7921e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-logo span {
+      font-size: 7px;
+      color: #f3d266;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .header-left-icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* ================= RIGHT DROPDOWN MENU (•••) ================= */
+    .dropdown-menu {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      width: 225px;
+      background: rgba(72, 84, 89, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      z-index: 1200;
+      display: none;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .dropdown-menu.open { display: block; }
+
+    .dropdown-item {
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .dropdown-sub {
+      background: rgba(35, 45, 50, 0.95);
+      display: none;
+    }
+
+    .dropdown-sub.open { display: block; }
+
+    .dropdown-sub div {
+      padding: 10px 24px;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+
+    /* ================= LEFT FLOATING DOCK & SLIDE-IN ADDRESS CARD ================= */
+    .left-dock {
+      position: fixed;
+      left: 0;
+      top: 95px;
+      z-index: 1150;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dock-tab {
+      width: 34px;
+      height: 40px;
+      background: rgba(38, 50, 56, 0.88);
+      color: #fff;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: none;
+      font-size: 17px;
+    }
+
+    .address-drawer {
+      position: fixed;
+      top: 95px;
+      left: 0;
+      width: 285px;
+      max-width: 82vw;
+      background: rgba(235, 245, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 0 14px 14px 0;
+      box-shadow: 6px 8px 25px rgba(0, 0, 0, 0.35);
+      padding: 16px 14px;
+      z-index: 1140;
+      transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: #11222b;
+    }
+
+    .address-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0d3b26;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .drawer-address-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    .drawer-box-no {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0b2e3b;
+      padding: 6px 0 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      margin-bottom: 10px;
+    }
+
+    .drawer-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    /* ================= MAIN CONTAINER & VIEWS ================= */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 14px 20px;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* ================= HOME BALANCES ================= */
+    .balance-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .balance-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .flag-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .balance-info {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .balance-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #14803c;
+      line-height: 1.15;
+    }
+
+    .balance-amount.negative {
+      color: #c81e1e;
+    }
+
+    .balance-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #15803d;
+      direction: rtl;
+    }
+
+    .balance-label.negative {
+      color: #c81e1e;
+    }
+
+    /* ================= SERVICE GRID (9 ICONS) ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 8px;
+      margin-top: 8px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 14px;
+      padding: 8px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .service-card:active { transform: scale(0.95); }
+
+    .service-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 26px;
+      margin-bottom: 5px;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .bg-navy { background: linear-gradient(145deg, #102a43, #071929); }
+    .bg-syria { background: linear-gradient(180deg, #007a3d 33%, #ffffff 33%, #ffffff 66%, #000000 66%); color: #ce1126; }
+    .bg-blue-globe { background: linear-gradient(145deg, #2b6cb0, #1a365d); }
+    .bg-purple { background: linear-gradient(145deg, #802990, #551461); }
+    .bg-teal { background: linear-gradient(145deg, #38b2ac, #234e52); }
+    .bg-royal { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+    .bg-coral { background: linear-gradient(145deg, #f05252, #c81e1e); }
+    .bg-emerald { background: linear-gradient(145deg, #10b981, #047857); }
+    .bg-gold { background: linear-gradient(145deg, #e5c158, #b78a1d); }
+
+    .service-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e293b;
+      text-align: center;
+      line-height: 1.2;
+      background: #f1f5f9;
+      width: 100%;
+      padding: 3px 2px;
+      border-radius: 6px;
+    }
+
+    /* ================= ANNOUNCEMENT BANNER ================= */
+    .announcement-bar {
+      margin-top: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #16242c;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* ================= SUB-PAGES STYLING ================= */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      margin-bottom: 14px;
+    }
+
+    .page-heading {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #16242c;
+      margin-bottom: 12px;
+    }
+
+    .form-row-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-row-inline label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e293b;
+      min-width: 95px;
+    }
+
+    .form-row-inline select, .form-row-inline input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .btn-green-full {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #149647;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-sky-full {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #67c3df;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ================= TABLES (RATES, TRANSFERS, STATEMENT) ================= */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .styled-table thead {
+      background: #149647;
+      color: #fff;
+    }
+
+    .styled-table th {
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .styled-table td {
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    .rate-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+    }
+
+    /* ================= SANAD QAS STOPPED BANNER ================= */
+    .stopped-box {
+      background: rgba(215, 235, 247, 0.85);
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .stopped-text {
+      color: #dc2626;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .stopped-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 5px solid #dc2626;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .stopped-icon::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      background: #dc2626;
+      transform: rotate(-45deg);
+    }
+
+    /* ================= BOTTOM NAVIGATION BAR ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--nav-bg);
+      border-top: 3px solid var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      gap: 3px;
+      padding: 4px 0;
+    }
+
+    .nav-item.active {
+      color: #4ade80;
+    }
+
+    .nav-item span.nav-ico {
+      font-size: 19px;
+      border: 1.5px solid currentColor;
+      border-radius: 6px;
+      width: 28px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MODALS (RECEIPT, ALERT, ADMIN) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      color: #16242c;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .receipt-box {
+      border: 2px solid #0b2e3b;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fdfdfd;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border: none;
+      border-radius: 8px;
+      background: #e2e8f0;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: #0b2e3b;
+      color: #f3d266;
+    }
+
+    .badge-status {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-delivered { background: #dcfce7; color: #166534; }
+    .st-deleted { background: #fee2e2; color: #991b1b; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div id="toastAlert" class="alert-modal"></div>
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <div class="brand-logo-lg">
+        <div class="brand-ys">YS</div>
+        <div class="brand-sub">شركة جودي للحوالات المالية</div>
+      </div>
+      <h2>تسجيل الدخول للنظام</h2>
+      <p>أدخل اسم المستخدم وكلمة المرور للمتابعة</p>
+      <div class="input-group">
+        <label>اسم المستخدم</label>
+        <input type="text" id="loginUser" placeholder="أدخل اسم المستخدم" autocomplete="username" />
+      </div>
+      <div class="input-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <div id="loginError" style="color:#dc2626; font-size:13px; font-weight:700; margin-bottom:10px; display:none;"></div>
+      <button class="btn-primary" onclick="handleLogin()">دخول</button>
+    </div>
+  </div>
 
-    <!-- نافذة إشعار الحوالة بعد الإرسال -->
-    <div id="receiptModal" class="modal-overlay">
-        <div class="receipt-modal-card">
-            <div class="receipt-banner">
-                <div class="logo-badge" style="width:44px; height:44px; font-size:9px;">
-                    <span>JUDI</span>
-                </div>
-                <span class="receipt-brand-title">شركة جودي</span>
-            </div>
-
-            <table class="receipt-table">
-                <tr>
-                    <td class="receipt-label">المصدر</td>
-                    <td class="receipt-val" id="recSource">-</td>
-                    <td class="receipt-label">الوجهة</td>
-                    <td class="receipt-val" id="recDestination">-</td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">التاريخ</td>
-                    <td class="receipt-val" colspan="3" id="recDate" style="direction:ltr;">-</td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">رقم الاشعار</td>
-                    <td class="receipt-val" colspan="3"><span class="receipt-code-blue" id="recNoticeNo">-</span></td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">الرقم السري</td>
-                    <td class="receipt-val" colspan="3"><span class="receipt-pin-red" id="recSecretPin">-</span></td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">المستفيد</td>
-                    <td class="receipt-val" colspan="3" id="recBeneficiary">-</td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">الجوال</td>
-                    <td class="receipt-val" colspan="3" id="recPhone">-</td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">المبلغ رقما</td>
-                    <td class="receipt-val" colspan="3"><span class="receipt-amount-green" id="recAmountNum">-</span></td>
-                </tr>
-                <tr>
-                    <td class="receipt-label">المبلغ كتابة</td>
-                    <td class="receipt-val" colspan="3"><span class="receipt-amount-green" id="recAmountWords">-</span></td>
-                </tr>
-            </table>
-
-            <div class="receipt-address-box">
-                <div class="receipt-address-heading">عنوان التسليم :</div>
-                <div class="receipt-address-text" id="recAddressDetails">-</div>
-            </div>
-
-            <div class="receipt-actions-grid">
-                <button type="button" class="receipt-btn" style="background:#38bdf8;" onclick="shareReceipt()">
-                    <span>مشاركة</span>
-                    <i class="fa-solid fa-share-nodes"></i>
-                </button>
-                <button type="button" class="receipt-btn" style="background:#9ca3af;" onclick="closeReceiptModal()">
-                    <span>اغلاق</span>
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <button type="button" class="receipt-btn" style="background:#38bdf8;" onclick="copyReceiptInfo()">
-                    <span>نسخ المعلومات</span>
-                    <i class="fa-regular fa-copy"></i>
-                </button>
-                <button type="button" class="receipt-btn" style="background:#38bdf8;" onclick="copyReceiptInfo()">
-                    <span>حفظ كصورة</span>
-                    <i class="fa-solid fa-download"></i>
-                </button>
-            </div>
-        </div>
+  <!-- ================= TOP HEADER ================= -->
+  <header class="top-header">
+    <div class="header-right">
+      <button class="menu-dots-btn" onclick="toggleDropdownMenu()" title="القائمة">•••</button>
+      <div class="header-logo" onclick="switchView('home')">
+        <div class="ys-mini">YS</div>
+        <span>شركة جودي للحوالات المالية</span>
+      </div>
     </div>
 
-    <!-- شاشة تسجيل الدخول -->
-    <div id="loginScreen" class="login-screen">
-        <div class="login-box">
-            <div class="judi-emblem-wrap">
-                <svg viewBox="0 0 240 165" width="185" height="128" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f3d27a"/>
-                            <stop offset="50%" stop-color="#c69336"/>
-                            <stop offset="100%" stop-color="#8b621b"/>
-                        </linearGradient>
-                        <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#1b3b5c"/>
-                            <stop offset="100%" stop-color="#0b1e33"/>
-                        </linearGradient>
-                        <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#4b5563"/>
-                            <stop offset="60%" stop-color="#374151"/>
-                            <stop offset="100%" stop-color="#4d6b3c"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 135 16 A 52 52 0 1 0 92 106 A 47 47 0 1 1 135 16 Z" fill="url(#goldGrad)"/>
-                    <circle cx="144" cy="36" r="11" fill="#f5b041" opacity="0.85"/>
-                    <polygon points="62,92 108,24 156,92" fill="url(#mountainGrad)"/>
-                    <polygon points="108,24 126,52 114,56 108,44 98,55 91,48" fill="#e5e7eb" opacity="0.75"/>
-                    <polygon points="82,92 128,42 168,92" fill="#4f6d3a" opacity="0.7"/>
-                    <path d="M 82 82 L 136 82 L 128 97 L 90 97 Z" fill="#6e3b18" stroke="#d4a359" stroke-width="1.2"/>
-                    <rect x="94" y="75" width="30" height="7" rx="1.5" fill="#8c4e24"/>
-                    <line x1="86" y1="87" x2="132" y2="87" stroke="#d4a359" stroke-width="1"/>
-                    <circle cx="158" cy="76" r="16" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="1.5"/>
-                    <path d="M 150 68 Q 158 64 164 72 Q 160 80 152 82 Z" fill="#d4a359" opacity="0.65"/>
-                    <path d="M 140 66 A 20 20 0 0 1 174 64" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
-                    <polygon points="174,64 170,59 177,60" fill="url(#goldGrad)"/>
-                    <path d="M 176 86 A 20 20 0 0 1 142 88" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
-                    <polygon points="142,88 146,93 139,92" fill="url(#goldGrad)"/>
-                    <path d="M 48 104 Q 95 93 140 100 Q 175 105 195 96 Q 165 110 125 104 Q 85 98 48 104 Z" fill="url(#goldGrad)"/>
-                    <text x="58" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)" letter-spacing="4">J U</text>
-                    <text x="128" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#navyGrad)" letter-spacing="4">D</text>
-                    <text x="167" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)">I</text>
-                </svg>
-            </div>
+    <div class="header-left-icons">
+      <button id="adminGearBtn" class="icon-btn" style="display:none; color:#f3d266;" onclick="openAdminPanel()" title="لوحة تحكم المدير">⚙️</button>
+      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">⏻</button>
+      <button class="icon-btn" onclick="syncFromFirebase(true)" title="تحديث البيانات">↻</button>
+      <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الليلي">☾</button>
+      <button class="icon-btn" onclick="switchView('statement')" title="كشف حساب سريع">⏱</button>
+    </div>
+  </header>
 
-            <h2 class="login-title">مرحبا بكم في شركة جودي</h2>
-
-            <div id="loginError" class="login-error">اسم المستخدم أو كلمة السر غير صحيحة</div>
-
-            <form onsubmit="handleLogin(event)">
-                <div class="login-input-group">
-                    <input type="text" id="loginUsername" class="login-input" placeholder="اسم المستخدم" autocomplete="off" required>
-                    <i class="fa-solid fa-user login-input-icon"></i>
-                </div>
-
-                <div class="login-input-group">
-                    <input type="password" inputmode="numeric" id="loginPassword" class="login-input" placeholder="كلمة السر" required>
-                    <i class="fa-solid fa-lock login-input-icon"></i>
-                </div>
-
-                <button type="submit" id="loginSubmitBtn" class="btn-login-black">
-                    <span>تسجيل الدخول</span>
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                </button>
-            </form>
-        </div>
+  <!-- ================= RIGHT DROPDOWN MENU (•••) ================= -->
+  <div id="dropdownMenu" class="dropdown-menu">
+    <div class="dropdown-item" onclick="switchView('home'); closeDropdownMenu();">
+      <span>🏠 الصفحة الرئيسية</span>
+    </div>
+    <div class="dropdown-item" onclick="toggleSubMenu('subOutgoing')">
+      <span>↻ الصادر ▾</span>
+    </div>
+    <div id="subOutgoing" class="dropdown-sub">
+      <div onclick="switchView('sendTransfer'); closeDropdownMenu();">إرسال حوالة جديدة</div>
+      <div onclick="switchView('outgoingTransfers'); closeDropdownMenu();">سجل الحوالات الصادرة</div>
     </div>
 
-    <!-- لوحة تحكم المدير: إضافة عميل + إضافة/إنقاص/تعديل رصيد -->
-    <div id="adminModal" class="modal-overlay">
-        <div class="modal-card">
-            <div class="modal-header">
-                <span class="modal-title"><i class="fa-solid fa-users-gear"></i> إدارة العملاء والأرصدة (المدير)</span>
-                <button class="close-modal" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-
-            <div id="syncStatusBanner" class="sync-badge"></div>
-
-            <div style="background:#f1f3f5; padding:8px 10px; border-radius:7px; margin-bottom:10px; font-size:11px; display:flex; align-items:center; gap:8px;">
-                <span style="font-weight:700;">مقدار الإضافة/الإنقاص السريع (+ / -):</span>
-                <input type="number" step="any" id="quickStepAmount" class="form-control" value="10" style="width:90px; height:30px; padding:2px 8px;">
-            </div>
-
-            <form id="clientForm" onsubmit="saveClientAccount(event)">
-                <input type="hidden" id="editingUsername" value="">
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-                    <div>
-                        <label class="form-label">اسم المستخدم للعميل</label>
-                        <input type="text" id="clientUser" class="form-control" placeholder="اسم العميل" required>
-                    </div>
-                    <div>
-                        <label class="form-label">كلمة السر (أرقام)</label>
-                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 1234" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">رصيد الليرة التركية</label>
-                    <div class="balance-edit-row">
-                        <input type="number" step="any" id="editTryAmount" class="form-control" value="0" required>
-                        <select id="editTryType" class="form-control">
-                            <option value="عليكم">عليكم</option>
-                            <option value="لكم">لكم</option>
-                        </select>
-                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editTryAmount', 1)">+</button>
-                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editTryAmount', -1)">-</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">رصيد الدولار ($)</label>
-                    <div class="balance-edit-row">
-                        <input type="number" step="any" id="editUsdAmount" class="form-control" value="0" required>
-                        <select id="editUsdType" class="form-control">
-                            <option value="عليكم">عليكم</option>
-                            <option value="لكم">لكم</option>
-                        </select>
-                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editUsdAmount', 1)">+</button>
-                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editUsdAmount', -1)">-</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">رصيد اليورو (€)</label>
-                    <div class="balance-edit-row">
-                        <input type="number" step="any" id="editEurAmount" class="form-control" value="0" required>
-                        <select id="editEurType" class="form-control">
-                            <option value="عليكم">عليكم</option>
-                            <option value="لكم">لكم</option>
-                        </select>
-                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editEurAmount', 1)">+</button>
-                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editEurAmount', -1)">-</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">رصيد المقوم</label>
-                    <div class="balance-edit-row">
-                        <input type="number" step="any" id="editMqAmount" class="form-control" value="0" required>
-                        <select id="editMqType" class="form-control">
-                            <option value="عليكم">عليكم</option>
-                            <option value="لكم">لكم</option>
-                        </select>
-                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editMqAmount', 1)">+</button>
-                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editMqAmount', -1)">-</button>
-                    </div>
-                </div>
-
-                <div style="display: flex; gap: 8px; margin-top: 12px;">
-                    <button type="submit" class="btn-send" style="flex: 1;" id="saveClientBtn">
-                        <span>حفظ العميل والرصيد</span>
-                        <i class="fa-solid fa-check"></i>
-                    </button>
-                    <button type="button" class="btn-send" style="background: #6c757d; padding: 9px 14px;" onclick="resetClientForm()">
-                        جديد
-                    </button>
-                </div>
-            </form>
-
-            <div class="client-list-box">
-                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون في قاعدة البيانات:</label>
-                <div id="clientsListContainer"></div>
-            </div>
-        </div>
+    <div class="dropdown-item" onclick="toggleSubMenu('subIncoming')">
+      <span>↻ الوارد ▾</span>
+    </div>
+    <div id="subIncoming" class="dropdown-sub">
+      <div onclick="switchView('incomingTransfers'); closeDropdownMenu();">الحوالات الواردة</div>
+      <div onclick="switchView('deliveredTransfers'); closeDropdownMenu();">الحوالات المسلمة</div>
     </div>
 
-    <header class="top-header">
-        <div class="brand-section" onclick="switchPage('home')">
-            <span class="dots-icon">•••</span>
-            <div class="brand-logo">
-                <div class="logo-badge">
-                    <span>JUDI</span>
-                </div>
-                <span class="brand-name">شركة جودي</span>
-            </div>
-        </div>
-
-        <div class="header-actions">
-            <i class="fa-solid fa-power-off" title="تسجيل الخروج" onclick="handleLogout()"></i>
-            <i id="adminGearBtn" class="fa-solid fa-gear" title="إدارة العملاء والأرصدة" style="display: none;" onclick="openAdminModal()"></i>
-            <i class="fa-solid fa-rotate" title="مزامنة وتحديث" onclick="refreshCurrentSession(true)"></i>
-            <i class="fa-solid fa-moon" title="الوضع الليلي" onclick="toggleDarkMode()"></i>
-        </div>
-    </header>
-
-    <div id="subNavBar" class="sub-nav-bar" style="display: none;">
-        <span class="company-pill">شركة جودي</span>
-        <span class="sub-nav-item" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> الصفحة الرئيسية</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item"><i class="fa-solid fa-box-archive"></i> الصندوق ▾</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item" onclick="switchPage('send')"><i class="fa-solid fa-paper-plane"></i> الحوالات ▾</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item"><i class="fa-solid fa-envelope-open-text"></i> الاعتمادات ▾</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item"><i class="fa-solid fa-calculator"></i> الحسابات ▾</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item"><i class="fa-solid fa-bullhorn"></i> المنشورات ▾</span>
-        <span class="sub-nav-sep">|</span>
-        <span class="sub-nav-item"><i class="fa-solid fa-gear"></i> أدوات ▾</span>
+    <div class="dropdown-item" onclick="toggleSubMenu('subAccounts')">
+      <span>⚖️ الحسابات ▾</span>
+    </div>
+    <div id="subAccounts" class="dropdown-sub">
+      <div onclick="switchView('statement'); closeDropdownMenu();">كشف حساب تفصيلي</div>
+      <div onclick="switchView('sanadQas'); closeDropdownMenu();">سند قص</div>
     </div>
 
-    <div id="leftFloatingBar" class="left-floating-bar">
-        <div class="left-float-btn" onclick="switchPage('send')" title="حوالة جديدة"><i class="fa-solid fa-square-plus"></i></div>
-        <div class="left-float-btn" onclick="showToast('تحويل بين العملات')" title="تحويل"><i class="fa-solid fa-right-left"></i></div>
-        <div class="left-float-btn" onclick="showToast('مسح رمز QR')" title="QR"><i class="fa-solid fa-qrcode"></i></div>
-        <div class="left-float-btn" onclick="toggleDarkMode()" title="المظهر"><i class="fa-solid fa-palette"></i></div>
+    <div class="dropdown-item" onclick="toggleSubMenu('subPosts')">
+      <span>🐦 المنشورات ▾</span>
+    </div>
+    <div id="subPosts" class="dropdown-sub">
+      <div onclick="switchView('rates'); closeDropdownMenu();">نشرة أسعار الصرف</div>
     </div>
 
-    <main id="homePage" class="page-view active">
-        <div class="container">
-            <div class="balances-list">
-                <div class="balance-card" id="card-try">
-                    <div class="balance-info">
-                        <span class="balance-amount" id="disp-try-amount">0</span>
-                        <span class="balance-label" id="disp-try-label">ليره تركيه عليكم</span>
-                    </div>
-                    <div class="currency-icon" style="background: #e30a17;">
-                        <svg width="44" height="44" viewBox="0 0 44 44">
-                            <circle cx="22" cy="22" r="22" fill="#e30a17"/>
-                            <circle cx="20" cy="22" r="9" fill="#ffffff"/>
-                            <circle cx="22.5" cy="22" r="7.2" fill="#e30a17"/>
-                            <polygon points="29,22 33.5,23.5 31.8,19.2 31.8,24.8 33.5,20.5" fill="#ffffff"/>
-                        </svg>
-                    </div>
-                </div>
+    <div class="dropdown-item" onclick="toggleSubMenu('subTools')">
+      <span>⚙️ أدوات ▾</span>
+    </div>
+    <div id="subTools" class="dropdown-sub">
+      <div onclick="toggleAddressDrawer(); closeDropdownMenu();">بطاقة العنوان والصندوق</div>
+      <div onclick="syncFromFirebase(true); closeDropdownMenu();">مزامنة فورية</div>
+    </div>
+  </div>
 
-                <div class="balance-card" id="card-usd">
-                    <div class="balance-info">
-                        <span class="balance-amount" id="disp-usd-amount">0</span>
-                        <span class="balance-label" id="disp-usd-label">دولار عليكم</span>
-                    </div>
-                    <div class="currency-icon">
-                        <svg width="44" height="44" viewBox="0 0 44 44">
-                            <circle cx="22" cy="22" r="22" fill="#ffffff"/>
-                            <path d="M0 4h44v4H0zm0 8h44v4H0zm0 8h44v4H0zm0 8h44v4H0zm0 8h44v4H0z" fill="#b22234"/>
-                            <rect x="0" y="0" width="23" height="23" fill="#3c3b6e"/>
-                            <circle cx="6" cy="6" r="1.2" fill="#fff"/><circle cx="12" cy="6" r="1.2" fill="#fff"/><circle cx="18" cy="6" r="1.2" fill="#fff"/>
-                            <circle cx="9" cy="11" r="1.2" fill="#fff"/><circle cx="15" cy="11" r="1.2" fill="#fff"/>
-                            <circle cx="6" cy="16" r="1.2" fill="#fff"/><circle cx="12" cy="16" r="1.2" fill="#fff"/><circle cx="18" cy="16" r="1.2" fill="#fff"/>
-                        </svg>
-                    </div>
-                </div>
+  <!-- ================= LEFT FLOATING DOCK & SLIDE-IN ADDRESS CARD ================= -->
+  <div class="left-dock">
+    <div class="dock-tab" onclick="toggleAddressDrawer()" title="بطاقة العنوان والصندوق">👤+</div>
+    <div class="dock-tab" onclick="switchView('rates')" title="أسعار الصرف">⇄</div>
+    <div class="dock-tab" onclick="switchView('statement')" title="كشف حساب">🧾</div>
+  </div>
 
-                <div class="balance-card" id="card-eur">
-                    <div class="balance-info">
-                        <span class="balance-amount" id="disp-eur-amount">0</span>
-                        <span class="balance-label" id="disp-eur-label">يورو عليكم</span>
-                    </div>
-                    <div class="currency-icon" style="background: #003399;">
-                        <svg width="44" height="44" viewBox="0 0 44 44">
-                            <circle cx="22" cy="22" r="22" fill="#003399"/>
-                            <g fill="#ffcc00">
-                                <circle cx="22" cy="9" r="1.5"/><circle cx="22" cy="35" r="1.5"/>
-                                <circle cx="9" cy="22" r="1.5"/><circle cx="35" cy="22" r="1.5"/>
-                                <circle cx="13" cy="13" r="1.5"/><circle cx="31" cy="13" r="1.5"/>
-                                <circle cx="13" cy="31" r="1.5"/><circle cx="31" cy="31" r="1.5"/>
-                                <circle cx="16.5" cy="10.5" r="1.5"/><circle cx="27.5" cy="10.5" r="1.5"/>
-                                <circle cx="16.5" cy="33.5" r="1.5"/><circle cx="27.5" cy="33.5" r="1.5"/>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
+  <div id="addressDrawer" class="address-drawer">
+    <div class="drawer-title" id="drawerClientTitle">اسم العميل</div>
+    <div class="drawer-address-text" id="drawerClientAddress">لم يتم تحديد العنوان بعد</div>
+    <div class="drawer-box-no" id="drawerBoxNumber">رقم الصندوق: ---</div>
+    <div class="drawer-stats">
+      <div>⬆️ الحوالات الصادرة: <span id="statOutgoing">0</span></div>
+      <div>✔️ الحوالات المسلمة: <span id="statDelivered">0</span></div>
+      <div>⏳ حوالات بانتظار التسليم: <span id="statPending">0</span></div>
+      <div>🗑️ الحوالات المحذوفة: <span id="statDeleted">0</span></div>
+    </div>
+  </div>
 
-                <div class="balance-card" id="card-mq">
-                    <div class="balance-info">
-                        <span class="balance-amount" id="disp-mq-amount">0</span>
-                        <span class="balance-label" id="disp-mq-label">مقوم عليكم</span>
-                    </div>
-                    <div class="currency-icon" style="background: #fdfbf7; border: 1px solid #eee;">
-                        <i class="fa-solid fa-scale-balanced" style="color: #c59b27; font-size: 22px;"></i>
-                    </div>
-                </div>
-            </div>
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="container">
 
-            <div class="services-grid">
-                <div class="service-card" onclick="switchPage('send')">
-                    <div class="service-icon-box bg-navy"><i class="fa-solid fa-dollar-sign"></i></div>
-                    <span class="service-title">ارسال حوالة</span>
-                </div>
-                <div class="service-card" onclick="switchPage('send')">
-                    <div class="service-icon-box bg-syria">
-                        <div class="syria-map-badge">
-                            <span class="syria-star">★</span><span class="syria-star">★</span><span class="syria-star">★</span>
-                        </div>
-                    </div>
-                    <span class="service-title">حوالة سوري</span>
-                </div>
-                <div class="service-card" onclick="switchPage('send')">
-                    <div class="service-icon-box bg-globe"><i class="fa-solid fa-globe"></i></div>
-                    <span class="service-title">حوالة دوليه</span>
-                </div>
-                <div class="service-card" onclick="showToast('صفحة كشف الحساب')">
-                    <div class="service-icon-box bg-purple"><i class="fa-solid fa-file-lines"></i></div>
-                    <span class="service-title">كشف حساب</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم الحوالات الصادرة')">
-                    <div class="service-icon-box bg-teal"><i class="fa-solid fa-money-bill-transfer"></i></div>
-                    <span class="service-title">حوالات صادرة</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم الحوالات الواردة')">
-                    <div class="service-icon-box bg-blue"><i class="fa-solid fa-money-bill-wave"></i></div>
-                    <span class="service-title">حوالات واردة</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم الحوالات المستلمة')">
-                    <div class="service-icon-box bg-orange"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                    <span class="service-title">حوالات مستلمة</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم إرسال اعتماد')">
-                    <div class="service-icon-box bg-gold"><i class="fa-regular fa-envelope"></i></div>
-                    <span class="service-title">ارسال اعتماد</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم اعتمادات صادرة')">
-                    <div class="service-icon-box bg-crimson"><i class="fa-solid fa-envelope-open-text"></i></div>
-                    <span class="service-title">اعتمادات صادرة</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم اعتمادات واردة')">
-                    <div class="service-icon-box bg-green"><i class="fa-solid fa-paper-plane"></i></div>
-                    <span class="service-title">اعتمادات واردة</span>
-                </div>
-                <div class="service-card" onclick="showToast('قسم الصرافة والتحويل')">
-                    <div class="service-icon-box bg-emerald"><i class="fa-solid fa-repeat"></i></div>
-                    <span class="service-title">صرافة</span>
-                </div>
-            </div>
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="balance-stack">
+        <!-- TRY -->
+        <div class="balance-card">
+          <div class="flag-circle">🇹🇷</div>
+          <div class="balance-info">
+            <div class="balance-amount" id="balTry">0</div>
+            <div class="balance-label" id="lblTry">ليره تركيه لكم</div>
+          </div>
+        </div>
+        <!-- USD -->
+        <div class="balance-card">
+          <div class="flag-circle">🇺🇸</div>
+          <div class="balance-info">
+            <div class="balance-amount" id="balUsd">0</div>
+            <div class="balance-label" id="lblUsd">دولار لكم</div>
+          </div>
+        </div>
+        <!-- EUR -->
+        <div class="balance-card">
+          <div class="flag-circle">🇪🇺</div>
+          <div class="balance-info">
+            <div class="balance-amount" id="balEur">0</div>
+            <div class="balance-label" id="lblEur">يورو لكم</div>
+          </div>
+        </div>
+        <!-- MUQAWAM -->
+        <div class="balance-card">
+          <div class="flag-circle">⚖️</div>
+          <div class="balance-info">
+            <div class="balance-amount" id="balMuq">0</div>
+            <div class="balance-label" id="lblMuq">مقوم لكم</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 SERVICE ICONS GRID -->
+      <div class="services-grid">
+        <div class="service-card" onclick="openTransferForm('حوالة عامة')">
+          <div class="service-icon-box bg-navy">💲</div>
+          <div class="service-title">ارسال حوالة</div>
         </div>
 
-        <div class="welcome-toast">مسا الخير عميلنا</div>
-    </main>
+        <div class="service-card" onclick="openTransferForm('حوالة سوري')">
+          <div class="service-icon-box bg-syria">★★★</div>
+          <div class="service-title">حوالة سوري</div>
+        </div>
 
-    <main id="sendPage" class="page-view">
-        <div class="container">
-            <div class="form-card">
-                <form id="transferForm" onsubmit="handleTransferSubmit(event)">
-                    <div class="form-group">
-                        <label class="form-label">اسم المستفيد</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-user input-icon-right"></i>
-                            <input type="text" id="beneficiaryName" class="form-control has-icon" placeholder="اسم المستفيد" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">هاتف المستفيد</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-phone input-icon-right"></i>
-                            <input type="tel" id="beneficiaryPhone" class="form-control has-icon" placeholder="هاتف المستفيد">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">الجهة</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-location-dot input-icon-right"></i>
-                            <select id="destinationSelect" class="form-control has-icon" required>
-                                <option value="">. اختر الوجهة</option>
-                                <option value="سوريا - حمص - مكتب تيما حمص المدينة">سوريا - حمص - مكتب تيما حمص المدينة</option>
-                                <option value="كوردستان - دهوك - مكتب دايموند">كوردستان - دهوك - مكتب دايموند</option>
-                                <option value="تركيا - راس العين التركيا - مكتب جيلان بنار">تركيا - راس العين التركيا - مكتب جيلان بنار</option>
-                                <option value="تركيا - ماردين ميردين / - مكتب التاج">تركيا - ماردين ميردين / - مكتب التاج</option>
-                                <option value="سوريا - .. تل ابيض - سوريا - مكتب الخلاوي">سوريا - .. تل ابيض - سوريا - مكتب الخلاوي</option>
-                                <option value="سوريا - الجوادية - مكتب نوح فرع 6 الجوادية">سوريا - الجوادية - مكتب نوح فرع 6 الجوادية</option>
-                                <option value="سوريا - القامشلي / قامشلو - مكتب هيلين المركز الاساسي الشركة جودي">سوريا - القامشلي / قامشلو - مكتب هيلين المركز الاساسي الشركة جودي</option>
-                                <option value="سوريا - دير الزور - مكتب تايغر">سوريا - دير الزور - مكتب تايغر</option>
-                                <option value="سوريا - دير الزور - مكتب الملك">سوريا - دير الزور - مكتب الملك</option>
-                                <option value="سوريا - كوباني - مكتب المحيط للحوالات والصرافة">سوريا - كوباني - مكتب المحيط للحوالات والصرافة</option>
-                                <option value="سوريا - لاذقية - مكتب العماد">سوريا - لاذقية - مكتب العماد</option>
-                                <option value="سوريا - مالكية - مكتب هيلين فرع 2">سوريا - مالكية - مكتب هيلين فرع 2</option>
-                                <option value="سوريا - معبدة - مكتب تبارك">سوريا - معبدة - مكتب تبارك</option>
-                                <option value="سوريا - معبدة - كركي لكي - مكتب شيخاني المركز الأساسي لشركة جودي">سوريا - معبدة - كركي لكي - مكتب شيخاني المركز الأساسي لشركة جودي</option>
-                                <option value="سوريا - معرة النعمان - مكتب الميثاق">سوريا - معرة النعمان - مكتب الميثاق</option>
-                                <option value="كوردستان - كامية دوميز - مكتب اري كروب">كوردستان - كامية دوميز - مكتب اري كروب</option>
-                                <option value="كوردستان - كامبة دوميز - مكتب دايموند دوميز">كوردستان - كامبة دوميز - مكتب دايموند دوميز</option>
-                                <option value="كوردستان - اربيل - مكتب فور باي">كوردستان - اربيل - مكتب فور باي</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">عملة الإرسال</label>
-                        <select id="sendCurrency" class="form-control" required>
-                            <option value="">اختر العملة</option>
-                            <option value="دولار أمريكي">دولار أمريكي ($)</option>
-                            <option value="ليرة تركية">ليرة تركية (₺)</option>
-                            <option value="يورو">يورو (€)</option>
-                            <option value="ليرة سورية">ليرة سورية (SYP)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">مبلغ الإرسال</label>
-                        <input type="number" id="sendAmount" class="form-control" placeholder="" step="any" required oninput="calculateFees()">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">الأجور</label>
-                        <input type="text" id="transferFees" class="form-control" value="0.9" readonly>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">ملاحظات</label>
-                        <input type="text" id="transferNotes" class="form-control" placeholder="">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">عنوان</label>
-                        <input type="text" id="transferAddress" class="form-control" placeholder="">
-                    </div>
-                    <div class="copy-row">
-                        <button type="button" class="copy-btn" onclick="copyTransferDetails()">
-                            <span>نسخ</span>
-                            <i class="fa-regular fa-copy"></i>
-                        </button>
-                    </div>
-                    <div class="submit-row">
-                        <button type="submit" class="btn-send">
-                            <span>إرسال</span>
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </form>
-            </div>
+        <div class="service-card" onclick="openTransferForm('حوالة دولية')">
+          <div class="service-icon-box bg-blue-globe">🌐</div>
+          <div class="service-title">حوالة دوليه</div>
         </div>
-    </main>
 
-    <nav class="bottom-nav">
-        <div class="nav-item" id="nav-send" onclick="switchPage('send')">
-            <i class="fa-regular fa-paper-plane"></i>
-            <span>حواله جديدة</span>
+        <div class="service-card" onclick="switchView('statement')">
+          <div class="service-icon-box bg-purple">📄</div>
+          <div class="service-title">كشف حساب</div>
         </div>
-        <div class="nav-item" id="nav-outgoing" onclick="showToast('حوالات صادرة')">
-            <i class="fa-solid fa-square-arrow-up-right"></i>
-            <span>حوالات صادرة</span>
-        </div>
-        <div class="nav-item active" id="nav-home" onclick="switchPage('home')">
-            <i class="fa-solid fa-house"></i>
-            <span>الرئيسية</span>
-        </div>
-        <div class="nav-item" id="nav-incoming" onclick="showToast('حوالات واردة')">
-            <i class="fa-solid fa-download"></i>
-            <span>حوالات واردة</span>
-        </div>
-        <div class="nav-item" id="nav-exchange" onclick="showToast('صرافة')">
-            <i class="fa-solid fa-rotate"></i>
-            <span>صرافه</span>
-        </div>
-    </nav>
 
-    <script>
-        const FIREBASE_DB_URL = "https://guddee-35739-default-rtdb.firebaseio.com";
-        const ADMIN_USER = "admin";
-        const ADMIN_PASS = "1234";
-        const FIXED_FEE = 0.9;
+        <div class="service-card" onclick="switchView('outgoingTransfers')">
+          <div class="service-icon-box bg-teal">💸</div>
+          <div class="service-title">حوالات صادرة</div>
+        </div>
 
-        const presetClients = [
-            { username: "12",   password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "123",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "21",   password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "321",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "1234", password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "369",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
-            { username: "147",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" }
-        ];
+        <div class="service-card" onclick="switchView('incomingTransfers')">
+          <div class="service-icon-box bg-royal">📥</div>
+          <div class="service-title">حوالات واردة</div>
+        </div>
 
-        function normalizeDigits(str) {
-            return String(str || '')
-                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶٧٨٩'.indexOf(d))
-                .replace(/[^0-9]/g, '');
+        <div class="service-card" onclick="switchView('deliveredTransfers')">
+          <div class="service-icon-box bg-coral">✅</div>
+          <div class="service-title">حوالات مستلمة</div>
+        </div>
+
+        <div class="service-card" onclick="switchView('sanadQas')">
+          <div class="service-icon-box bg-emerald">🔁</div>
+          <div class="service-title">سند قص</div>
+        </div>
+
+        <div class="service-card" onclick="openTransferForm('سحب حوالة')">
+          <div class="service-icon-box bg-gold">🏧</div>
+          <div class="service-title">سحب حوالة</div>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENT BAR -->
+      <div class="announcement-bar" id="homeAnnouncement">
+        الآن متوفر حوالات الى فلسطين قطاع غزة عبر برنامج شركة صرين
+      </div>
+    </section>
+
+    <!-- 2. SEND TRANSFER VIEW -->
+    <section id="view-sendTransfer" class="view-section">
+      <div class="glass-panel">
+        <h3 class="page-heading" id="transferFormTitle">إرسال حوالة جديدة</h3>
+        <div class="input-group">
+          <label>نوع الحوالة</label>
+          <select id="txType">
+            <option value="حوالة عامة">إرسال حوالة</option>
+            <option value="حوالة سوري">حوالة سوري</option>
+            <option value="حوالة دولية">حوالة دولية</option>
+            <option value="سحب حوالة">سحب حوالة</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>اسم المستفيد الثلاثي</label>
+          <input type="text" id="txBeneficiary" placeholder="أدخل اسم المستفيد بالكامل" />
+        </div>
+        <div class="input-group">
+          <label>رقم هاتف المستفيد</label>
+          <input type="tel" id="txPhone" placeholder="مثال: 00905xxxxxxxxx" />
+        </div>
+        <div class="input-group">
+          <label>الجهة / المدينة / الدولة</label>
+          <input type="text" id="txDestination" placeholder="مثال: إدلب / دمشق / إسطنبول / غزة" />
+        </div>
+        <div class="input-group">
+          <label>عملة الحوالة</label>
+          <select id="txCurrency">
+            <option value="USD">دولار أمريكي ($)</option>
+            <option value="TRY">ليرة تركية (₺)</option>
+            <option value="EUR">يورو (€)</option>
+            <option value="MUQ">مقوم</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>المبلغ</label>
+          <input type="number" step="0.01" id="txAmount" placeholder="0.00" oninput="updateFeePreview()" />
+        </div>
+        <div style="background:#f1f5f9; padding:10px; border-radius:8px; margin-bottom:14px; font-size:13px; font-weight:700;">
+          <div>العمولة الثابتة: <span style="color:#0b2e3b;">0.9</span></div>
+          <div>الإجمالي المخصوم من الرصيد: <span id="txTotalPreview" style="color:#149647;">0.90</span></div>
+        </div>
+        <button class="btn-green-full" onclick="submitTransfer()">تأكيد وإصدار إشعار الحوالة</button>
+      </div>
+    </section>
+
+    <!-- 3. ACCOUNT STATEMENT VIEW (كشف حساب) -->
+    <section id="view-statement" class="view-section">
+      <div class="glass-panel">
+        <div class="form-row-inline">
+          <label>العملة :</label>
+          <select id="stmtCurrency">
+            <option value="USD">دولار</option>
+            <option value="TRY">ليرة تركية</option>
+            <option value="EUR">يورو</option>
+            <option value="MUQ">مقوم</option>
+          </select>
+        </div>
+
+        <div class="form-row-inline">
+          <label>اختيار الوقت :</label>
+          <select id="stmtPeriod" onchange="applyStatementPreset()">
+            <option value="custom">تحديد التاريخ</option>
+            <option value="today">اليوم</option>
+            <option value="week">آخر 7 أيام</option>
+            <option value="month">آخر 30 يوم</option>
+            <option value="all">جميع الحركات</option>
+          </select>
+        </div>
+
+        <div class="form-row-inline">
+          <label>من تاريخ :</label>
+          <input type="date" id="stmtFromDate" />
+        </div>
+
+        <div class="form-row-inline">
+          <label>الى تاريخ :</label>
+          <input type="date" id="stmtToDate" />
+        </div>
+
+        <button class="btn-green-full" onclick="renderStatement()">☑️ كشف حساب</button>
+        <button class="btn-sky-full" onclick="printStatement()">🖨️ طباعة</button>
+      </div>
+
+      <div id="statementResultBox" class="glass-panel" style="display:none;">
+        <h4 style="text-align:center; margin-bottom:10px; font-weight:800;">تفاصيل كشف الحساب</h4>
+        <div style="overflow-x:auto;">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>البيان</th>
+                <th>المبلغ</th>
+                <th>العمولة</th>
+              </tr>
+            </thead>
+            <tbody id="statementTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SANAD QAS VIEW (سند قص) -->
+    <section id="view-sanadQas" class="view-section">
+      <div class="stopped-box">
+        <div class="stopped-text">هذه الخدمة متوقفة حاليا</div>
+        <div class="stopped-icon">$ ⇄ €</div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:10px;">
+        <div style="font-size:18px; font-weight:800; color:#1e293b;">أسعار صرف العملات</div>
+        <div style="font-size:13px; font-weight:700; color:#334155;">أخر تحديث : <span id="ratesLastUpdate">--:--:--</span></div>
+      </div>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>العملة</th>
+            <th>بيع</th>
+            <th>شراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="rate-pair">🇪🇺 🇺🇸 يورو / دولار</div></td>
+            <td id="sqEurSell">1.091</td>
+            <td id="sqEurBuy">1.0746</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">🪙 🇺🇸 ذهب / دولار</div></td>
+            <td id="sqGoldSell">120.7890</td>
+            <td id="sqGoldBuy">120.182</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">🇹🇷 🇺🇸 ليره تركيه / دولار</div></td>
+            <td id="sqTrySell">51.057</td>
+            <td id="sqTryBuy">50.846</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. EXCHANGE RATES VIEW (صرافة) -->
+    <section id="view-rates" class="view-section">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>العملة</th>
+            <th>بيع</th>
+            <th>شراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="rate-pair">🇪🇺 🇺🇸<br>يورو<br>دولار</div></td>
+            <td id="rtEurSell">1.091</td>
+            <td id="rtEurBuy">1.0746</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">🥇 🇺🇸<br>ذهب<br>دولار</div></td>
+            <td id="rtGoldSell">120.7710</td>
+            <td id="rtGoldBuy">120.164</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">🇹🇷 🇺🇸<br>ليره تركيه<br>دولار</div></td>
+            <td id="rtTrySell">51.057</td>
+            <td id="rtTryBuy">50.846</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">🧈 🇺🇸<br>أونصه ذهب<br>دولار</div></td>
+            <td id="rtOzGoldSell">3,731.82</td>
+            <td id="rtOzGoldBuy">3,731.33</td>
+          </tr>
+          <tr>
+            <td><div class="rate-pair">⚪ 🇺🇸<br>أونصه فضه<br>دولار</div></td>
+            <td id="rtOzSilverSell">45.87</td>
+            <td id="rtOzSilverBuy">45.83</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. INCOMING TRANSFERS VIEW (الحوالات الواردة) -->
+    <section id="view-incomingTransfers" class="view-section">
+      <h3 class="page-heading">الحوالات الواردة</h3>
+      <div class="form-row-inline" style="background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:10px;">
+        <label style="min-width:55px;">ابحث:</label>
+        <input type="text" id="incomingSearch" placeholder="اسم المستفيد أو المبلغ..." oninput="renderIncomingTable()" />
+      </div>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>المستفيد ⇕</th>
+            <th>العمولة ⇕</th>
+            <th>المبلغ ⇕</th>
+          </tr>
+        </thead>
+        <tbody id="incomingTableBody">
+          <tr><td colspan="3">ليست هناك بيانات متاحة في الجدول</td></tr>
+        </tbody>
+      </table>
+      <div id="incomingFooterCount" style="text-align:center; font-size:13px; font-weight:700; margin-top:10px;">
+        يعرض 0 إلى 0 من أصل 0 سجل
+      </div>
+    </section>
+
+    <!-- 7. OUTGOING TRANSFERS VIEW (الحوالات الصادرة) -->
+    <section id="view-outgoingTransfers" class="view-section">
+      <h3 class="page-heading">الحوالات الصادرة</h3>
+      <div class="form-row-inline" style="background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:10px;">
+        <label style="min-width:55px;">ابحث:</label>
+        <input type="text" id="outgoingSearch" placeholder="ابحث عن مستفيد أو رقم إشعار..." oninput="renderOutgoingTable()" />
+      </div>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>المستفيد</th>
+            <th>المبلغ</th>
+            <th>الحالة</th>
+            <th>إيصال</th>
+          </tr>
+        </thead>
+        <tbody id="outgoingTableBody">
+          <tr><td colspan="4">ليست هناك بيانات متاحة في الجدول</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8. DELIVERED TRANSFERS VIEW (الحوالات المسلمة) -->
+    <section id="view-deliveredTransfers" class="view-section">
+      <h3 class="page-heading">الحوالات المسلمة</h3>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>المستفيد</th>
+            <th>المبلغ</th>
+            <th>التاريخ</th>
+          </tr>
+        </thead>
+        <tbody id="deliveredTableBody">
+          <tr><td colspan="3">ليست هناك حوالات مسلمة حالياً</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+  <nav class="bottom-nav">
+    <div class="nav-item" id="nav-rates" onclick="switchView('rates')">
+      <span class="nav-ico">↻</span>
+      <span>صرافه</span>
+    </div>
+    <div class="nav-item" id="nav-incoming" onclick="switchView('incomingTransfers')">
+      <span class="nav-ico">↓</span>
+      <span>حوالات واردة</span>
+    </div>
+    <div class="nav-item active" id="nav-home" onclick="switchView('home')">
+      <span class="nav-ico">⌂</span>
+      <span>الرئيسية</span>
+    </div>
+    <div class="nav-item" id="nav-outgoing" onclick="switchView('outgoingTransfers')">
+      <span class="nav-ico">↑</span>
+      <span>حوالات صادرة</span>
+    </div>
+    <div class="nav-item" id="nav-send" onclick="openTransferForm('حوالة عامة')">
+      <span class="nav-ico">➤</span>
+      <span>حواله جديدة</span>
+    </div>
+  </nav>
+
+  <!-- ================= INSUFFICIENT BALANCE MODAL ================= -->
+  <div id="insufficientModal" class="modal-backdrop">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:46px; margin-bottom:8px;">⚠️</div>
+      <h3 style="color:#dc2626; margin-bottom:8px;">عذراً، الرصيد غير كافٍ</h3>
+      <p style="font-size:15px; font-weight:700; color:#334155; margin-bottom:16px;">
+        يرجى تعزيز رصيدكم لإتمام هذه الحوالة (المطلوب يشمل العمولة الثابتة 0.9).
+      </p>
+      <button class="btn-primary" onclick="closeModal('insufficientModal')">حسناً</button>
+    </div>
+  </div>
+
+  <!-- ================= RECEIPT MODAL ================= -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="printArea" class="receipt-box">
+        <div class="receipt-header">
+          <div class="brand-ys" style="font-size:32px;">YS</div>
+          <div style="font-weight:800; color:#0b2e3b; font-size:15px;">شركة جودي للحوالات المالية</div>
+          <div style="font-size:12px; color:#64748b;">إشعار حوالة مالية معتمد</div>
+        </div>
+        <div id="receiptDetails"></div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button class="btn-sky-full" onclick="window.print()">🖨️ طباعة / حفظ</button>
+        <button class="btn-green-full" style="margin:0; background:#334155;" onclick="closeModal('receiptModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PANEL MODAL ================= -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="color:#0b2e3b;">⚙️ إدارة النظام والعملاء</h3>
+        <button onclick="closeModal('adminModal')" style="border:none; background:#fee2e2; color:#991b1b; padding:4px 10px; border-radius:6px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabClients', this)">العملاء والعناوين</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabTransfers', this)">الحوالات</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabSettings', this)">الأسعار والإعلان</button>
+      </div>
+
+      <!-- TAB 1: CLIENTS, BALANCES & ADDRESS -->
+      <div id="tabClients" class="admin-tab-content">
+        <div class="input-group">
+          <label>اختر العميل للتعديل</label>
+          <select id="adminClientSelect" onchange="loadClientToAdminForm()"></select>
+        </div>
+
+        <div class="input-group">
+          <label>الاسم / اللقب المعروض في البطاقة</label>
+          <input type="text" id="admDisplayName" placeholder="مثال: علي مانيسا" />
+        </div>
+
+        <div class="input-group">
+          <label>عنوان العميل ورقم التواصل</label>
+          <textarea id="admAddress" rows="3" placeholder="مثال: مانيسا اكسار خلف العدلية مقابل نوتير 6&#10;للتواصل على رقم - +905xxxxxxxxx"></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>رقم الصندوق</label>
+          <input type="text" id="admBoxNo" placeholder="مثال: 965" />
+        </div>
+
+        <hr style="margin:12px 0; border-color:#e2e8f0;" />
+        <div style="font-weight:800; font-size:14px; margin-bottom:8px; color:#0b2e3b;">تعديل الأرصدة (الموجب = لكم | السالب = عليكم)</div>
+
+        <div class="form-row-inline">
+          <label>دولار ($):</label>
+          <input type="number" step="0.01" id="admBalUsd" />
+        </div>
+        <div class="form-row-inline">
+          <label>ليرة تركية (₺):</label>
+          <input type="number" step="0.01" id="admBalTry" />
+        </div>
+        <div class="form-row-inline">
+          <label>يورو (€):</label>
+          <input type="number" step="0.01" id="admBalEur" />
+        </div>
+        <div class="form-row-inline">
+          <label>مقوم:</label>
+          <input type="number" step="0.01" id="admBalMuq" />
+        </div>
+
+        <button class="btn-green-full" onclick="saveAdminClientChanges()">💾 حفظ بيانات ورصيد وعنوان العميل</button>
+      </div>
+
+      <!-- TAB 2: MANAGE TRANSFERS & INCOMING -->
+      <div id="tabTransfers" class="admin-tab-content" style="display:none;">
+        <h4 style="margin-bottom:8px; color:#0b2e3b;">إضافة حوالة واردة لعميل</h4>
+        <div class="input-group">
+          <label>العميل المستلم</label>
+          <select id="admIncClientSelect"></select>
+        </div>
+        <div class="input-group">
+          <label>اسم المرسل / المستفيد</label>
+          <input type="text" id="admIncName" placeholder="اسم المستفيد" />
+        </div>
+        <div class="form-row-inline">
+          <label>المبلغ:</label>
+          <input type="number" step="0.01" id="admIncAmount" placeholder="100" />
+        </div>
+        <div class="form-row-inline">
+          <label>العمولة:</label>
+          <input type="number" step="0.01" id="admIncFee" value="0.9" />
+        </div>
+        <div class="form-row-inline">
+          <label>العملة:</label>
+          <select id="admIncCurrency">
+            <option value="USD">دولار ($)</option>
+            <option value="TRY">ليرة تركية (₺)</option>
+            <option value="EUR">يورو (€)</option>
+            <option value="MUQ">مقوم</option>
+          </select>
+        </div>
+        <button class="btn-green-full" onclick="adminAddIncomingTransfer()">➕ إرسال حوالة واردة وإضافتها لرصيد العميل</button>
+
+        <hr style="margin:14px 0;" />
+        <h4 style="margin-bottom:8px; color:#0b2e3b;">إدارة حالات الحوالات الصادرة</h4>
+        <div id="adminOutgoingList" style="max-height:220px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- TAB 3: EXCHANGE RATES & ANNOUNCEMENT -->
+      <div id="tabSettings" class="admin-tab-content" style="display:none;">
+        <div class="input-group">
+          <label>نص شريط الإعلانات أسفل الرئيسية</label>
+          <input type="text" id="admAnnouncementInput" />
+        </div>
+
+        <div class="form-row-inline"><label>يورو بيع / شراء:</label><input type="text" id="admEurSell" /><input type="text" id="admEurBuy" /></div>
+        <div class="form-row-inline"><label>ذهب بيع / شراء:</label><input type="text" id="admGoldSell" /><input type="text" id="admGoldBuy" /></div>
+        <div class="form-row-inline"><label>تركي بيع / شراء:</label><input type="text" id="admTrySell" /><input type="text" id="admTryBuy" /></div>
+        <div class="form-row-inline"><label>أونصة ذهب:</label><input type="text" id="admOzGoldSell" /><input type="text" id="admOzGoldBuy" /></div>
+        <div class="form-row-inline"><label>أونصة فضة:</label><input type="text" id="admOzSilverSell" /><input type="text" id="admOzSilverBuy" /></div>
+
+        <button class="btn-green-full" onclick="saveAdminGlobalSettings()">💾 حفظ الأسعار والإعلان</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE & APPLICATION LOGIC ================= -->
+  <script>
+    const DB_URL = "https://guddee-35739-default-rtdb.firebaseio.com";
+    const FIXED_FEE = 0.9;
+
+    const DEFAULT_CLIENTS = {
+      client1: {
+        username: "client1",
+        password: "123",
+        displayName: "علي مانيسا",
+        address: "مانيسا اكسار خلف العدلية مقابل نوتير 6\nللتواصل على رقم - +905000000001",
+        boxNumber: "965",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client2: {
+        username: "client2",
+        password: "123",
+        displayName: "عميل 2",
+        address: "تركيا - إسطنبول",
+        boxNumber: "966",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client3: {
+        username: "client3",
+        password: "123",
+        displayName: "عميل 3",
+        address: "تركيا - غازي عنتاب",
+        boxNumber: "967",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client4: {
+        username: "client4",
+        password: "123",
+        displayName: "عميل 4",
+        address: "تركيا - مرسين",
+        boxNumber: "968",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client5: {
+        username: "client5",
+        password: "123",
+        displayName: "عميل 5",
+        address: "سوريا - إدلب",
+        boxNumber: "969",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client6: {
+        username: "client6",
+        password: "123",
+        displayName: "عميل 6",
+        address: "سوريا - حلب",
+        boxNumber: "970",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      },
+      client7: {
+        username: "client7",
+        password: "123",
+        displayName: "عميل 7",
+        address: "سوريا - دمشق",
+        boxNumber: "971",
+        balances: { USD: 0, TRY: 0, EUR: 0, MUQ: 0 }
+      }
+    };
+
+    const DEFAULT_SETTINGS = {
+      announcement: "الآن متوفر حوالات الى فلسطين قطاع غزة عبر برنامج شركة صرين",
+      rates: {
+        eurSell: "1.091", eurBuy: "1.0746",
+        goldSell: "120.7710", goldBuy: "120.164",
+        trySell: "51.057", tryBuy: "50.846",
+        ozGoldSell: "3,731.82", ozGoldBuy: "3,731.33",
+        ozSilverSell: "45.87", ozSilverBuy: "45.83",
+        updatedAt: new Date().toTimeString().split(" ")[0]
+      }
+    };
+
+    let appState = {
+      clients: JSON.parse(JSON.stringify(DEFAULT_CLIENTS)),
+      transfers: [],
+      incoming: [],
+      settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS))
+    };
+
+    let currentUser = null; // { role: 'admin' | 'client', id: string }
+
+    // ================= ARABIC NUMBER TO WORDS (التفقيط) =================
+    function numberToArabicWords(num) {
+      num = Math.floor(Math.abs(Number(num) || 0));
+      if (num === 0) return "صفر";
+      const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة",
+        "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+      const tens = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+      const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+      function convertBelow1000(n) {
+        let parts = [];
+        if (n >= 100) {
+          parts.push(hundreds[Math.floor(n / 100)]);
+          n %= 100;
         }
-
-        function normalizeUser(str) {
-            return String(str || '').trim().replace(/\s+/g, ' ');
+        if (n > 0) {
+          if (n < 20) {
+            parts.push(ones[n]);
+          } else {
+            let o = n % 10;
+            let t = Math.floor(n / 10);
+            if (o > 0) parts.push(ones[o] + " و" + tens[t]);
+            else parts.push(tens[t]);
+          }
         }
+        return parts.join(" و");
+      }
 
-        function isCloudEnabled() {
-            return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith("https://"));
-        }
+      let result = [];
+      if (num >= 1000) {
+        let th = Math.floor(num / 1000);
+        if (th === 1) result.push("ألف");
+        else if (th === 2) result.push("ألفان");
+        else if (th >= 3 && th <= 10) result.push(ones[th] + " آلاف");
+        else result.push(convertBelow1000(th) + " ألف");
+        num %= 1000;
+      }
+      if (num > 0) result.push(convertBelow1000(num));
+      return result.join(" و");
+    }
 
-        function mergeWithPresets(list) {
-            const arr = Array.isArray(list) ? list.filter(Boolean) : [];
-            const map = new Map();
-            presetClients.forEach(p => {
-                map.set(normalizeUser(p.username), { ...p });
+    function currencyArabicName(code) {
+      return { USD: "دولار أمريكي", TRY: "ليرة تركية", EUR: "يورو", MUQ: "مقوم" }[code] || code;
+    }
+
+    // ================= FIREBASE SYNC =================
+    async function syncFromFirebase(showToast = false) {
+      try {
+        const res = await fetch(`${DB_URL}/.json`);
+        const data = await res.json();
+        if (data) {
+          if (data.clients) {
+            appState.clients = { ...DEFAULT_CLIENTS, ...data.clients };
+          } else {
+            await fetch(`${DB_URL}/clients.json`, {
+              method: "PUT",
+              body: JSON.stringify(appState.clients)
             });
-            arr.forEach(item => {
-                if (item && item.username) {
-                    map.set(normalizeUser(item.username), { ...item });
-                }
-            });
-            return Array.from(map.values());
+          }
+          appState.transfers = data.transfers ? Object.values(data.transfers) : [];
+          appState.incoming = data.incoming ? Object.values(data.incoming) : [];
+          if (data.settings) {
+            appState.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          }
+        } else {
+          await fetch(`${DB_URL}/.json`, {
+            method: "PUT",
+            body: JSON.stringify(appState)
+          });
         }
+        refreshUI();
+        if (showToast) alert("تمت المزامنة وتحديث البيانات بنجاح ✅");
+      } catch (err) {
+        console.error("Firebase Sync Error:", err);
+      }
+    }
 
-        async function fetchCloudClients() {
-            if (!isCloudEnabled()) return null;
-            const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-            const res = await fetch(`${cleanUrl}/clients.json?t=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok) throw new Error('Firebase read failed');
-            const cloudData = await res.json();
-            if (!cloudData) return null;
-            return Array.isArray(cloudData) ? cloudData.filter(Boolean) : Object.values(cloudData);
-        }
+    // Auto-poll every 6 seconds for live cross-device sync
+    setInterval(() => {
+      if (currentUser) syncFromFirebase(false);
+    }, 6000);
 
-        async function loadClients(forceCloud = true) {
-            let localList = [];
-            try {
-                localList = JSON.parse(localStorage.getItem('judi_clients_v2') || '[]');
-            } catch (e) {}
+    // ================= AUTHENTICATION =================
+    async function handleLogin() {
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
+      const p = document.getElementById("loginPass").value.trim();
+      const errEl = document.getElementById("loginError");
+      errEl.style.display = "none";
 
-            if (forceCloud && isCloudEnabled()) {
-                try {
-                    const cloudList = await fetchCloudClients();
-                    if (cloudList) {
-                        const mergedCloud = mergeWithPresets(cloudList);
-                        localStorage.setItem('judi_clients_v2', JSON.stringify(mergedCloud));
-                        return mergedCloud;
-                    }
-                } catch (e) {}
-            }
+      await syncFromFirebase(false);
 
-            return mergeWithPresets(localList);
-        }
+      if (u === "admin" && p === "1234") {
+        currentUser = { role: "admin", id: "client1" };
+        document.getElementById("adminGearBtn").style.display = "flex";
+        document.getElementById("loginScreen").style.display = "none";
+        refreshUI();
+        return;
+      }
 
-        async function saveClients(list) {
-            const merged = mergeWithPresets(list);
-            localStorage.setItem('judi_clients_v2', JSON.stringify(merged));
-            if (isCloudEnabled()) {
-                try {
-                    const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-                    const res = await fetch(`${cleanUrl}/clients.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(merged)
-                    });
-                    return res.ok;
-                } catch (e) {
-                    return false;
-                }
-            }
-            return false;
-        }
+      const foundKey = Object.keys(appState.clients).find(k => {
+        const c = appState.clients[k];
+        return c.username.toLowerCase() === u && c.password === p;
+      });
 
-        function adjustAmount(fieldId, sign) {
-            const step = parseFloat(document.getElementById('quickStepAmount').value) || 1;
-            const input = document.getElementById(fieldId);
-            const nextVal = (parseFloat(input.value) || 0) + (step * sign);
-            input.value = nextVal < 0 ? 0 : nextVal;
-        }
+      if (foundKey) {
+        currentUser = { role: "client", id: foundKey };
+        document.getElementById("adminGearBtn").style.display = "none";
+        document.getElementById("loginScreen").style.display = "none";
+        refreshUI();
+      } else {
+        errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
+        errEl.style.display = "block";
+      }
+    }
 
-        document.getElementById('loginPassword').addEventListener('input', function() {
-            this.value = normalizeDigits(this.value);
-        });
-        document.getElementById('clientPass').addEventListener('input', function() {
-            this.value = normalizeDigits(this.value);
-        });
+    function logout() {
+      currentUser = null;
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
 
-        window.addEventListener('DOMContentLoaded', async () => {
-            document.getElementById('transferFees').value = FIXED_FEE;
-            await loadClients(true);
-            const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
-            if (session) await applySession(session);
-        });
+    // ================= UI REFRESH =================
+    function refreshUI() {
+      if (!currentUser) return;
+      const client = appState.clients[currentUser.id] || appState.clients.client1;
+      const bals = client.balances || { USD: 0, TRY: 0, EUR: 0, MUQ: 0 };
 
-        async function handleLogin(e) {
-            e.preventDefault();
-            const user = normalizeUser(document.getElementById('loginUsername').value);
-            const pass = normalizeDigits(document.getElementById('loginPassword').value);
-            const errBox = document.getElementById('loginError');
-            const btn = document.getElementById('loginSubmitBtn');
+      updateBalanceCard("balTry", "lblTry", bals.TRY, "ليره تركيه");
+      updateBalanceCard("balUsd", "lblUsd", bals.USD, "دولار");
+      updateBalanceCard("balEur", "lblEur", bals.EUR, "يورو");
+      updateBalanceCard("balMuq", "lblMuq", bals.MUQ, "مقوم");
 
-            btn.disabled = true;
-            errBox.style.display = 'none';
+      // Address Drawer
+      document.getElementById("drawerClientTitle").textContent = client.displayName || client.username;
+      document.getElementById("drawerClientAddress").textContent = client.address || "لم يتم تحديد العنوان";
+      document.getElementById("drawerBoxNumber").textContent = `رقم الصندوق: ${client.boxNumber || "---"}`;
 
-            if (user === normalizeUser(ADMIN_USER) && pass === normalizeDigits(ADMIN_PASS)) {
-                const session = { role: 'admin', username: ADMIN_USER };
-                localStorage.setItem('judi_session_v2', JSON.stringify(session));
-                await applySession(session);
-                btn.disabled = false;
-                showToast('أهلاً بك أيها المدير ✓');
-                return;
-            }
+      const myTxs = appState.transfers.filter(t => currentUser.role === "admin" || t.clientId === currentUser.id);
+      document.getElementById("statOutgoing").textContent = myTxs.length;
+      document.getElementById("statDelivered").textContent = myTxs.filter(t => t.status === "delivered").length;
+      document.getElementById("statPending").textContent = myTxs.filter(t => t.status === "pending").length;
+      document.getElementById("statDeleted").textContent = myTxs.filter(t => t.status === "deleted").length;
 
-            const clients = await loadClients(true);
-            const found = clients.find(c => normalizeUser(c.username) === user && normalizeDigits(c.password) === pass);
+      // Announcement & Rates
+      document.getElementById("homeAnnouncement").textContent = appState.settings.announcement;
+      const r = appState.settings.rates;
+      document.getElementById("ratesLastUpdate").textContent = r.updatedAt || "02:08:54";
+      document.getElementById("sqEurSell").textContent = r.eurSell;
+      document.getElementById("sqEurBuy").textContent = r.eurBuy;
+      document.getElementById("sqGoldSell").textContent = r.goldSell;
+      document.getElementById("sqGoldBuy").textContent = r.goldBuy;
+      document.getElementById("sqTrySell").textContent = r.trySell;
+      document.getElementById("sqTryBuy").textContent = r.tryBuy;
 
-            btn.disabled = false;
+      document.getElementById("rtEurSell").textContent = r.eurSell;
+      document.getElementById("rtEurBuy").textContent = r.eurBuy;
+      document.getElementById("rtGoldSell").textContent = r.goldSell;
+      document.getElementById("rtGoldBuy").textContent = r.goldBuy;
+      document.getElementById("rtTrySell").textContent = r.trySell;
+      document.getElementById("rtTryBuy").textContent = r.tryBuy;
+      document.getElementById("rtOzGoldSell").textContent = r.ozGoldSell;
+      document.getElementById("rtOzGoldBuy").textContent = r.ozGoldBuy;
+      document.getElementById("rtOzSilverSell").textContent = r.ozSilverSell;
+      document.getElementById("rtOzSilverBuy").textContent = r.ozSilverBuy;
 
-            if (found) {
-                const session = { role: 'client', username: found.username };
-                localStorage.setItem('judi_session_v2', JSON.stringify(session));
-                await applySession(session);
-                showToast('تم تسجيل الدخول بنجاح ✓');
-            } else {
-                errBox.style.display = 'block';
-            }
-        }
+      renderIncomingTable();
+      renderOutgoingTable();
+      renderDeliveredTable();
+    }
 
-        async function refreshCurrentSession(showMsg = false) {
-            const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
-            if (!session) return;
-            await applySession(session);
-            if (showMsg) showToast('تمت مزامنة الأرصدة من قاعدة البيانات ✓');
-        }
+    function updateBalanceCard(amtId, lblId, val, name) {
+      const num = Number(val) || 0;
+      const amtEl = document.getElementById(amtId);
+      const lblEl = document.getElementById(lblId);
+      amtEl.textContent = Math.abs(num).toLocaleString("en-US");
+      if (num < 0) {
+        amtEl.classList.add("negative");
+        lblEl.classList.add("negative");
+        lblEl.textContent = `${name} عليكم`;
+      } else {
+        amtEl.classList.remove("negative");
+        lblEl.classList.remove("negative");
+        lblEl.textContent = `${name} لكم`;
+      }
+    }
 
-        async function applySession(session) {
-            document.getElementById('loginScreen').style.display = 'none';
-            const clients = await loadClients(true);
-            const gear = document.getElementById('adminGearBtn');
+    // ================= NAVIGATION & DRAWERS =================
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
 
-            if (session.role === 'admin') {
-                gear.style.display = 'inline-block';
-                const activeEditUser = normalizeUser(document.getElementById('editingUsername').value);
-                const target = clients.find(c => normalizeUser(c.username) === activeEditUser) || clients[0];
-                if (target) applyBalances(target);
-            } else {
-                gear.style.display = 'none';
-                const current = clients.find(c => normalizeUser(c.username) === normalizeUser(session.username));
-                if (current) applyBalances(current);
-            }
-        }
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      const navMap = {
+        rates: "nav-rates",
+        incomingTransfers: "nav-incoming",
+        home: "nav-home",
+        outgoingTransfers: "nav-outgoing",
+        sendTransfer: "nav-send"
+      };
+      if (navMap[viewName]) {
+        document.getElementById(navMap[viewName]).classList.add("active");
+      }
+    }
 
-        function handleLogout() {
-            localStorage.removeItem('judi_session_v2');
-            document.getElementById('loginUsername').value = '';
-            document.getElementById('loginPassword').value = '';
-            document.getElementById('adminGearBtn').style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'flex';
-        }
+    function toggleDropdownMenu() {
+      document.getElementById("dropdownMenu").classList.toggle("open");
+    }
 
-        function applyBalances(data) {
-            document.getElementById('disp-try-amount').textContent = data.tryAmount || "0";
-            document.getElementById('disp-try-label').textContent = `ليره تركيه ${data.tryType || 'عليكم'}`;
-            document.getElementById('card-try').classList.toggle('is-for-you', data.tryType === 'لكم');
+    function closeDropdownMenu() {
+      document.getElementById("dropdownMenu").classList.remove("open");
+    }
 
-            document.getElementById('disp-usd-amount').textContent = data.usdAmount || "0";
-            document.getElementById('disp-usd-label').textContent = `دولار ${data.usdType || 'عليكم'}`;
-            document.getElementById('card-usd').classList.toggle('is-for-you', data.usdType === 'لكم');
+    function toggleSubMenu(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
 
-            document.getElementById('disp-eur-amount').textContent = data.eurAmount || "0";
-            document.getElementById('disp-eur-label').textContent = `يورو ${data.eurType || 'عليكم'}`;
-            document.getElementById('card-eur').classList.toggle('is-for-you', data.eurType === 'لكم');
+    function toggleAddressDrawer() {
+      document.getElementById("addressDrawer").classList.toggle("open");
+    }
 
-            document.getElementById('disp-mq-amount').textContent = data.mqAmount || "0";
-            document.getElementById('disp-mq-label').textContent = `مقوم ${data.mqType || 'عليكم'}`;
-            document.getElementById('card-mq').classList.toggle('is-for-you', data.mqType === 'لكم');
-        }
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
 
-        function updateSyncBanner() {
-            const banner = document.getElementById('syncStatusBanner');
-            if (isCloudEnabled()) {
-                banner.style.background = '#d3f9d8';
-                banner.style.color = '#2b8a3e';
-                banner.textContent = '✓ قاعدة البيانات السحابية مفعّلة: أي إضافة أو إنقاص يعمل على كل الهواتف';
-            } else {
-                banner.style.background = '#fff3bf';
-                banner.style.color = '#856404';
-                banner.textContent = '⚠ ضع رابط Firebase داخل FIREBASE_DB_URL ليعمل على كل الهواتف';
-            }
-        }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
 
-        async function openAdminModal() {
-            resetClientForm();
-            updateSyncBanner();
-            await renderClients();
-            document.getElementById('adminModal').classList.add('open');
-        }
+    // ================= SEND TRANSFER & RECEIPT =================
+    function openTransferForm(type) {
+      document.getElementById("txType").value = type;
+      document.getElementById("transferFormTitle").textContent = type;
+      switchView("sendTransfer");
+    }
 
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.remove('open');
-        }
+    function updateFeePreview() {
+      const amt = parseFloat(document.getElementById("txAmount").value) || 0;
+      document.getElementById("txTotalPreview").textContent = (amt + FIXED_FEE).toFixed(2);
+    }
 
-        function resetClientForm() {
-            document.getElementById('editingUsername').value = "";
-            document.getElementById('clientUser').value = "";
-            document.getElementById('clientPass').value = "";
-            document.getElementById('editTryAmount').value = "0";
-            document.getElementById('editTryType').value = "عليكم";
-            document.getElementById('editUsdAmount').value = "0";
-            document.getElementById('editUsdType').value = "عليكم";
-            document.getElementById('editEurAmount').value = "0";
-            document.getElementById('editEurType').value = "عليكم";
-            document.getElementById('editMqAmount').value = "0";
-            document.getElementById('editMqType').value = "عليكم";
-            document.getElementById('saveClientBtn').innerHTML = '<span>حفظ العميل والرصيد</span> <i class="fa-solid fa-check"></i>';
-        }
+    async function submitTransfer() {
+      const type = document.getElementById("txType").value;
+      const beneficiary = document.getElementById("txBeneficiary").value.trim();
+      const phone = document.getElementById("txPhone").value.trim();
+      const destination = document.getElementById("txDestination").value.trim();
+      const currency = document.getElementById("txCurrency").value;
+      const amount = parseFloat(document.getElementById("txAmount").value);
 
-        async function saveClientAccount(e) {
-            e.preventDefault();
-            const prevUser = normalizeUser(document.getElementById('editingUsername').value);
-            const username = normalizeUser(document.getElementById('clientUser').value);
-            const password = normalizeDigits(document.getElementById('clientPass').value);
-            if (!username || !password) return;
+      if (!beneficiary || !amount || amount <= 0) {
+        alert("يرجى إدخال اسم المستفيد والمبلغ بشكل صحيح");
+        return;
+      }
 
-            const obj = {
-                username,
-                password,
-                tryAmount: String(document.getElementById('editTryAmount').value || "0"),
-                tryType: document.getElementById('editTryType').value,
-                usdAmount: String(document.getElementById('editUsdAmount').value || "0"),
-                usdType: document.getElementById('editUsdType').value,
-                eurAmount: String(document.getElementById('editEurAmount').value || "0"),
-                eurType: document.getElementById('editEurType').value,
-                mqAmount: String(document.getElementById('editMqAmount').value || "0"),
-                mqType: document.getElementById('editMqType').value
-            };
+      const client = appState.clients[currentUser.id];
+      const currentBal = Number(client.balances[currency]) || 0;
+      const totalRequired = Number((amount + FIXED_FEE).toFixed(2));
 
-            let clients = await loadClients(true);
-            if (prevUser && prevUser !== username) {
-                clients = clients.filter(c => normalizeUser(c.username) !== prevUser);
-            }
-            const existingIdx = clients.findIndex(c => normalizeUser(c.username) === username);
-            if (existingIdx >= 0) clients[existingIdx] = obj;
-            else clients.push(obj);
+      if (currentBal < totalRequired) {
+        document.getElementById("insufficientModal").classList.add("open");
+        return;
+      }
 
-            const synced = await saveClients(clients);
-            applyBalances(obj);
-            await renderClients();
-            document.getElementById('editingUsername').value = username;
-            showToast(
-                synced
-                    ? `تم حفظ رصيد (${username}) في Firebase بنجاح ✓`
-                    : `تم حفظ (${username}) محلياً — تأكد من قواعد Firebase السحابية`,
-                !synced
-            );
-        }
+      // Deduct balance
+      client.balances[currency] = Number((currentBal - totalRequired).toFixed(2));
 
-        async function editClientByUsername(targetUsername) {
-            const clients = await loadClients(true);
-            const c = clients.find(item => normalizeUser(item.username) === normalizeUser(targetUsername));
-            if (!c) return;
-            document.getElementById('editingUsername').value = c.username;
-            document.getElementById('clientUser').value = c.username;
-            document.getElementById('clientPass').value = c.password;
-            document.getElementById('editTryAmount').value = c.tryAmount;
-            document.getElementById('editTryType').value = c.tryType;
-            document.getElementById('editUsdAmount').value = c.usdAmount;
-            document.getElementById('editUsdType').value = c.usdType;
-            document.getElementById('editEurAmount').value = c.eurAmount;
-            document.getElementById('editEurType').value = c.eurType;
-            document.getElementById('editMqAmount').value = c.mqAmount;
-            document.getElementById('editMqType').value = c.mqType;
-            document.getElementById('saveClientBtn').innerHTML = '<span>تحديث بيانات العميل</span> <i class="fa-solid fa-pen"></i>';
-            applyBalances(c);
-        }
+      const receiptNo = "JD-" + Math.floor(100000 + Math.random() * 900000);
+      const today = new Date().toISOString().split("T")[0];
+      const timeNow = new Date().toTimeString().split(" ")[0];
 
-        async function deleteClientByUsername(targetUsername) {
-            let clients = await loadClients(true);
-            clients = clients.filter(item => normalizeUser(item.username) !== normalizeUser(targetUsername));
-            await saveClients(clients);
-            await renderClients();
-            showToast('تم الحذف');
-        }
+      const txObj = {
+        id: receiptNo,
+        clientId: currentUser.id,
+        clientName: client.displayName || client.username,
+        type,
+        beneficiary,
+        phone,
+        destination,
+        currency,
+        amount,
+        fee: FIXED_FEE,
+        total: totalRequired,
+        date: today,
+        time: timeNow,
+        status: "pending"
+      };
 
-        async function renderClients() {
-            const clients = await loadClients(true);
-            document.getElementById('clientsListContainer').innerHTML = clients.map((c) => {
-                const safeUser = encodeURIComponent(c.username);
-                return `
-                <div class="client-item">
-                    <div>
-                        <strong>${c.username}</strong> | الرمز: <span style="color:#2b8a3e; font-weight:700;">${c.password}</span>
-                        <div style="font-size:10px; color:#666; margin-top:2px;">
-                            ليرة: ${c.tryAmount} (${c.tryType || 'عليكم'}) | دولار: ${c.usdAmount} (${c.usdType || 'عليكم'}) | يورو: ${c.eurAmount} | مقوم: ${c.mqAmount}
-                        </div>
-                    </div>
-                    <div class="client-actions">
-                        <button type="button" class="btn-mini" style="background:#0d6efd;" onclick="editClientByUsername(decodeURIComponent('${safeUser}'))">تعديل</button>
-                        <button type="button" class="btn-mini" style="background:#dc3545;" onclick="deleteClientByUsername(decodeURIComponent('${safeUser}'))">حذف</button>
-                    </div>
-                </div>
-            `;
-            }).join('');
-        }
+      await fetch(`${DB_URL}/clients/${currentUser.id}/balances.json`, {
+        method: "PUT",
+        body: JSON.stringify(client.balances)
+      });
 
-        function switchPage(page) {
-            const homePage = document.getElementById('homePage');
-            const sendPage = document.getElementById('sendPage');
-            const subNavBar = document.getElementById('subNavBar');
-            const leftBar = document.getElementById('leftFloatingBar');
+      await fetch(`${DB_URL}/transfers/${receiptNo}.json`, {
+        method: "PUT",
+        body: JSON.stringify(txObj)
+      });
 
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      appState.transfers.unshift(txObj);
+      document.getElementById("txBeneficiary").value = "";
+      document.getElementById("txPhone").value = "";
+      document.getElementById("txDestination").value = "";
+      document.getElementById("txAmount").value = "";
+      updateFeePreview();
 
-            if (page === 'send') {
-                homePage.classList.remove('active');
-                sendPage.classList.add('active');
-                subNavBar.style.display = 'flex';
-                leftBar.style.display = 'none';
-                document.getElementById('nav-send').classList.add('active');
-                document.getElementById('transferFees').value = FIXED_FEE;
-            } else {
-                sendPage.classList.remove('active');
-                homePage.classList.add('active');
-                subNavBar.style.display = 'none';
-                leftBar.style.display = 'flex';
-                document.getElementById('nav-home').classList.add('active');
-            }
-            window.scrollTo(0, 0);
-        }
+      refreshUI();
+      showReceipt(txObj);
+    }
 
-        function calculateFees() {
-            document.getElementById('transferFees').value = FIXED_FEE;
-        }
+    function showReceipt(tx) {
+      const words = numberToArabicWords(tx.amount) + " " + currencyArabicName(tx.currency) + " فقط لا غير";
+      document.getElementById("receiptDetails").innerHTML = `
+        <div class="receipt-row"><span>رقم الإشعار:</span><span style="color:#149647;">${tx.id}</span></div>
+        <div class="receipt-row"><span>التاريخ والوقت:</span><span>${tx.date} | ${tx.time}</span></div>
+        <div class="receipt-row"><span>المرسل:</span><span>${tx.clientName}</span></div>
+        <div class="receipt-row"><span>المستفيد:</span><span>${tx.beneficiary}</span></div>
+        <div class="receipt-row"><span>الهاتف:</span><span>${tx.phone || "---"}</span></div>
+        <div class="receipt-row"><span>الجهة:</span><span>${tx.destination || "---"}</span></div>
+        <div class="receipt-row"><span>نوع الحوالة:</span><span>${tx.type}</span></div>
+        <div class="receipt-row"><span>المبلغ:</span><span>${tx.amount} ${tx.currency}</span></div>
+        <div class="receipt-row"><span>العمولة:</span><span>${tx.fee} ${tx.currency}</span></div>
+        <div style="margin-top:10px; padding:8px; background:#f1f5f9; border-radius:6px; font-size:13px; font-weight:800; text-align:center;">
+          فقط: ${words}
+        </div>
+      `;
+      document.getElementById("receiptModal").classList.add("open");
+    }
 
-        function numberToArabicWords(num) {
-            const n = Math.floor(Math.abs(Number(num) || 0));
-            if (n === 0) return 'صفر';
-            const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
-            const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
-            const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+    // ================= TABLES RENDERING =================
+    function renderIncomingTable() {
+      const q = (document.getElementById("incomingSearch").value || "").trim().toLowerCase();
+      const rows = appState.incoming.filter(item => {
+        const matchUser = currentUser.role === "admin" || item.clientId === currentUser.id;
+        const matchSearch = !q || item.beneficiary.toLowerCase().includes(q) || String(item.amount).includes(q);
+        return matchUser && matchSearch;
+      });
 
-            function underThousand(x) {
-                const parts = [];
-                const h = Math.floor(x / 100);
-                const rem = x % 100;
-                if (h > 0) parts.push(hundreds[h]);
-                if (rem > 0) {
-                    if (rem < 10) {
-                        parts.push(ones[rem]);
-                    } else if (rem === 10) {
-                        parts.push('عشرة');
-                    } else if (rem < 20) {
-                        parts.push(ones[rem - 10] + ' عشر');
-                    } else {
-                        const o = rem % 10;
-                        const t = Math.floor(rem / 10);
-                        if (o > 0) parts.push(ones[o] + ' و' + tens[t]);
-                        else parts.push(tens[t]);
-                    }
-                }
-                return parts.join(' و');
-            }
+      const tbody = document.getElementById("incomingTableBody");
+      const footer = document.getElementById("incomingFooterCount");
 
-            const thousands = Math.floor(n / 1000);
-            const rest = n % 1000;
-            const out = [];
-            if (thousands > 0) {
-                if (thousands === 1) out.push('ألف');
-                else if (thousands === 2) out.push('ألفان');
-                else if (thousands <= 10) out.push(ones[thousands] + ' آلاف');
-                else out.push(underThousand(thousands) + ' ألف');
-            }
-            if (rest > 0) out.push(underThousand(rest));
-            return out.join(' و');
-        }
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">ليست هناك بيانات متاحة في الجدول</td></tr>`;
+        footer.textContent = "يعرض 0 إلى 0 من أصل 0 سجل";
+        return;
+      }
 
-        function getCurrencyShortName(currLabel) {
-            if (currLabel.includes('دولار')) return 'دولار';
-            if (currLabel.includes('تركية')) return 'ليرة تركية';
-            if (currLabel.includes('يورو')) return 'يورو';
-            if (currLabel.includes('سورية')) return 'ليرة سورية';
-            return currLabel;
-        }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.beneficiary}</td>
+          <td>${r.fee}</td>
+          <td style="color:#149647;">${r.amount} ${r.currency}</td>
+        </tr>
+      `).join("");
+      footer.textContent = `يعرض 1 إلى ${rows.length} من أصل ${rows.length} سجل`;
+    }
 
-        function openReceiptModal(data) {
-            const now = new Date();
-            const pad = v => String(v).padStart(2, '0');
-            const formattedDate = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-            const noticeNo = 'JN' + Math.floor(1000000000 + Math.random() * 9000000000);
-            const secretPin = String(Math.floor(10000 + Math.random() * 90000));
-            const currShort = getCurrencyShortName(data.currency);
-            const formattedNum = Number(data.amount).toLocaleString('en-US') + ' ' + currShort;
-            const wordsText = numberToArabicWords(data.amount) + ' ' + currShort;
+    function renderOutgoingTable() {
+      const q = (document.getElementById("outgoingSearch").value || "").trim().toLowerCase();
+      const rows = appState.transfers.filter(t => {
+        const matchUser = currentUser.role === "admin" || t.clientId === currentUser.id;
+        const matchSearch = !q || t.beneficiary.toLowerCase().includes(q) || t.id.toLowerCase().includes(q);
+        return matchUser && matchSearch;
+      });
 
-            const addressCombined = [
-                data.destination,
-                data.address ? `عنوان: ${data.address}` : '',
-                data.notes ? `ملاحظات: ${data.notes}` : ''
-            ].filter(Boolean).join(' - ');
+      const tbody = document.getElementById("outgoingTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">ليست هناك بيانات متاحة في الجدول</td></tr>`;
+        return;
+      }
 
-            document.getElementById('recSource').textContent = data.sender || 'حساب العميل';
-            document.getElementById('recDestination').textContent = data.destination;
-            document.getElementById('recDate').textContent = formattedDate;
-            document.getElementById('recNoticeNo').textContent = noticeNo;
-            document.getElementById('recSecretPin').textContent = secretPin;
-            document.getElementById('recBeneficiary').textContent = data.beneficiary;
-            document.getElementById('recPhone').textContent = data.phone || '00';
-            document.getElementById('recAmountNum').textContent = formattedNum;
-            document.getElementById('recAmountWords').textContent = wordsText;
-            document.getElementById('recAddressDetails').textContent = addressCombined;
+      const statusLabels = {
+        pending: `<span class="badge-status st-pending">بانتظار التسليم</span>`,
+        delivered: `<span class="badge-status st-delivered">مسلمة</span>`,
+        deleted: `<span class="badge-status st-deleted">محذوفة</span>`
+      };
 
-            document.getElementById('receiptModal').classList.add('open');
-        }
+      tbody.innerHTML = rows.map(t => `
+        <tr>
+          <td>${t.beneficiary}</td>
+          <td>${t.amount} ${t.currency}</td>
+          <td>${statusLabels[t.status] || statusLabels.pending}</td>
+          <td><button onclick='showReceipt(${JSON.stringify(t)})' style="border:none; background:#0b2e3b; color:#fff; padding:4px 8px; border-radius:6px; cursor:pointer;">📄</button></td>
+        </tr>
+      `).join("");
+    }
 
-        function closeReceiptModal() {
-            document.getElementById('receiptModal').classList.remove('open');
-        }
+    function renderDeliveredTable() {
+      const rows = appState.transfers.filter(t =>
+        (currentUser.role === "admin" || t.clientId === currentUser.id) && t.status === "delivered"
+      );
+      const tbody = document.getElementById("deliveredTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">ليست هناك حوالات مسلمة حالياً</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(t => `
+        <tr>
+          <td>${t.beneficiary}</td>
+          <td style="color:#149647;">${t.amount} ${t.currency}</td>
+          <td>${t.date}</td>
+        </tr>
+      `).join("");
+    }
 
-        function buildReceiptText() {
-            return [
-                'شركة جودي',
-                `المصدر: ${document.getElementById('recSource').textContent}`,
-                `الوجهة: ${document.getElementById('recDestination').textContent}`,
-                `التاريخ: ${document.getElementById('recDate').textContent}`,
-                `رقم الاشعار: ${document.getElementById('recNoticeNo').textContent}`,
-                `الرقم السري: ${document.getElementById('recSecretPin').textContent}`,
-                `المستفيد: ${document.getElementById('recBeneficiary').textContent}`,
-                `الجوال: ${document.getElementById('recPhone').textContent}`,
-                `المبلغ رقما: ${document.getElementById('recAmountNum').textContent}`,
-                `المبلغ كتابة: ${document.getElementById('recAmountWords').textContent}`,
-                `عنوان التسليم: ${document.getElementById('recAddressDetails').textContent}`
-            ].join('\n');
-        }
+    // ================= STATEMENT (كشف حساب) =================
+    function initDefaultDates() {
+      const today = new Date();
+      const weekAgo = new Date();
+      weekAgo.setDate(today.getDate() - 7);
+      document.getElementById("stmtToDate").value = today.toISOString().split("T")[0];
+      document.getElementById("stmtFromDate").value = weekAgo.toISOString().split("T")[0];
+    }
+    initDefaultDates();
 
-        function copyReceiptInfo() {
-            const text = buildReceiptText();
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('تم نسخ معلومات الإشعار بنجاح ✓');
-            }).catch(() => {
-                showToast('تم نسخ المعلومات');
-            });
-        }
+    function applyStatementPreset() {
+      const preset = document.getElementById("stmtPeriod").value;
+      const today = new Date();
+      const from = new Date();
+      if (preset === "today") {
+        // same day
+      } else if (preset === "week") {
+        from.setDate(today.getDate() - 7);
+      } else if (preset === "month") {
+        from.setDate(today.getDate() - 30);
+      } else if (preset === "all") {
+        from.setFullYear(2020);
+      } else {
+        return;
+      }
+      document.getElementById("stmtFromDate").value = from.toISOString().split("T")[0];
+      document.getElementById("stmtToDate").value = today.toISOString().split("T")[0];
+    }
 
-        function shareReceipt() {
-            const text = buildReceiptText();
-            if (navigator.share) {
-                navigator.share({ title: 'إشعار حوالة - شركة جودي', text }).catch(() => {});
-            } else {
-                copyReceiptInfo();
-            }
-        }
+    function renderStatement() {
+      const cur = document.getElementById("stmtCurrency").value;
+      const from = document.getElementById("stmtFromDate").value;
+      const to = document.getElementById("stmtToDate").value;
 
-        function copyTransferDetails() {
-            const name = document.getElementById('beneficiaryName').value || '-';
-            const phone = document.getElementById('beneficiaryPhone').value || '-';
-            const dest = document.getElementById('destinationSelect').value || '-';
-            const curr = document.getElementById('sendCurrency').value || '-';
-            const amount = document.getElementById('sendAmount').value || '0';
-            const fees = document.getElementById('transferFees').value || FIXED_FEE;
-            const notes = document.getElementById('transferNotes').value || '-';
+      const outRows = appState.transfers
+        .filter(t => (currentUser.role === "admin" || t.clientId === currentUser.id) && t.currency === cur && (!from || t.date >= from) && (!to || t.date <= to))
+        .map(t => ({ date: t.date, desc: `صادر: ${t.beneficiary}`, amount: `-${t.amount}`, fee: t.fee }));
 
-            const text = `شركة جودي للحوالات\nالمستفيد: ${name}\nالهاتف: ${phone}\nالجهة: ${dest}\nالمبلغ: ${amount} ${curr}\nالأجور: ${fees}\nملاحظات: ${notes}`;
+      const inRows = appState.incoming
+        .filter(i => (currentUser.role === "admin" || i.clientId === currentUser.id) && i.currency === cur && (!from || i.date >= from) && (!to || i.date <= to))
+        .map(i => ({ date: i.date, desc: `وارد: ${i.beneficiary}`, amount: `+${i.amount}`, fee: i.fee }));
 
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('تم نسخ بيانات الحوالة بنجاح ✓');
-            }).catch(() => {
-                showToast('تم نسخ البيانات');
-            });
-        }
+      const all = [...outRows, ...inRows];
+      const tbody = document.getElementById("statementTableBody");
+      document.getElementById("statementResultBox").style.display = "block";
 
-        async function handleTransferSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('beneficiaryName').value.trim();
-            const phone = document.getElementById('beneficiaryPhone').value.trim();
-            const destination = document.getElementById('destinationSelect').value;
-            const curr = document.getElementById('sendCurrency').value;
-            const amount = parseFloat(document.getElementById('sendAmount').value);
-            const notes = document.getElementById('transferNotes').value.trim();
-            const address = document.getElementById('transferAddress').value.trim();
-            const fees = FIXED_FEE;
+      if (all.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">لا توجد حركات مالية في هذه الفترة</td></tr>`;
+        return;
+      }
 
-            if (!name || !destination || !curr || isNaN(amount) || amount <= 0) {
-                showToast('يرجى تعبئة الحقول المطلوبة بشكل صحيح', true);
-                return;
-            }
+      tbody.innerHTML = all.map(r => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.desc}</td>
+          <td style="direction:ltr; color:${r.amount.startsWith('+') ? '#149647' : '#dc2626'};">${r.amount}</td>
+          <td>${r.fee}</td>
+        </tr>
+      `).join("");
+    }
 
-            const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
-            const clients = await loadClients(true);
+    function printStatement() {
+      renderStatement();
+      const content = document.getElementById("statementResultBox").innerHTML;
+      const win = window.open("", "_blank");
+      win.document.write(`<html dir="rtl"><head><title>كشف حساب - شركة جودي</title></head><body style="font-family:sans-serif;padding:20px;">${content}</body></html>`);
+      win.document.close();
+      win.print();
+    }
 
-            if (session && session.role === 'client') {
-                const clientIdx = clients.findIndex(c => normalizeUser(c.username) === normalizeUser(session.username));
-                if (clientIdx >= 0) {
-                    const client = clients[clientIdx];
-                    let fieldKey = null;
-                    if (curr === 'دولار أمريكي') fieldKey = 'usdAmount';
-                    else if (curr === 'ليرة تركية') fieldKey = 'tryAmount';
-                    else if (curr === 'يورو') fieldKey = 'eurAmount';
+    // ================= ADMIN PANEL FUNCTIONS =================
+    function openAdminPanel() {
+      const sel1 = document.getElementById("adminClientSelect");
+      const sel2 = document.getElementById("admIncClientSelect");
+      const opts = Object.keys(appState.clients).map(k => {
+        const c = appState.clients[k];
+        return `<option value="${k}">${c.displayName} (${c.username})</option>`;
+      }).join("");
+      sel1.innerHTML = opts;
+      sel2.innerHTML = opts;
 
-                    if (fieldKey) {
-                        const currentBalance = parseFloat(client[fieldKey]) || 0;
-                        const totalRequired = amount + fees;
-                        if (currentBalance < totalRequired) {
-                            applyBalances(client);
-                            showToast('عزز رصيدك', true);
-                            return;
-                        }
-                        const updatedBalance = Math.max(0, +(currentBalance - totalRequired).toFixed(4));
-                        client[fieldKey] = String(updatedBalance);
-                        clients[clientIdx] = client;
-                        await saveClients(clients);
-                        applyBalances(client);
-                    }
-                }
-            }
+      loadClientToAdminForm();
+      renderAdminOutgoingList();
 
-            openReceiptModal({
-                sender: session ? session.username : 'عميل',
-                beneficiary: name,
-                phone: phone || '00',
-                destination,
-                currency: curr,
-                amount,
-                notes,
-                address
-            });
+      document.getElementById("admAnnouncementInput").value = appState.settings.announcement;
+      const r = appState.settings.rates;
+      document.getElementById("admEurSell").value = r.eurSell;
+      document.getElementById("admEurBuy").value = r.eurBuy;
+      document.getElementById("admGoldSell").value = r.goldSell;
+      document.getElementById("admGoldBuy").value = r.goldBuy;
+      document.getElementById("admTrySell").value = r.trySell;
+      document.getElementById("admTryBuy").value = r.tryBuy;
+      document.getElementById("admOzGoldSell").value = r.ozGoldSell;
+      document.getElementById("admOzGoldBuy").value = r.ozGoldBuy;
+      document.getElementById("admOzSilverSell").value = r.ozSilverSell;
+      document.getElementById("admOzSilverBuy").value = r.ozSilverBuy;
 
-            document.getElementById('transferForm').reset();
-            document.getElementById('transferFees').value = FIXED_FEE;
-        }
+      document.getElementById("adminModal").classList.add("open");
+    }
 
-        function showToast(msg, isError = false) {
-            const toast = document.getElementById('toastAlert');
-            toast.textContent = msg;
-            toast.classList.toggle('is-error', Boolean(isError));
-            toast.style.display = 'block';
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3000);
-        }
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll(".admin-tab-content").forEach(el => el.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
 
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-        }
-    </script>
+    function loadClientToAdminForm() {
+      const key = document.getElementById("adminClientSelect").value;
+      const c = appState.clients[key];
+      if (!c) return;
+      document.getElementById("admDisplayName").value = c.displayName || "";
+      document.getElementById("admAddress").value = c.address || "";
+      document.getElementById("admBoxNo").value = c.boxNumber || "";
+      document.getElementById("admBalUsd").value = c.balances.USD || 0;
+      document.getElementById("admBalTry").value = c.balances.TRY || 0;
+      document.getElementById("admBalEur").value = c.balances.EUR || 0;
+      document.getElementById("admBalMuq").value = c.balances.MUQ || 0;
+    }
+
+    async function saveAdminClientChanges() {
+      const key = document.getElementById("adminClientSelect").value;
+      const c = appState.clients[key];
+      c.displayName = document.getElementById("admDisplayName").value.trim() || c.username;
+      c.address = document.getElementById("admAddress").value.trim();
+      c.boxNumber = document.getElementById("admBoxNo").value.trim();
+      c.balances = {
+        USD: parseFloat(document.getElementById("admBalUsd").value) || 0,
+        TRY: parseFloat(document.getElementById("admBalTry").value) || 0,
+        EUR: parseFloat(document.getElementById("admBalEur").value) || 0,
+        MUQ: parseFloat(document.getElementById("admBalMuq").value) || 0
+      };
+
+      await fetch(`${DB_URL}/clients/${key}.json`, {
+        method: "PUT",
+        body: JSON.stringify(c)
+      });
+
+      refreshUI();
+      alert("تم حفظ بيانات العميل والعنوان والرصيد في قاعدة البيانات بنجاح ✅");
+    }
+
+    async function adminAddIncomingTransfer() {
+      const key = document.getElementById("admIncClientSelect").value;
+      const beneficiary = document.getElementById("admIncName").value.trim();
+      const amount = parseFloat(document.getElementById("admIncAmount").value) || 0;
+      const fee = parseFloat(document.getElementById("admIncFee").value) || 0;
+      const currency = document.getElementById("admIncCurrency").value;
+
+      if (!beneficiary || amount <= 0) {
+        alert("يرجى إدخال اسم المستفيد والمبلغ");
+        return;
+      }
+
+      const id = "IN-" + Date.now();
+      const incObj = {
+        id,
+        clientId: key,
+        beneficiary,
+        amount,
+        fee,
+        currency,
+        date: new Date().toISOString().split("T")[0]
+      };
+
+      const client = appState.clients[key];
+      client.balances[currency] = Number(((Number(client.balances[currency]) || 0) + amount).toFixed(2));
+
+      await fetch(`${DB_URL}/incoming/${id}.json`, { method: "PUT", body: JSON.stringify(incObj) });
+      await fetch(`${DB_URL}/clients/${key}/balances.json`, { method: "PUT", body: JSON.stringify(client.balances) });
+
+      appState.incoming.unshift(incObj);
+      document.getElementById("admIncName").value = "";
+      document.getElementById("admIncAmount").value = "";
+      refreshUI();
+      alert("تمت إضافة الحوالة الواردة وتحديث رصيد العميل بنجاح ✅");
+    }
+
+    function renderAdminOutgoingList() {
+      const box = document.getElementById("adminOutgoingList");
+      if (appState.transfers.length === 0) {
+        box.innerHTML = "<div style='font-size:13px; color:#64748b;'>لا توجد حوالات صادرة حالياً</div>";
+        return;
+      }
+      box.innerHTML = appState.transfers.map(t => `
+        <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:6px; font-size:12px;">
+          <div><strong>${t.beneficiary}</strong> — ${t.amount} ${t.currency} (${t.id})</div>
+          <div style="margin-top:6px; display:flex; gap:6px;">
+            <button onclick="updateTxStatus('${t.id}', 'delivered')" style="background:#16a34a; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">تسليم</button>
+            <button onclick="updateTxStatus('${t.id}', 'pending')" style="background:#d97706; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">انتظار</button>
+            <button onclick="updateTxStatus('${t.id}', 'deleted')" style="background:#dc2626; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateTxStatus(txId, status) {
+      await fetch(`${DB_URL}/transfers/${txId}/status.json`, {
+        method: "PUT",
+        body: JSON.stringify(status)
+      });
+      const tx = appState.transfers.find(t => t.id === txId);
+      if (tx) tx.status = status;
+      renderAdminOutgoingList();
+      refreshUI();
+    }
+
+    async function saveAdminGlobalSettings() {
+      appState.settings.announcement = document.getElementById("admAnnouncementInput").value.trim();
+      appState.settings.rates = {
+        eurSell: document.getElementById("admEurSell").value,
+        eurBuy: document.getElementById("admEurBuy").value,
+        goldSell: document.getElementById("admGoldSell").value,
+        goldBuy: document.getElementById("admGoldBuy").value,
+        trySell: document.getElementById("admTrySell").value,
+        tryBuy: document.getElementById("admTryBuy").value,
+        ozGoldSell: document.getElementById("admOzGoldSell").value,
+        ozGoldBuy: document.getElementById("admOzGoldBuy").value,
+        ozSilverSell: document.getElementById("admOzSilverSell").value,
+        ozSilverBuy: document.getElementById("admOzSilverBuy").value,
+        updatedAt: new Date().toTimeString().split(" ")[0]
+      };
+
+      await fetch(`${DB_URL}/settings.json`, {
+        method: "PUT",
+        body: JSON.stringify(appState.settings)
+      });
+
+      refreshUI();
+      alert("تم حفظ أسعار الصرف ونص الإعلان بنجاح ✅");
+    }
+
+    // Initial sync on load
+    syncFromFirebase(false);
+  </script>
 </body>
 </html>
