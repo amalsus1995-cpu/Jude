@@ -790,7 +790,7 @@
                 </div>
 
                 <div class="login-input-group">
-                    <input type="password" inputmode="numeric" pattern="[0-9]*" id="loginPassword" class="login-input" placeholder="كلمة السر" required>
+                    <input type="password" inputmode="numeric" id="loginPassword" class="login-input" placeholder="كلمة السر" required>
                     <i class="fa-solid fa-lock login-input-icon"></i>
                 </div>
 
@@ -820,7 +820,7 @@
                     </div>
                     <div>
                         <label class="form-label">كلمة السر (أرقام فقط)</label>
-                        <input type="text" inputmode="numeric" pattern="[0-9]+" id="clientPass" class="form-control" placeholder="مثال: 123 أو 55" required>
+                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 123 أو 55" required>
                     </div>
                 </div>
 
@@ -1162,14 +1162,15 @@
     </nav>
 
     <script>
-        // 1. ضع رابط Firebase Realtime Database هنا (بدون / في النهاية)
+        // ضع رابط Firebase Realtime Database هنا لكي يعمل أي عميل تضيفه من أي هاتف في العالم
         // مثال: "https://judi-transfer-default-rtdb.firebaseio.com"
         const FIREBASE_DB_URL = "";
 
-        // 2. بيانات الدخول الخاصة بك كمدير
+        // بيانات دخول المدير
         const ADMIN_USER = "admin";
         const ADMIN_PASS = "1234";
 
+        // العملاء الافتراضيون (يظهرون على كل الهواتف مباشرة حتى بدون Firebase)
         const initialClients = [
             {
                 username: "عميل1",
@@ -1181,52 +1182,83 @@
             }
         ];
 
+        // تحويل الأرقام العربية والفارسية إلى إنجليزية وتنظيف الفراغات
+        function normalizeDigits(str) {
+            return String(str || '')
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[^0-9]/g, '');
+        }
+
+        function normalizeUsername(str) {
+            return String(str || '').trim();
+        }
+
         function isCloudEnabled() {
-            return FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://");
+            return FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith("https://");
         }
 
         async function fetchClientsFromStorage() {
+            let baseList = initialClients;
+            const stored = localStorage.getItem('judi_clients_db');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        baseList = parsed;
+                    }
+                } catch (e) {}
+            }
+
             if (isCloudEnabled()) {
                 try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/clients.json`);
-                    const data = await res.json();
-                    if (!data) {
-                        await pushClientsToStorage(initialClients);
-                        return initialClients;
+                    const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+                    const res = await fetch(`${cleanUrl}/clients.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data) {
+                            const cloudList = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                            if (cloudList.length > 0) {
+                                localStorage.setItem('judi_clients_db', JSON.stringify(cloudList));
+                                return cloudList;
+                            }
+                        } else {
+                            await pushClientsToStorage(baseList);
+                            return baseList;
+                        }
                     }
-                    const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                    localStorage.setItem('judi_clients_db', JSON.stringify(list));
-                    return list;
                 } catch (err) {
-                    const stored = localStorage.getItem('judi_clients_db');
-                    return stored ? JSON.parse(stored) : initialClients;
+                    console.warn('Cloud sync fallback:', err);
                 }
-            } else {
-                const stored = localStorage.getItem('judi_clients_db');
-                if (!stored) {
-                    localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
-                    return initialClients;
-                }
-                return JSON.parse(stored);
             }
+
+            if (!stored) {
+                localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
+            }
+            return baseList;
         }
 
         async function pushClientsToStorage(list) {
             localStorage.setItem('judi_clients_db', JSON.stringify(list));
             if (isCloudEnabled()) {
-                await fetch(`${FIREBASE_DB_URL}/clients.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(list)
-                });
+                try {
+                    const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+                    await fetch(`${cleanUrl}/clients.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(list)
+                    });
+                } catch (err) {
+                    console.warn('Cloud push failed:', err);
+                }
             }
         }
 
         document.getElementById('loginPassword').addEventListener('input', function() {
-            this.value = this.value.replace(/[^0-9]/g, '');
+            this.value = normalizeDigits(this.value);
         });
         document.getElementById('clientPass').addEventListener('input', function() {
-            this.value = this.value.replace(/[^0-9]/g, '');
+            this.value = normalizeDigits(this.value);
         });
 
         window.addEventListener('DOMContentLoaded', async () => {
@@ -1238,8 +1270,8 @@
 
         async function handleLogin(e) {
             e.preventDefault();
-            const user = document.getElementById('loginUsername').value.trim();
-            const pass = document.getElementById('loginPassword').value.trim();
+            const user = normalizeUsername(document.getElementById('loginUsername').value);
+            const pass = normalizeDigits(document.getElementById('loginPassword').value);
             const errBox = document.getElementById('loginError');
             const btn = document.getElementById('loginSubmitBtn');
 
@@ -1256,7 +1288,10 @@
             }
 
             const clients = await fetchClientsFromStorage();
-            const found = clients.find(c => String(c.username).trim() === user && String(c.password).trim() === pass);
+            const found = clients.find(c =>
+                normalizeUsername(c.username) === user &&
+                normalizeDigits(c.password) === pass
+            );
 
             btn.disabled = false;
 
@@ -1282,7 +1317,7 @@
                 }
             } else {
                 gearBtn.style.display = 'none';
-                const currentClient = clients.find(c => String(c.username).trim() === String(session.username).trim());
+                const currentClient = clients.find(c => normalizeUsername(c.username) === normalizeUsername(session.username));
                 if (currentClient) {
                     applyBalancesToUI(currentClient);
                 }
@@ -1343,8 +1378,8 @@
         async function saveClientAccount(e) {
             e.preventDefault();
             const idx = parseInt(document.getElementById('editingIndex').value);
-            const username = document.getElementById('clientUser').value.trim();
-            const password = document.getElementById('clientPass').value.trim();
+            const username = normalizeUsername(document.getElementById('clientUser').value);
+            const password = normalizeDigits(document.getElementById('clientPass').value);
 
             if (!username || !password) return;
 
@@ -1365,7 +1400,7 @@
             if (idx >= 0) {
                 clients[idx] = clientObj;
             } else {
-                const existingIdx = clients.findIndex(c => String(c.username).trim() === username);
+                const existingIdx = clients.findIndex(c => normalizeUsername(c.username) === username);
                 if (existingIdx >= 0) {
                     clients[existingIdx] = clientObj;
                 } else {
@@ -1377,7 +1412,7 @@
             applyBalancesToUI(clientObj);
             await renderClientsList();
             resetClientForm();
-            showToast(`تم حفظ حساب (${username}) وأرصدته بنجاح ✓`);
+            showToast(isCloudEnabled() ? `تم حفظ (${username}) في السحابة ✓` : `تم حفظ (${username}) محلياً ✓`);
         }
 
         async function editClient(idx) {
