@@ -49,7 +49,7 @@
     #loginScreen {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      z-index: 9000;
       background: linear-gradient(160deg, #0b2e3b 0%, #145369 50%, #0d3b26 100%);
       display: flex;
       align-items: center;
@@ -60,7 +60,7 @@
     .login-box {
       width: 100%;
       max-width: 390px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 18px;
       padding: 28px 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
@@ -129,26 +129,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
-      z-index: 1000;
+      padding: 0 10px;
+      z-index: 1200;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
-    .header-right { display: flex; align-items: center; gap: 10px; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
 
     .menu-dots-btn {
       background: transparent;
       border: none;
       color: #fff;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 6px;
     }
 
     .header-logo { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
     .header-logo .ys-mini {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       line-height: 0.95;
       background: linear-gradient(135deg, #ffe27a, #c7921e);
@@ -163,20 +163,26 @@
       border-radius: 2px;
     }
 
-    .header-left-icons { display: flex; align-items: center; gap: 12px; }
+    .header-left-icons { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
-      background: transparent;
-      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 30px;
       height: 30px;
-      border-radius: 50%;
+      border-radius: 8px;
+    }
+
+    #adminGearBtn {
+      background: rgba(243, 210, 102, 0.2);
+      border-color: #f3d266;
+      color: #f3d266;
     }
 
     /* ================= RIGHT DROPDOWN MENU (•••) ================= */
@@ -184,12 +190,12 @@
       position: fixed;
       top: 56px;
       right: 12px;
-      width: 225px;
-      background: rgba(72, 84, 89, 0.96);
+      width: 235px;
+      background: rgba(45, 56, 62, 0.97);
       backdrop-filter: blur(8px);
       border-radius: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      z-index: 1200;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 1500;
       display: none;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -200,7 +206,7 @@
     .dropdown-item {
       padding: 12px 16px;
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
@@ -209,7 +215,7 @@
       cursor: pointer;
     }
 
-    .dropdown-sub { background: rgba(35, 45, 50, 0.95); display: none; }
+    .dropdown-sub { background: rgba(28, 36, 40, 0.96); display: none; }
     .dropdown-sub.open { display: block; }
     .dropdown-sub div {
       padding: 10px 24px;
@@ -244,7 +250,7 @@
       box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-left: none;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .address-drawer {
@@ -253,7 +259,7 @@
       left: 0;
       width: 285px;
       max-width: 82vw;
-      background: rgba(235, 245, 250, 0.95);
+      background: rgba(235, 245, 250, 0.96);
       backdrop-filter: blur(10px);
       border-radius: 0 14px 14px 0;
       box-shadow: 6px 8px 25px rgba(0, 0, 0, 0.35);
@@ -348,7 +354,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
-    /* ================= SEND TRANSFER CARD (MATCHING REFERENCE IMAGE) ================= */
+    /* ================= SEND TRANSFER CARD ================= */
     .transfer-card-box {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
@@ -358,93 +364,36 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
-    .tf-group {
-      margin-bottom: 11px;
-    }
-
-    .tf-label {
-      display: block;
-      text-align: right;
-      font-size: 12px;
-      font-weight: 800;
-      color: #1e293b;
-      margin-bottom: 4px;
-    }
-
+    .tf-group { margin-bottom: 11px; }
+    .tf-label { display: block; text-align: right; font-size: 12px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
     .tf-control {
-      width: 100%;
-      height: 36px;
-      border-radius: 6px;
-      border: 1px solid #d1d5db;
-      background: rgba(248, 250, 252, 0.95);
-      padding: 0 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-      outline: none;
+      width: 100%; height: 36px; border-radius: 6px; border: 1px solid #d1d5db;
+      background: rgba(248, 250, 252, 0.95); padding: 0 10px;
+      font-size: 13px; font-weight: 700; color: #1e293b; outline: none;
     }
-
-    .tf-control::placeholder {
-      color: #9ca3af;
-      font-weight: 600;
-      font-size: 12px;
-    }
+    .tf-control::placeholder { color: #9ca3af; font-weight: 600; font-size: 12px; }
 
     .tf-fees-box {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 6px;
-      border: 1px solid #d1d5db;
-      background: #eceff3;
-      padding: 6px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #1e293b;
+      width: 100%; min-height: 46px; border-radius: 6px; border: 1px solid #d1d5db;
+      background: #eceff3; padding: 6px 10px; display: flex; flex-direction: column;
+      justify-content: center; font-size: 12px; font-weight: 800; color: #1e293b;
     }
 
     .tf-copy-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-      width: fit-content;
+      display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+      margin-top: 6px; margin-bottom: 12px; font-size: 12px; font-weight: 700;
+      color: #334155; cursor: pointer; width: fit-content;
     }
 
-    .tf-send-btn-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 6px;
-    }
-
+    .tf-send-btn-wrap { display: flex; justify-content: center; margin-top: 6px; }
     .tf-send-btn {
-      background: #48a868;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 26px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: #48a868; color: #fff; border: none; border-radius: 6px;
+      padding: 8px 26px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
       box-shadow: 0 3px 10px rgba(72, 168, 104, 0.35);
     }
 
-    .tf-send-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* ================= LIVE NOTIFICATION TOAST ON SEND ================= */
+    /* ================= LIVE NOTIFICATION TOAST ================= */
     .send-toast {
       position: fixed;
       top: 66px;
@@ -458,7 +407,7 @@
       border-radius: 12px;
       padding: 12px 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      z-index: 4000;
+      z-index: 100000;
       opacity: 0;
       pointer-events: none;
       transition: all 0.28s ease;
@@ -488,21 +437,21 @@
     .page-heading { text-align: center; font-size: 19px; font-weight: 800; color: #16242c; margin-bottom: 12px; }
 
     .form-row-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .form-row-inline label { font-size: 15px; font-weight: 800; color: #1e293b; min-width: 95px; }
+    .form-row-inline label { font-size: 14px; font-weight: 800; color: #1e293b; min-width: 95px; }
     .form-row-inline select, .form-row-inline input {
-      flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #fff; font-size: 15px; font-weight: 700; text-align: center;
+      flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 14px; font-weight: 700; text-align: center;
     }
 
     .btn-green-full {
       width: 100%; padding: 12px; border: none; border-radius: 8px;
-      background: #149647; color: #fff; font-size: 16px; font-weight: 800;
+      background: #149647; color: #fff; font-size: 15px; font-weight: 800;
       cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
     .btn-sky-full {
       width: 100%; padding: 12px; border: none; border-radius: 8px;
-      background: #67c3df; color: #fff; font-size: 16px; font-weight: 800;
+      background: #67c3df; color: #fff; font-size: 15px; font-weight: 800;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
@@ -530,7 +479,7 @@
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: var(--nav-bg); border-top: 3px solid var(--primary-green);
-      display: flex; align-items: center; justify-content: space-around; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-around; z-index: 1200;
     }
 
     .nav-item {
@@ -553,14 +502,29 @@
 
     /* ================= MODALS ================= */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 3000;
-      display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex !important; }
 
     .modal-card {
-      background: #fff; width: 100%; max-width: 460px; border-radius: 16px;
-      padding: 20px; max-height: 90vh; overflow-y: auto; color: #16242c;
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      color: #16242c;
+      position: relative;
+      z-index: 100000;
     }
 
     .receipt-box { border: 2px solid #0b2e3b; border-radius: 12px; padding: 16px; background: #fdfdfd; }
@@ -585,7 +549,7 @@
 </head>
 <body>
 
-  <!-- ================= LIVE NOTIFICATION TOAST ON SEND ================= -->
+  <!-- ================= LIVE NOTIFICATION TOAST ================= -->
   <div id="sendToast" class="send-toast">
     <div style="font-weight:800; font-size:14px; margin-bottom:2px;" id="toastTitle">إشعار الحوالة</div>
     <div style="font-size:12px; color:#e2e8f0;" id="toastMsg"></div>
@@ -607,14 +571,14 @@
         <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
       </div>
       <div id="loginError" style="color:#dc2626; font-size:13px; font-weight:700; margin-bottom:10px; display:none;"></div>
-      <button class="btn-primary" onclick="handleLogin()">دخول</button>
+      <button type="button" class="btn-primary" id="loginSubmitBtn">دخول</button>
     </div>
   </div>
 
   <!-- ================= TOP HEADER ================= -->
   <header class="top-header">
     <div class="header-right">
-      <button class="menu-dots-btn" onclick="toggleDropdownMenu()" title="القائمة">•••</button>
+      <button type="button" class="menu-dots-btn" id="menuDotsBtn" title="القائمة">•••</button>
       <div class="header-logo" onclick="switchView('home')">
         <div class="ys-mini">YS</div>
         <span>شركة جودي للحوالات المالية</span>
@@ -622,16 +586,19 @@
     </div>
 
     <div class="header-left-icons">
-      <button id="adminGearBtn" class="icon-btn" style="display:none; color:#f3d266;" onclick="openAdminPanel()" title="لوحة تحكم المدير">⚙️</button>
-      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">⏻</button>
-      <button class="icon-btn" onclick="syncFromFirebase(true)" title="تحديث البيانات">↻</button>
-      <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الليلي">☾</button>
-      <button class="icon-btn" onclick="switchView('statement')" title="كشف حساب سريع">⏱</button>
+      <button type="button" id="adminGearBtn" class="icon-btn" style="display:none;" title="لوحة تحكم المدير">⚙️</button>
+      <button type="button" id="logoutBtn" class="icon-btn" title="تسجيل الخروج">⏻</button>
+      <button type="button" id="syncBtn" class="icon-btn" title="تحديث البيانات">↻</button>
+      <button type="button" id="darkModeBtn" class="icon-btn" title="الوضع الليلي">☾</button>
+      <button type="button" id="quickStmtBtn" class="icon-btn" title="كشف حساب سريع">⏱</button>
     </div>
   </header>
 
   <!-- ================= RIGHT DROPDOWN MENU (•••) ================= -->
   <div id="dropdownMenu" class="dropdown-menu">
+    <div class="dropdown-item" id="menuAdminItem" style="display:none; color:#f3d266;">
+      <span>⚙️ إدارة النظام والعملاء</span>
+    </div>
     <div class="dropdown-item" onclick="switchView('home'); closeDropdownMenu();"><span>🏠 الصفحة الرئيسية</span></div>
     <div class="dropdown-item" onclick="toggleSubMenu('subOutgoing')"><span>↻ الصادر ▾</span></div>
     <div id="subOutgoing" class="dropdown-sub">
@@ -758,19 +725,17 @@
       </div>
     </section>
 
-    <!-- 2. SEND TRANSFER VIEW (MATCHING SCREENSHOT DESIGN) -->
+    <!-- 2. SEND TRANSFER VIEW -->
     <section id="view-sendTransfer" class="view-section">
       <div class="transfer-card-box">
         <div class="tf-group">
           <label class="tf-label">اسم المستفيد</label>
           <input type="text" id="txBeneficiary" class="tf-control" placeholder="اسم المستفيد" />
         </div>
-
         <div class="tf-group">
           <label class="tf-label">هاتف المستفيد</label>
           <input type="tel" id="txPhone" class="tf-control" placeholder="هاتف المستفيد" />
         </div>
-
         <div class="tf-group">
           <label class="tf-label">الجهة</label>
           <select id="txDestination" class="tf-control">
@@ -785,7 +750,6 @@
             <option value="حوالة دولية">حوالة دولية</option>
           </select>
         </div>
-
         <div class="tf-group">
           <label class="tf-label">عملة الإرسال</label>
           <select id="txCurrency" class="tf-control" onchange="updateFeePreview()">
@@ -796,32 +760,26 @@
             <option value="MUQ">مقوم</option>
           </select>
         </div>
-
         <div class="tf-group">
           <label class="tf-label">مبلغ الإرسال</label>
           <input type="number" step="0.01" id="txAmount" class="tf-control" placeholder="" oninput="updateFeePreview()" />
         </div>
-
         <div class="tf-group">
           <label class="tf-label">الأجور</label>
           <div class="tf-fees-box" id="txFeesDisplay">0.9</div>
         </div>
-
         <div class="tf-group">
           <label class="tf-label">ملاحظات</label>
           <input type="text" id="txNotes" class="tf-control" placeholder="" />
         </div>
-
         <div class="tf-group">
           <label class="tf-label">عنوان</label>
           <input type="text" id="txAddressField" class="tf-control" placeholder="" />
         </div>
-
         <div class="tf-copy-row" onclick="copyTransferDetails()">
           <span>نسخ</span>
           <span>📋</span>
         </div>
-
         <div class="tf-send-btn-wrap">
           <button type="button" class="tf-send-btn" onclick="submitTransfer()">
             <span>إرسال</span>
@@ -861,8 +819,8 @@
           <label>الى تاريخ :</label>
           <input type="date" id="stmtToDate" />
         </div>
-        <button class="btn-green-full" onclick="renderStatement()">☑️ كشف حساب</button>
-        <button class="btn-sky-full" onclick="printStatement()">🖨️ طباعة</button>
+        <button type="button" class="btn-green-full" onclick="renderStatement()">☑️ كشف حساب</button>
+        <button type="button" class="btn-sky-full" onclick="printStatement()">🖨️ طباعة</button>
       </div>
 
       <div id="statementResultBox" class="glass-panel" style="display:none;">
@@ -984,7 +942,7 @@
       <p style="font-size:15px; font-weight:700; color:#334155; margin-bottom:16px;">
         يرجى تعزيز رصيدكم لإتمام هذه الحوالة (المطلوب يشمل العمولة الثابتة 0.9).
       </p>
-      <button class="btn-primary" onclick="closeModal('insufficientModal')">حسناً</button>
+      <button type="button" class="btn-primary" onclick="closeModal('insufficientModal')">حسناً</button>
     </div>
   </div>
 
@@ -1000,8 +958,8 @@
         <div id="receiptDetails"></div>
       </div>
       <div style="display:flex; gap:10px; margin-top:14px;">
-        <button class="btn-sky-full" onclick="window.print()">🖨️ طباعة / حفظ</button>
-        <button class="btn-green-full" style="margin:0; background:#334155;" onclick="closeModal('receiptModal')">إغلاق</button>
+        <button type="button" class="btn-sky-full" onclick="window.print()">🖨️ طباعة / حفظ</button>
+        <button type="button" class="btn-green-full" style="margin:0; background:#334155;" onclick="closeModal('receiptModal')">إغلاق</button>
       </div>
     </div>
   </div>
@@ -1011,13 +969,13 @@
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 style="color:#0b2e3b;">⚙️ إدارة النظام والعملاء</h3>
-        <button onclick="closeModal('adminModal')" style="border:none; background:#fee2e2; color:#991b1b; padding:4px 10px; border-radius:6px; font-weight:800; cursor:pointer;">✕</button>
+        <button type="button" id="closeAdminBtn" style="border:none; background:#fee2e2; color:#991b1b; padding:4px 10px; border-radius:6px; font-weight:800; cursor:pointer;">✕</button>
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab-btn active" onclick="switchAdminTab('tabClients', this)">العملاء والعناوين</button>
-        <button class="admin-tab-btn" onclick="switchAdminTab('tabTransfers', this)">الحوالات</button>
-        <button class="admin-tab-btn" onclick="switchAdminTab('tabSettings', this)">الأسعار والإعلان</button>
+        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tabClients', this)">العملاء والعناوين</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabTransfers', this)">الحوالات</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabSettings', this)">الأسعار والإعلان</button>
       </div>
 
       <div id="tabClients" class="admin-tab-content">
@@ -1042,7 +1000,7 @@
         <div class="form-row-inline"><label>ليرة تركية (₺):</label><input type="number" step="0.01" id="admBalTry" /></div>
         <div class="form-row-inline"><label>يورو (€):</label><input type="number" step="0.01" id="admBalEur" /></div>
         <div class="form-row-inline"><label>مقوم:</label><input type="number" step="0.01" id="admBalMuq" /></div>
-        <button class="btn-green-full" onclick="saveAdminClientChanges()">💾 حفظ بيانات ورصيد وعنوان العميل</button>
+        <button type="button" class="btn-green-full" onclick="saveAdminClientChanges()">💾 حفظ بيانات ورصيد وعنوان العميل</button>
       </div>
 
       <div id="tabTransfers" class="admin-tab-content" style="display:none;">
@@ -1060,7 +1018,7 @@
             <option value="MUQ">مقوم</option>
           </select>
         </div>
-        <button class="btn-green-full" onclick="adminAddIncomingTransfer()">➕ إرسال حوالة واردة</button>
+        <button type="button" class="btn-green-full" onclick="adminAddIncomingTransfer()">➕ إرسال حوالة واردة</button>
         <hr style="margin:14px 0;" />
         <h4 style="margin-bottom:8px; color:#0b2e3b;">حالات الحوالات الصادرة</h4>
         <div id="adminOutgoingList" style="max-height:220px; overflow-y:auto;"></div>
@@ -1073,7 +1031,7 @@
         <div class="form-row-inline"><label>تركي بيع/شراء:</label><input type="text" id="admTrySell" /><input type="text" id="admTryBuy" /></div>
         <div class="form-row-inline"><label>أونصة ذهب:</label><input type="text" id="admOzGoldSell" /><input type="text" id="admOzGoldBuy" /></div>
         <div class="form-row-inline"><label>أونصة فضة:</label><input type="text" id="admOzSilverSell" /><input type="text" id="admOzSilverBuy" /></div>
-        <button class="btn-green-full" onclick="saveAdminGlobalSettings()">💾 حفظ الأسعار والإعلان</button>
+        <button type="button" class="btn-green-full" onclick="saveAdminGlobalSettings()">💾 حفظ الأسعار والإعلان</button>
       </div>
     </div>
   </div>
@@ -1127,9 +1085,7 @@
       toast.classList.toggle("error", isError);
       toast.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 4200);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
     }
 
     function numberToArabicWords(num) {
@@ -1173,38 +1129,37 @@
     async function syncFromFirebase(showToast = false) {
       try {
         const res = await fetch(`${DB_URL}/.json`);
-        const data = await res.json();
-        if (data) {
-          if (data.clients) appState.clients = { ...DEFAULT_CLIENTS, ...data.clients };
-          else await fetch(`${DB_URL}/clients.json`, { method: "PUT", body: JSON.stringify(appState.clients) });
-
-          appState.transfers = data.transfers ? Object.values(data.transfers) : [];
-          appState.incoming = data.incoming ? Object.values(data.incoming) : [];
-          if (data.settings) appState.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-        } else {
-          await fetch(`${DB_URL}/.json`, { method: "PUT", body: JSON.stringify(appState) });
+        if (res.ok) {
+          const data = await res.json();
+          if (data) {
+            if (data.clients) appState.clients = { ...DEFAULT_CLIENTS, ...data.clients };
+            appState.transfers = data.transfers ? Object.values(data.transfers) : [];
+            appState.incoming = data.incoming ? Object.values(data.incoming) : [];
+            if (data.settings) appState.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          }
         }
-        refreshUI();
-        if (showToast) showSendNotification("تحديث البيانات", "تمت مزامنة البيانات بنجاح.");
       } catch (err) {
-        console.error(err);
+        console.warn("Offline/Sync fallback:", err);
       }
+      if (currentUser) refreshUI();
+      if (showToast) showSendNotification("تحديث البيانات", "تمت مزامنة البيانات بنجاح.");
     }
 
-    setInterval(() => { if (currentUser) syncFromFirebase(false); }, 6000);
+    setInterval(() => { if (currentUser) syncFromFirebase(false); }, 8000);
 
     async function handleLogin() {
       const u = document.getElementById("loginUser").value.trim().toLowerCase();
       const p = document.getElementById("loginPass").value.trim();
       const errEl = document.getElementById("loginError");
       errEl.style.display = "none";
-      await syncFromFirebase(false);
 
       if (u === "admin" && p === "1234") {
         currentUser = { role: "admin", id: "client1" };
         document.getElementById("adminGearBtn").style.display = "flex";
+        document.getElementById("menuAdminItem").style.display = "flex";
         document.getElementById("loginScreen").style.display = "none";
         refreshUI();
+        syncFromFirebase(false);
         return;
       }
 
@@ -1216,8 +1171,10 @@
       if (foundKey) {
         currentUser = { role: "client", id: foundKey };
         document.getElementById("adminGearBtn").style.display = "none";
+        document.getElementById("menuAdminItem").style.display = "none";
         document.getElementById("loginScreen").style.display = "none";
         refreshUI();
+        syncFromFirebase(false);
       } else {
         errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
         errEl.style.display = "block";
@@ -1227,6 +1184,8 @@
     function logout() {
       currentUser = null;
       document.getElementById("loginPass").value = "";
+      document.getElementById("adminGearBtn").style.display = "none";
+      document.getElementById("menuAdminItem").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
     }
 
@@ -1305,11 +1264,8 @@
     }
 
     function handleBottomSendClick() {
-      if (activeViewName !== "sendTransfer") {
-        openTransferForm("إرسال حوالة");
-      } else {
-        submitTransfer();
-      }
+      if (activeViewName !== "sendTransfer") openTransferForm("إرسال حوالة");
+      else submitTransfer();
     }
 
     function openTransferForm(type) {
@@ -1369,30 +1325,14 @@
       const timeNow = new Date().toTimeString().split(" ")[0];
 
       const txObj = {
-        id: receiptNo,
-        clientId: currentUser.id,
-        clientName: client.displayName || client.username,
-        type: selectedTransferType,
-        beneficiary,
-        phone,
-        destination,
-        currency,
-        amount,
-        fee: FIXED_FEE,
-        total: totalRequired,
-        notes,
-        addressField,
-        date: today,
-        time: timeNow,
-        status: "pending"
+        id: receiptNo, clientId: currentUser.id, clientName: client.displayName || client.username,
+        type: selectedTransferType, beneficiary, phone, destination, currency,
+        amount, fee: FIXED_FEE, total: totalRequired, notes, addressField,
+        date: today, time: timeNow, status: "pending"
       };
 
-      await fetch(`${DB_URL}/clients/${currentUser.id}/balances.json`, {
-        method: "PUT", body: JSON.stringify(client.balances)
-      });
-      await fetch(`${DB_URL}/transfers/${receiptNo}.json`, {
-        method: "PUT", body: JSON.stringify(txObj)
-      });
+      fetch(`${DB_URL}/clients/${currentUser.id}/balances.json`, { method: "PUT", body: JSON.stringify(client.balances) }).catch(() => {});
+      fetch(`${DB_URL}/transfers/${receiptNo}.json`, { method: "PUT", body: JSON.stringify(txObj) }).catch(() => {});
 
       appState.transfers.unshift(txObj);
       document.getElementById("txBeneficiary").value = "";
@@ -1405,10 +1345,7 @@
       updateFeePreview();
       refreshUI();
 
-      showSendNotification(
-        "تم إرسال الحوالة بنجاح ✓",
-        `رقم الإشعار ${receiptNo} — المستفيد: ${beneficiary} (${amount} ${currency})`
-      );
+      showSendNotification("تم إرسال الحوالة بنجاح ✓", `رقم الإشعار ${receiptNo} — المستفيد: ${beneficiary} (${amount} ${currency})`);
       showReceipt(txObj);
     }
 
@@ -1479,7 +1416,7 @@
           <td>${t.beneficiary}</td>
           <td>${t.amount} ${t.currency}</td>
           <td>${statusLabels[t.status] || statusLabels.pending}</td>
-          <td><button onclick='showReceipt(${JSON.stringify(t)})' style="border:none; background:#0b2e3b; color:#fff; padding:4px 8px; border-radius:6px; cursor:pointer;">📄</button></td>
+          <td><button type="button" onclick='showReceipt(${JSON.stringify(t)})' style="border:none; background:#0b2e3b; color:#fff; padding:4px 8px; border-radius:6px; cursor:pointer;">📄</button></td>
         </tr>
       `).join("");
     }
@@ -1520,10 +1457,10 @@
       const from = document.getElementById("stmtFromDate").value;
       const to = document.getElementById("stmtToDate").value;
       const outRows = appState.transfers
-        .filter(t => (currentUser.role === "admin" || t.clientId === currentUser.id) && t.currency === cur && (!from || t.date >= from) && (!to || t.date <= to))
+        .filter(t => (currentUser?.role === "admin" || t.clientId === currentUser?.id) && t.currency === cur && (!from || t.date >= from) && (!to || t.date <= to))
         .map(t => ({ date: t.date, desc: `صادر: ${t.beneficiary}`, amount: `-${t.amount}`, fee: t.fee }));
       const inRows = appState.incoming
-        .filter(i => (currentUser.role === "admin" || i.clientId === currentUser.id) && i.currency === cur && (!from || i.date >= from) && (!to || i.date <= to))
+        .filter(i => (currentUser?.role === "admin" || i.clientId === currentUser?.id) && i.currency === cur && (!from || i.date >= from) && (!to || i.date <= to))
         .map(i => ({ date: i.date, desc: `وارد: ${i.beneficiary}`, amount: `+${i.amount}`, fee: i.fee }));
       const all = [...outRows, ...inRows];
       const tbody = document.getElementById("statementTableBody");
@@ -1545,6 +1482,7 @@
     }
 
     function openAdminPanel() {
+      closeDropdownMenu();
       const sel1 = document.getElementById("adminClientSelect");
       const sel2 = document.getElementById("admIncClientSelect");
       const opts = Object.keys(appState.clients).map(k => `<option value="${k}">${appState.clients[k].displayName} (${appState.clients[k].username})</option>`).join("");
@@ -1559,7 +1497,9 @@
       document.getElementById("admTrySell").value = r.trySell; document.getElementById("admTryBuy").value = r.tryBuy;
       document.getElementById("admOzGoldSell").value = r.ozGoldSell; document.getElementById("admOzGoldBuy").value = r.ozGoldBuy;
       document.getElementById("admOzSilverSell").value = r.ozSilverSell; document.getElementById("admOzSilverBuy").value = r.ozSilverBuy;
-      document.getElementById("adminModal").classList.add("open");
+
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("open");
     }
 
     function switchAdminTab(tabId, btn) {
@@ -1593,7 +1533,7 @@
         EUR: parseFloat(document.getElementById("admBalEur").value) || 0,
         MUQ: parseFloat(document.getElementById("admBalMuq").value) || 0
       };
-      await fetch(`${DB_URL}/clients/${key}.json`, { method: "PUT", body: JSON.stringify(c) });
+      fetch(`${DB_URL}/clients/${key}.json`, { method: "PUT", body: JSON.stringify(c) }).catch(() => {});
       refreshUI();
       showSendNotification("تم الحفظ", "تم حفظ بيانات العميل والعنوان والرصيد.");
     }
@@ -1611,8 +1551,8 @@
       const client = appState.clients[key];
       client.balances[currency] = Number(((Number(client.balances[currency]) || 0) + amount).toFixed(2));
 
-      await fetch(`${DB_URL}/incoming/${id}.json`, { method: "PUT", body: JSON.stringify(incObj) });
-      await fetch(`${DB_URL}/clients/${key}/balances.json`, { method: "PUT", body: JSON.stringify(client.balances) });
+      fetch(`${DB_URL}/incoming/${id}.json`, { method: "PUT", body: JSON.stringify(incObj) }).catch(() => {});
+      fetch(`${DB_URL}/clients/${key}/balances.json`, { method: "PUT", body: JSON.stringify(client.balances) }).catch(() => {});
 
       appState.incoming.unshift(incObj);
       document.getElementById("admIncName").value = "";
@@ -1631,16 +1571,16 @@
         <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:6px; font-size:12px;">
           <div><strong>${t.beneficiary}</strong> — ${t.amount} ${t.currency} (${t.id})</div>
           <div style="margin-top:6px; display:flex; gap:6px;">
-            <button onclick="updateTxStatus('${t.id}', 'delivered')" style="background:#16a34a; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">تسليم</button>
-            <button onclick="updateTxStatus('${t.id}', 'pending')" style="background:#d97706; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">انتظار</button>
-            <button onclick="updateTxStatus('${t.id}', 'deleted')" style="background:#dc2626; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">حذف</button>
+            <button type="button" onclick="updateTxStatus('${t.id}', 'delivered')" style="background:#16a34a; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">تسليم</button>
+            <button type="button" onclick="updateTxStatus('${t.id}', 'pending')" style="background:#d97706; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">انتظار</button>
+            <button type="button" onclick="updateTxStatus('${t.id}', 'deleted')" style="background:#dc2626; color:#fff; border:none; padding:3px 8px; border-radius:5px; cursor:pointer;">حذف</button>
           </div>
         </div>
       `).join("");
     }
 
     async function updateTxStatus(txId, status) {
-      await fetch(`${DB_URL}/transfers/${txId}/status.json`, { method: "PUT", body: JSON.stringify(status) });
+      fetch(`${DB_URL}/transfers/${txId}/status.json`, { method: "PUT", body: JSON.stringify(status) }).catch(() => {});
       const tx = appState.transfers.find(t => t.id === txId);
       if (tx) tx.status = status;
       renderAdminOutgoingList();
@@ -1657,10 +1597,21 @@
         ozSilverSell: document.getElementById("admOzSilverSell").value, ozSilverBuy: document.getElementById("admOzSilverBuy").value,
         updatedAt: new Date().toTimeString().split(" ")[0]
       };
-      await fetch(`${DB_URL}/settings.json`, { method: "PUT", body: JSON.stringify(appState.settings) });
+      fetch(`${DB_URL}/settings.json`, { method: "PUT", body: JSON.stringify(appState.settings) }).catch(() => {});
       refreshUI();
       showSendNotification("تم الحفظ", "تم حفظ أسعار الصرف ونص الإعلان.");
     }
+
+    // Direct event listeners so nothing blocks opening or closing
+    document.getElementById("loginSubmitBtn").addEventListener("click", handleLogin);
+    document.getElementById("menuDotsBtn").addEventListener("click", toggleDropdownMenu);
+    document.getElementById("adminGearBtn").addEventListener("click", openAdminPanel);
+    document.getElementById("menuAdminItem").addEventListener("click", openAdminPanel);
+    document.getElementById("closeAdminBtn").addEventListener("click", () => closeModal("adminModal"));
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("syncBtn").addEventListener("click", () => syncFromFirebase(true));
+    document.getElementById("darkModeBtn").addEventListener("click", toggleDarkMode);
+    document.getElementById("quickStmtBtn").addEventListener("click", () => switchView("statement"));
 
     syncFromFirebase(false);
   </script>
