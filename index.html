@@ -37,12 +37,10 @@
             overflow-x: hidden;
         }
 
-        /* ================= شاشة تسجيل الدخول المطابقة للصورة ================= */
         .login-screen {
             position: fixed;
             inset: 0;
             background-color: #f4f7f9;
-            /* خلفية الشبكة الهندسية السداسية المطابقة للصورة */
             background-image: url("data:image/svg+xml,%3Csvg width='140' height='120' viewBox='0 0 140 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%238fb5c9' stroke-width='0.9' fill='none' opacity='0.45'%3E%3Cpolygon points='35,10 70,30 70,70 35,90 0,70 0,30'/%3E%3Cpolygon points='105,10 140,30 140,70 105,90 70,70 70,30'/%3E%3Cline x1='35' y1='90' x2='35' y2='120'/%3E%3Cline x1='105' y1='90' x2='105' y2='120'/%3E%3C/g%3E%3Cg fill='%23236288' opacity='0.65'%3E%3Ccircle cx='35' cy='10' r='3'/%3E%3Ccircle cx='70' cy='30' r='2.5'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3Ccircle cx='35' cy='90' r='2.5'/%3E%3Ccircle cx='105' cy='10' r='2.5'/%3E%3Ccircle cx='105' cy='90' r='3'/%3E%3C/g%3E%3C/svg%3E");
             z-index: 5000;
             display: flex;
@@ -147,12 +145,11 @@
             transition: opacity 0.2s, transform 0.1s;
         }
 
-        .btn-login-black:active {
-            transform: scale(0.98);
-            opacity: 0.9;
+        .btn-login-black:disabled {
+            opacity: 0.6;
+            cursor: wait;
         }
 
-        /* ================= الشريط العلوي ================= */
         .top-header {
             background-color: var(--header-bg);
             color: #fff;
@@ -222,11 +219,6 @@
             transition: transform 0.2s;
         }
 
-        .header-actions i:active {
-            transform: scale(0.9);
-        }
-
-        /* شريط القائمة الأفقية في صفحة إرسال حوالة */
         .sub-nav-bar {
             background-color: #63696e;
             color: #f1f3f5;
@@ -268,7 +260,6 @@
             color: rgba(255,255,255,0.3);
         }
 
-        /* الشريط الجانبي العائم على اليسار */
         .left-floating-bar {
             position: fixed;
             left: 0;
@@ -297,18 +288,12 @@
             border-radius: 6px;
         }
 
-        .left-float-btn:hover {
-            background: #f0f2f5;
-        }
-
-        /* الحاوية الرئيسية */
         .container {
             max-width: 480px;
             margin: 0 auto;
             padding: 12px 14px;
         }
 
-        /* بطاقات الأرصدة */
         .balances-list {
             display: flex;
             flex-direction: column;
@@ -365,7 +350,6 @@
             background: #f8f9fa;
         }
 
-        /* شبكة الخدمات (4 أعمدة) */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -443,7 +427,6 @@
             line-height: 1;
         }
 
-        /* شريط الترحيب العائم */
         .welcome-toast {
             position: fixed;
             bottom: 68px;
@@ -461,7 +444,6 @@
             border: 1px solid #e9ecef;
         }
 
-        /* القائمة السفلية الثابتة */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -501,7 +483,6 @@
             background-color: rgba(255,255,255,0.12);
         }
 
-        /* ================= النماذج والصفحات ================= */
         .form-card {
             background: rgba(255, 255, 255, 0.96);
             border-radius: 10px;
@@ -587,10 +568,6 @@
             border-radius: 4px;
         }
 
-        .copy-btn:hover {
-            background: #f1f3f5;
-        }
-
         .submit-row {
             display: flex;
             justify-content: center;
@@ -614,10 +591,6 @@
             transition: background 0.2s, transform 0.1s;
         }
 
-        .btn-send:active {
-            transform: scale(0.97);
-        }
-
         .page-view {
             display: none;
         }
@@ -625,7 +598,6 @@
             display: block;
         }
 
-        /* ================= لوحة المدير (إدارة العملاء والأرصدة) ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -715,7 +687,6 @@
             color: #fff;
         }
 
-        /* إشعار منبثق */
         .alert-modal {
             position: fixed;
             top: 70px;
@@ -733,7 +704,6 @@
             white-space: nowrap;
         }
 
-        /* الوضع الليلي */
         body.dark-mode {
             background-color: #181a1b;
             color: #e8e6e3;
@@ -765,13 +735,11 @@
 </head>
 <body>
 
-    <!-- إشعار العمليات -->
     <div id="toastAlert" class="alert-modal"></div>
 
-    <!-- ==================== شاشة تسجيل الدخول المطابقة للصورة ==================== -->
+    <!-- شاشة تسجيل الدخول -->
     <div id="loginScreen" class="login-screen">
         <div class="login-box">
-            <!-- شعار JUDI الذهبي والأزرق مع الجبل والسفينة -->
             <div class="judi-emblem-wrap">
                 <svg viewBox="0 0 240 165" width="185" height="128" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -790,35 +758,21 @@
                             <stop offset="100%" stop-color="#4d6b3c"/>
                         </linearGradient>
                     </defs>
-
-                    <!-- الهلال الذهبي المحيط بالجبل -->
                     <path d="M 135 16 A 52 52 0 1 0 92 106 A 47 47 0 1 1 135 16 Z" fill="url(#goldGrad)"/>
-
-                    <!-- الشمس الذهبية -->
                     <circle cx="144" cy="36" r="11" fill="#f5b041" opacity="0.85"/>
-
-                    <!-- الجبل (جبل الجودي) -->
                     <polygon points="62,92 108,24 156,92" fill="url(#mountainGrad)"/>
                     <polygon points="108,24 126,52 114,56 108,44 98,55 91,48" fill="#e5e7eb" opacity="0.75"/>
                     <polygon points="82,92 128,42 168,92" fill="#4f6d3a" opacity="0.7"/>
-
-                    <!-- السفينة الخشبية -->
                     <path d="M 82 82 L 136 82 L 128 97 L 90 97 Z" fill="#6e3b18" stroke="#d4a359" stroke-width="1.2"/>
                     <rect x="94" y="75" width="30" height="7" rx="1.5" fill="#8c4e24"/>
                     <line x1="86" y1="87" x2="132" y2="87" stroke="#d4a359" stroke-width="1"/>
-
-                    <!-- الكرة الأرضية الصغيرة على اليمين -->
                     <circle cx="158" cy="76" r="16" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="1.5"/>
                     <path d="M 150 68 Q 158 64 164 72 Q 160 80 152 82 Z" fill="#d4a359" opacity="0.65"/>
                     <path d="M 140 66 A 20 20 0 0 1 174 64" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
                     <polygon points="174,64 170,59 177,60" fill="url(#goldGrad)"/>
                     <path d="M 176 86 A 20 20 0 0 1 142 88" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
                     <polygon points="142,88 146,93 139,92" fill="url(#goldGrad)"/>
-
-                    <!-- الموجة الذهبية تحت السفينة -->
                     <path d="M 48 104 Q 95 93 140 100 Q 175 105 195 96 Q 165 110 125 104 Q 85 98 48 104 Z" fill="url(#goldGrad)"/>
-
-                    <!-- كلمة JUDI -->
                     <text x="58" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)" letter-spacing="4">J U</text>
                     <text x="128" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#navyGrad)" letter-spacing="4">D</text>
                     <text x="167" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)">I</text>
@@ -830,19 +784,17 @@
             <div id="loginError" class="login-error">اسم المستخدم أو كلمة السر غير صحيحة</div>
 
             <form onsubmit="handleLogin(event)">
-                <!-- اسم المستخدم (يقبل عربي، إنجليزي، أرقام) -->
                 <div class="login-input-group">
                     <input type="text" id="loginUsername" class="login-input" placeholder="اسم المستخدم" autocomplete="off" required>
                     <i class="fa-solid fa-user login-input-icon"></i>
                 </div>
 
-                <!-- كلمة السر (أرقام بأي طول) -->
                 <div class="login-input-group">
                     <input type="password" inputmode="numeric" pattern="[0-9]*" id="loginPassword" class="login-input" placeholder="كلمة السر" required>
                     <i class="fa-solid fa-lock login-input-icon"></i>
                 </div>
 
-                <button type="submit" class="btn-login-black">
+                <button type="submit" id="loginSubmitBtn" class="btn-login-black">
                     <span>تسجيل الدخول</span>
                     <i class="fa-solid fa-right-to-bracket"></i>
                 </button>
@@ -850,7 +802,7 @@
         </div>
     </div>
 
-    <!-- ==================== لوحة تحكم المدير (إضافة عملاء وتعديل أرصدة) ==================== -->
+    <!-- لوحة تحكم المدير -->
     <div id="adminModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
@@ -872,7 +824,6 @@
                     </div>
                 </div>
 
-                <!-- ليرة تركية -->
                 <div class="form-group">
                     <label class="form-label">رصيد الليرة التركية</label>
                     <div class="balance-edit-row">
@@ -884,7 +835,6 @@
                     </div>
                 </div>
 
-                <!-- دولار -->
                 <div class="form-group">
                     <label class="form-label">رصيد الدولار ($)</label>
                     <div class="balance-edit-row">
@@ -896,7 +846,6 @@
                     </div>
                 </div>
 
-                <!-- يورو -->
                 <div class="form-group">
                     <label class="form-label">رصيد اليورو (€)</label>
                     <div class="balance-edit-row">
@@ -908,7 +857,6 @@
                     </div>
                 </div>
 
-                <!-- مقوم -->
                 <div class="form-group">
                     <label class="form-label">رصيد المقوم</label>
                     <div class="balance-edit-row">
@@ -931,15 +879,13 @@
                 </div>
             </form>
 
-            <!-- قائمة العملاء المسجلين -->
             <div class="client-list-box">
-                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون حالياً (اضغط تعديل لتغيير رصيد أي عميل):</label>
+                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون حالياً:</label>
                 <div id="clientsListContainer"></div>
             </div>
         </div>
     </div>
 
-    <!-- الشريط العلوي -->
     <header class="top-header">
         <div class="brand-section" onclick="switchPage('home')">
             <span class="dots-icon">•••</span>
@@ -953,14 +899,12 @@
 
         <div class="header-actions">
             <i class="fa-solid fa-power-off" title="تسجيل الخروج" onclick="handleLogout()"></i>
-            <!-- زر إدارة العملاء والأرصدة يظهر للمدير فقط -->
             <i id="adminGearBtn" class="fa-solid fa-gear" title="إدارة العملاء والأرصدة" style="display: none;" onclick="openAdminModal()"></i>
             <i class="fa-solid fa-rotate" title="تحديث" onclick="location.reload()"></i>
             <i class="fa-solid fa-moon" title="الوضع الليلي" onclick="toggleDarkMode()"></i>
         </div>
     </header>
 
-    <!-- شريط التنقل الثانوي -->
     <div id="subNavBar" class="sub-nav-bar" style="display: none;">
         <span class="company-pill">شركة جودي</span>
         <span class="sub-nav-item" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> الصفحة الرئيسية</span>
@@ -978,7 +922,6 @@
         <span class="sub-nav-item"><i class="fa-solid fa-gear"></i> أدوات ▾</span>
     </div>
 
-    <!-- الشريط الجانبي العائم -->
     <div id="leftFloatingBar" class="left-floating-bar">
         <div class="left-float-btn" onclick="switchPage('send')" title="حوالة جديدة"><i class="fa-solid fa-square-plus"></i></div>
         <div class="left-float-btn" onclick="showToast('تحويل بين العملات')" title="تحويل"><i class="fa-solid fa-right-left"></i></div>
@@ -986,12 +929,9 @@
         <div class="left-float-btn" onclick="toggleDarkMode()" title="المظهر"><i class="fa-solid fa-palette"></i></div>
     </div>
 
-    <!-- ==================== الصفحة الرئيسية ==================== -->
     <main id="homePage" class="page-view active">
         <div class="container">
-            <!-- بطاقات الأرصدة -->
             <div class="balances-list">
-                <!-- ليرة تركية -->
                 <div class="balance-card" id="card-try">
                     <div class="balance-info">
                         <span class="balance-amount" id="disp-try-amount">0</span>
@@ -1007,7 +947,6 @@
                     </div>
                 </div>
 
-                <!-- دولار -->
                 <div class="balance-card" id="card-usd">
                     <div class="balance-info">
                         <span class="balance-amount" id="disp-usd-amount">0</span>
@@ -1025,7 +964,6 @@
                     </div>
                 </div>
 
-                <!-- يورو -->
                 <div class="balance-card" id="card-eur">
                     <div class="balance-info">
                         <span class="balance-amount" id="disp-eur-amount">0</span>
@@ -1046,7 +984,6 @@
                     </div>
                 </div>
 
-                <!-- مقوم -->
                 <div class="balance-card" id="card-mq">
                     <div class="balance-info">
                         <span class="balance-amount" id="disp-mq-amount">0</span>
@@ -1058,98 +995,61 @@
                 </div>
             </div>
 
-            <!-- شبكة الأيقونات (4 أعمدة) -->
             <div class="services-grid">
                 <div class="service-card" onclick="switchPage('send')">
-                    <div class="service-icon-box bg-navy">
-                        <i class="fa-solid fa-dollar-sign"></i>
-                    </div>
+                    <div class="service-icon-box bg-navy"><i class="fa-solid fa-dollar-sign"></i></div>
                     <span class="service-title">ارسال حوالة</span>
                 </div>
-
                 <div class="service-card" onclick="switchPage('send')">
                     <div class="service-icon-box bg-syria">
                         <div class="syria-map-badge">
-                            <span class="syria-star">★</span>
-                            <span class="syria-star">★</span>
-                            <span class="syria-star">★</span>
+                            <span class="syria-star">★</span><span class="syria-star">★</span><span class="syria-star">★</span>
                         </div>
                     </div>
                     <span class="service-title">حوالة سوري</span>
                 </div>
-
                 <div class="service-card" onclick="switchPage('send')">
-                    <div class="service-icon-box bg-globe">
-                        <i class="fa-solid fa-globe"></i>
-                    </div>
+                    <div class="service-icon-box bg-globe"><i class="fa-solid fa-globe"></i></div>
                     <span class="service-title">حوالة دوليه</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('صفحة كشف الحساب')">
-                    <div class="service-icon-box bg-purple">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
+                    <div class="service-icon-box bg-purple"><i class="fa-solid fa-file-lines"></i></div>
                     <span class="service-title">كشف حساب</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم الحوالات الصادرة')">
-                    <div class="service-icon-box bg-teal">
-                        <i class="fa-solid fa-money-bill-transfer"></i>
-                    </div>
+                    <div class="service-icon-box bg-teal"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <span class="service-title">حوالات صادرة</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم الحوالات الواردة')">
-                    <div class="service-icon-box bg-blue">
-                        <i class="fa-solid fa-money-bill-wave"></i>
-                    </div>
+                    <div class="service-icon-box bg-blue"><i class="fa-solid fa-money-bill-wave"></i></div>
                     <span class="service-title">حوالات واردة</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم الحوالات المستلمة')">
-                    <div class="service-icon-box bg-orange">
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
-                    </div>
+                    <div class="service-icon-box bg-orange"><i class="fa-solid fa-hand-holding-dollar"></i></div>
                     <span class="service-title">حوالات مستلمة</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم إرسال اعتماد')">
-                    <div class="service-icon-box bg-gold">
-                        <i class="fa-regular fa-envelope"></i>
-                    </div>
+                    <div class="service-icon-box bg-gold"><i class="fa-regular fa-envelope"></i></div>
                     <span class="service-title">ارسال اعتماد</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم اعتمادات صادرة')">
-                    <div class="service-icon-box bg-crimson">
-                        <i class="fa-solid fa-envelope-open-text"></i>
-                    </div>
+                    <div class="service-icon-box bg-crimson"><i class="fa-solid fa-envelope-open-text"></i></div>
                     <span class="service-title">اعتمادات صادرة</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم اعتمادات واردة')">
-                    <div class="service-icon-box bg-green">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </div>
+                    <div class="service-icon-box bg-green"><i class="fa-solid fa-paper-plane"></i></div>
                     <span class="service-title">اعتمادات واردة</span>
                 </div>
-
                 <div class="service-card" onclick="showToast('قسم الصرافة والتحويل')">
-                    <div class="service-icon-box bg-emerald">
-                        <i class="fa-solid fa-repeat"></i>
-                    </div>
+                    <div class="service-icon-box bg-emerald"><i class="fa-solid fa-repeat"></i></div>
                     <span class="service-title">صرافة</span>
                 </div>
             </div>
         </div>
 
-        <!-- شريط الترحيب العائم -->
-        <div class="welcome-toast">
-            مسا الخير عميلنا
-        </div>
+        <div class="welcome-toast">مسا الخير عميلنا</div>
     </main>
 
-    <!-- ==================== صفحة إرسال حوالة ==================== -->
     <main id="sendPage" class="page-view">
         <div class="container">
             <div class="form-card">
@@ -1161,7 +1061,6 @@
                             <input type="text" id="beneficiaryName" class="form-control has-icon" placeholder="اسم المستفيد" required>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">هاتف المستفيد</label>
                         <div class="input-wrapper">
@@ -1169,7 +1068,6 @@
                             <input type="tel" id="beneficiaryPhone" class="form-control has-icon" placeholder="هاتف المستفيد">
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">الجهة</label>
                         <div class="input-wrapper">
@@ -1197,7 +1095,6 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">عملة الإرسال</label>
                         <select id="sendCurrency" class="form-control" required>
@@ -1208,34 +1105,28 @@
                             <option value="ليرة سورية">ليرة سورية (SYP)</option>
                         </select>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">مبلغ الإرسال</label>
                         <input type="number" id="sendAmount" class="form-control" placeholder="" step="any" required oninput="calculateFees()">
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">الأجور</label>
                         <input type="text" id="transferFees" class="form-control" value="0" readonly>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">ملاحظات</label>
                         <input type="text" id="transferNotes" class="form-control" placeholder="">
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">عنوان</label>
                         <input type="text" id="transferAddress" class="form-control" placeholder="">
                     </div>
-
                     <div class="copy-row">
                         <button type="button" class="copy-btn" onclick="copyTransferDetails()">
                             <span>نسخ</span>
                             <i class="fa-regular fa-copy"></i>
                         </button>
                     </div>
-
                     <div class="submit-row">
                         <button type="submit" class="btn-send">
                             <span>إرسال</span>
@@ -1247,28 +1138,23 @@
         </div>
     </main>
 
-    <!-- القائمة السفلية الثابتة -->
     <nav class="bottom-nav">
         <div class="nav-item" id="nav-send" onclick="switchPage('send')">
             <i class="fa-regular fa-paper-plane"></i>
             <span>حواله جديدة</span>
         </div>
-
         <div class="nav-item" id="nav-outgoing" onclick="showToast('حوالات صادرة')">
             <i class="fa-solid fa-square-arrow-up-right"></i>
             <span>حوالات صادرة</span>
         </div>
-
         <div class="nav-item active" id="nav-home" onclick="switchPage('home')">
             <i class="fa-solid fa-house"></i>
             <span>الرئيسية</span>
         </div>
-
         <div class="nav-item" id="nav-incoming" onclick="showToast('حوالات واردة')">
             <i class="fa-solid fa-download"></i>
             <span>حوالات واردة</span>
         </div>
-
         <div class="nav-item" id="nav-exchange" onclick="showToast('صرافة')">
             <i class="fa-solid fa-rotate"></i>
             <span>صرافه</span>
@@ -1276,11 +1162,14 @@
     </nav>
 
     <script>
-        // حساب المدير الأساسي (أنت فقط)
+        // 1. ضع رابط Firebase Realtime Database هنا (بدون / في النهاية)
+        // مثال: "https://judi-transfer-default-rtdb.firebaseio.com"
+        const FIREBASE_DB_URL = "";
+
+        // 2. بيانات الدخول الخاصة بك كمدير
         const ADMIN_USER = "admin";
         const ADMIN_PASS = "1234";
 
-        // قائمة العملاء الافتراضية (يمكنك إضافة عملاء من لوحة التحكم أو هنا مباشرة)
         const initialClients = [
             {
                 username: "عميل1",
@@ -1292,20 +1181,47 @@
             }
         ];
 
-        function getClients() {
-            const stored = localStorage.getItem('judi_clients_db');
-            if (!stored) {
-                localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
-                return initialClients;
+        function isCloudEnabled() {
+            return FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://");
+        }
+
+        async function fetchClientsFromStorage() {
+            if (isCloudEnabled()) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/clients.json`);
+                    const data = await res.json();
+                    if (!data) {
+                        await pushClientsToStorage(initialClients);
+                        return initialClients;
+                    }
+                    const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                    localStorage.setItem('judi_clients_db', JSON.stringify(list));
+                    return list;
+                } catch (err) {
+                    const stored = localStorage.getItem('judi_clients_db');
+                    return stored ? JSON.parse(stored) : initialClients;
+                }
+            } else {
+                const stored = localStorage.getItem('judi_clients_db');
+                if (!stored) {
+                    localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
+                    return initialClients;
+                }
+                return JSON.parse(stored);
             }
-            return JSON.parse(stored);
         }
 
-        function saveClients(list) {
+        async function pushClientsToStorage(list) {
             localStorage.setItem('judi_clients_db', JSON.stringify(list));
+            if (isCloudEnabled()) {
+                await fetch(`${FIREBASE_DB_URL}/clients.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(list)
+                });
+            }
         }
 
-        // السماح بالأرقام فقط في حقل كلمة السر
         document.getElementById('loginPassword').addEventListener('input', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
         });
@@ -1313,57 +1229,60 @@
             this.value = this.value.replace(/[^0-9]/g, '');
         });
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             const session = JSON.parse(localStorage.getItem('judi_current_session'));
             if (session) {
-                applySession(session);
+                await applySession(session);
             }
         });
 
-        function handleLogin(e) {
+        async function handleLogin(e) {
             e.preventDefault();
             const user = document.getElementById('loginUsername').value.trim();
             const pass = document.getElementById('loginPassword').value.trim();
             const errBox = document.getElementById('loginError');
+            const btn = document.getElementById('loginSubmitBtn');
 
-            // التحقق من دخول المدير
+            btn.disabled = true;
+            errBox.style.display = 'none';
+
             if (user === ADMIN_USER && pass === ADMIN_PASS) {
                 const session = { role: 'admin', username: ADMIN_USER };
                 localStorage.setItem('judi_current_session', JSON.stringify(session));
-                errBox.style.display = 'none';
-                applySession(session);
+                await applySession(session);
+                btn.disabled = false;
                 showToast('أهلاً بك أيها المدير ✓');
                 return;
             }
 
-            // التحقق من دخول العميل
-            const clients = getClients();
-            const found = clients.find(c => c.username === user && c.password === pass);
+            const clients = await fetchClientsFromStorage();
+            const found = clients.find(c => String(c.username).trim() === user && String(c.password).trim() === pass);
+
+            btn.disabled = false;
+
             if (found) {
                 const session = { role: 'client', username: found.username };
                 localStorage.setItem('judi_current_session', JSON.stringify(session));
-                errBox.style.display = 'none';
-                applySession(session);
+                await applySession(session);
                 showToast('تم تسجيل الدخول بنجاح ✓');
             } else {
                 errBox.style.display = 'block';
             }
         }
 
-        function applySession(session) {
+        async function applySession(session) {
             document.getElementById('loginScreen').style.display = 'none';
             const gearBtn = document.getElementById('adminGearBtn');
+            const clients = await fetchClientsFromStorage();
 
             if (session.role === 'admin') {
                 gearBtn.style.display = 'inline-block';
-                const clients = getClients();
                 if (clients.length > 0) {
                     applyBalancesToUI(clients[0]);
                 }
             } else {
                 gearBtn.style.display = 'none';
-                const clients = getClients();
-                const currentClient = clients.find(c => c.username === session.username);
+                const currentClient = clients.find(c => String(c.username).trim() === String(session.username).trim());
                 if (currentClient) {
                     applyBalancesToUI(currentClient);
                 }
@@ -1396,10 +1315,9 @@
             document.getElementById('card-mq').classList.toggle('is-for-you', data.mqType === 'لكم');
         }
 
-        /* ================= إدارة العملاء من لوحة المدير ================= */
-        function openAdminModal() {
+        async function openAdminModal() {
             resetClientForm();
-            renderClientsList();
+            await renderClientsList();
             document.getElementById('adminModal').classList.add('open');
         }
 
@@ -1422,7 +1340,7 @@
             document.getElementById('saveClientBtn').innerHTML = '<span>حفظ العميل والرصيد</span> <i class="fa-solid fa-check"></i>';
         }
 
-        function saveClientAccount(e) {
+        async function saveClientAccount(e) {
             e.preventDefault();
             const idx = parseInt(document.getElementById('editingIndex').value);
             const username = document.getElementById('clientUser').value.trim();
@@ -1443,11 +1361,11 @@
                 mqType: document.getElementById('editMqType').value
             };
 
-            const clients = getClients();
+            const clients = await fetchClientsFromStorage();
             if (idx >= 0) {
                 clients[idx] = clientObj;
             } else {
-                const existingIdx = clients.findIndex(c => c.username === username);
+                const existingIdx = clients.findIndex(c => String(c.username).trim() === username);
                 if (existingIdx >= 0) {
                     clients[existingIdx] = clientObj;
                 } else {
@@ -1455,15 +1373,15 @@
                 }
             }
 
-            saveClients(clients);
+            await pushClientsToStorage(clients);
             applyBalancesToUI(clientObj);
-            renderClientsList();
+            await renderClientsList();
             resetClientForm();
             showToast(`تم حفظ حساب (${username}) وأرصدته بنجاح ✓`);
         }
 
-        function editClient(idx) {
-            const clients = getClients();
+        async function editClient(idx) {
+            const clients = await fetchClientsFromStorage();
             const c = clients[idx];
             if (!c) return;
 
@@ -1482,18 +1400,18 @@
             applyBalancesToUI(c);
         }
 
-        function deleteClient(idx) {
-            const clients = getClients();
+        async function deleteClient(idx) {
+            const clients = await fetchClientsFromStorage();
             clients.splice(idx, 1);
-            saveClients(clients);
-            renderClientsList();
+            await pushClientsToStorage(clients);
+            await renderClientsList();
             showToast('تم حذف حساب العميل');
         }
 
-        function renderClientsList() {
-            const clients = getClients();
+        async function renderClientsList() {
+            const clients = await fetchClientsFromStorage();
             const container = document.getElementById('clientsListContainer');
-            if (clients.length === 0) {
+            if (!clients || clients.length === 0) {
                 container.innerHTML = '<div style="font-size:12px; color:#888; text-align:center;">لا يوجد عملاء مضافون بعد</div>';
                 return;
             }
@@ -1514,7 +1432,6 @@
             `).join('');
         }
 
-        /* ================= التنقل والوظائف العامة ================= */
         function switchPage(page) {
             const homePage = document.getElementById('homePage');
             const sendPage = document.getElementById('sendPage');
