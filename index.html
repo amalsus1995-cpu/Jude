@@ -348,68 +348,103 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
-    /* ================= LEGACY STYLE SEND TRANSFER FORM ================= */
-    .legacy-transfer-wrap {
-      background: rgba(248, 250, 252, 0.72);
-      backdrop-filter: blur(6px);
-      border-radius: 14px;
-      padding: 14px 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    /* ================= SEND TRANSFER CARD (MATCHING REFERENCE IMAGE) ================= */
+    .transfer-card-box {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
-    .legacy-field {
-      margin-bottom: 14px;
+    .tf-group {
+      margin-bottom: 11px;
     }
 
-    .legacy-label {
+    .tf-label {
       display: block;
       text-align: right;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 800;
       color: #1e293b;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .legacy-input, .legacy-select {
+    .tf-control {
       width: 100%;
-      height: 46px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      background: rgba(255, 255, 255, 0.88);
-      padding: 0 14px;
-      font-size: 15px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: rgba(248, 250, 252, 0.95);
+      padding: 0 10px;
+      font-size: 13px;
       font-weight: 700;
       color: #1e293b;
       outline: none;
     }
 
-    .legacy-total-box {
-      width: 100%;
-      min-height: 56px;
-      border-radius: 10px;
-      background: rgba(235, 240, 245, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      padding: 8px 16px;
-      margin-top: 8px;
+    .tf-control::placeholder {
+      color: #9ca3af;
+      font-weight: 600;
+      font-size: 12px;
     }
 
-    .legacy-fee-line {
-      text-align: center;
-      font-size: 13px;
+    .tf-fees-box {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #eceff3;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .tf-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
       font-weight: 700;
       color: #334155;
+      cursor: pointer;
+      width: fit-content;
     }
 
-    .legacy-grand-total {
-      text-align: right;
-      font-size: 16px;
+    .tf-send-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .tf-send-btn {
+      background: #48a868;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 26px;
+      font-size: 14px;
       font-weight: 800;
-      color: #16a34a;
-      margin-top: 2px;
-      direction: ltr;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(72, 168, 104, 0.35);
     }
 
-    /* ================= LIVE TOAST NOTIFICATION ON SEND ================= */
+    .tf-send-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= LIVE NOTIFICATION TOAST ON SEND ================= */
     .send-toast {
       position: fixed;
       top: 66px;
@@ -723,37 +758,38 @@
       </div>
     </section>
 
-    <!-- 2. SEND TRANSFER VIEW (LEGACY LAYOUT + SEND NOTIFICATION) -->
+    <!-- 2. SEND TRANSFER VIEW (MATCHING SCREENSHOT DESIGN) -->
     <section id="view-sendTransfer" class="view-section">
-      <div class="legacy-transfer-wrap">
-        <div class="legacy-field">
-          <label class="legacy-label">نوع الحوالة</label>
-          <select id="txType" class="legacy-select">
-            <option value="إرسال حوالة">إرسال حوالة</option>
+      <div class="transfer-card-box">
+        <div class="tf-group">
+          <label class="tf-label">اسم المستفيد</label>
+          <input type="text" id="txBeneficiary" class="tf-control" placeholder="اسم المستفيد" />
+        </div>
+
+        <div class="tf-group">
+          <label class="tf-label">هاتف المستفيد</label>
+          <input type="tel" id="txPhone" class="tf-control" placeholder="هاتف المستفيد" />
+        </div>
+
+        <div class="tf-group">
+          <label class="tf-label">الجهة</label>
+          <select id="txDestination" class="tf-control">
+            <option value="">اختر الوجهة</option>
+            <option value="إدلب">إدلب</option>
+            <option value="دمشق">دمشق</option>
+            <option value="حلب">حلب</option>
+            <option value="إسطنبول">إسطنبول</option>
+            <option value="مانيسا">مانيسا</option>
+            <option value="غزة">غزة</option>
             <option value="حوالة سوري">حوالة سوري</option>
             <option value="حوالة دولية">حوالة دولية</option>
-            <option value="سحب حوالة">سحب حوالة</option>
           </select>
         </div>
 
-        <div class="legacy-field">
-          <label class="legacy-label">اسم المستفيد الثلاثي</label>
-          <input type="text" id="txBeneficiary" class="legacy-input" placeholder="" />
-        </div>
-
-        <div class="legacy-field">
-          <label class="legacy-label">رقم هاتف المستفيد</label>
-          <input type="tel" id="txPhone" class="legacy-input" placeholder="000" />
-        </div>
-
-        <div class="legacy-field">
-          <label class="legacy-label">الجهة / المدينة / الدولة</label>
-          <input type="text" id="txDestination" class="legacy-input" placeholder="" />
-        </div>
-
-        <div class="legacy-field">
-          <label class="legacy-label">عملة الحوالة</label>
-          <select id="txCurrency" class="legacy-select" onchange="updateFeePreview()">
+        <div class="tf-group">
+          <label class="tf-label">عملة الإرسال</label>
+          <select id="txCurrency" class="tf-control" onchange="updateFeePreview()">
+            <option value="">اختر العملة</option>
             <option value="USD">دولار أمريكي ($)</option>
             <option value="TRY">ليرة تركية (₺)</option>
             <option value="EUR">يورو (€)</option>
@@ -761,14 +797,36 @@
           </select>
         </div>
 
-        <div class="legacy-field">
-          <label class="legacy-label">المبلغ</label>
-          <input type="number" step="0.01" id="txAmount" class="legacy-input" placeholder="" oninput="updateFeePreview()" />
+        <div class="tf-group">
+          <label class="tf-label">مبلغ الإرسال</label>
+          <input type="number" step="0.01" id="txAmount" class="tf-control" placeholder="" oninput="updateFeePreview()" />
         </div>
 
-        <div class="legacy-total-box">
-          <div class="legacy-fee-line">0.9</div>
-          <div class="legacy-grand-total" id="txTotalPreview">0.90</div>
+        <div class="tf-group">
+          <label class="tf-label">الأجور</label>
+          <div class="tf-fees-box" id="txFeesDisplay">0.9</div>
+        </div>
+
+        <div class="tf-group">
+          <label class="tf-label">ملاحظات</label>
+          <input type="text" id="txNotes" class="tf-control" placeholder="" />
+        </div>
+
+        <div class="tf-group">
+          <label class="tf-label">عنوان</label>
+          <input type="text" id="txAddressField" class="tf-control" placeholder="" />
+        </div>
+
+        <div class="tf-copy-row" onclick="copyTransferDetails()">
+          <span>نسخ</span>
+          <span>📋</span>
+        </div>
+
+        <div class="tf-send-btn-wrap">
+          <button type="button" class="tf-send-btn" onclick="submitTransfer()">
+            <span>إرسال</span>
+            <span>➤</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1060,6 +1118,7 @@
 
     let currentUser = null;
     let activeViewName = "home";
+    let selectedTransferType = "إرسال حوالة";
 
     function showSendNotification(title, message, isError = false) {
       const toast = document.getElementById("sendToast");
@@ -1254,33 +1313,43 @@
     }
 
     function openTransferForm(type) {
-      const sel = document.getElementById("txType");
-      const map = {
-        "حوالة عامة": "إرسال حوالة",
-        "إرسال حوالة": "إرسال حوالة",
-        "حوالة سوري": "حوالة سوري",
-        "حوالة دولية": "حوالة دولية",
-        "سحب حوالة": "سحب حوالة"
-      };
-      sel.value = map[type] || "إرسال حوالة";
+      selectedTransferType = type || "إرسال حوالة";
       switchView("sendTransfer");
     }
 
     function updateFeePreview() {
       const amt = parseFloat(document.getElementById("txAmount").value) || 0;
-      document.getElementById("txTotalPreview").textContent = (amt + FIXED_FEE).toFixed(2);
+      const cur = document.getElementById("txCurrency").value;
+      const total = (amt + FIXED_FEE).toFixed(2);
+      document.getElementById("txFeesDisplay").textContent = amt > 0
+        ? `الأجور: ${FIXED_FEE} | الإجمالي: ${total} ${cur || ""}`
+        : `${FIXED_FEE}`;
+    }
+
+    function copyTransferDetails() {
+      const ben = document.getElementById("txBeneficiary").value.trim();
+      const ph = document.getElementById("txPhone").value.trim();
+      const dest = document.getElementById("txDestination").value;
+      const cur = document.getElementById("txCurrency").value;
+      const amt = document.getElementById("txAmount").value;
+      const notes = document.getElementById("txNotes").value.trim();
+      const addr = document.getElementById("txAddressField").value.trim();
+      const text = `المستفيد: ${ben}\nالهاتف: ${ph}\nالجهة: ${dest}\nالعملة: ${cur}\nالمبلغ: ${amt}\nالأجور: ${FIXED_FEE}\nملاحظات: ${notes}\nعنوان: ${addr}`;
+      navigator.clipboard?.writeText(text);
+      showSendNotification("تم النسخ 📋", "تم نسخ تفاصيل الحوالة إلى الحافظة.");
     }
 
     async function submitTransfer() {
-      const type = document.getElementById("txType").value;
       const beneficiary = document.getElementById("txBeneficiary").value.trim();
       const phone = document.getElementById("txPhone").value.trim();
-      const destination = document.getElementById("txDestination").value.trim();
+      const destination = document.getElementById("txDestination").value;
       const currency = document.getElementById("txCurrency").value;
       const amount = parseFloat(document.getElementById("txAmount").value);
+      const notes = document.getElementById("txNotes").value.trim();
+      const addressField = document.getElementById("txAddressField").value.trim();
 
-      if (!beneficiary || !amount || amount <= 0) {
-        showSendNotification("تنبيه إرسال", "يرجى إدخال اسم المستفيد والمبلغ قبل الإرسال.", true);
+      if (!beneficiary || !currency || !amount || amount <= 0) {
+        showSendNotification("تنبيه إرسال", "يرجى إدخال اسم المستفيد واختيار العملة والمبلغ قبل الإرسال.", true);
         return;
       }
 
@@ -1303,9 +1372,19 @@
         id: receiptNo,
         clientId: currentUser.id,
         clientName: client.displayName || client.username,
-        type, beneficiary, phone, destination,
-        currency, amount, fee: FIXED_FEE, total: totalRequired,
-        date: today, time: timeNow, status: "pending"
+        type: selectedTransferType,
+        beneficiary,
+        phone,
+        destination,
+        currency,
+        amount,
+        fee: FIXED_FEE,
+        total: totalRequired,
+        notes,
+        addressField,
+        date: today,
+        time: timeNow,
+        status: "pending"
       };
 
       await fetch(`${DB_URL}/clients/${currentUser.id}/balances.json`, {
@@ -1319,7 +1398,10 @@
       document.getElementById("txBeneficiary").value = "";
       document.getElementById("txPhone").value = "";
       document.getElementById("txDestination").value = "";
+      document.getElementById("txCurrency").value = "";
       document.getElementById("txAmount").value = "";
+      document.getElementById("txNotes").value = "";
+      document.getElementById("txAddressField").value = "";
       updateFeePreview();
       refreshUI();
 
@@ -1336,12 +1418,13 @@
         <div class="receipt-row"><span>رقم الإشعار:</span><span style="color:#149647;">${tx.id}</span></div>
         <div class="receipt-row"><span>التاريخ والوقت:</span><span>${tx.date} | ${tx.time}</span></div>
         <div class="receipt-row"><span>المرسل:</span><span>${tx.clientName}</span></div>
-        <div class="receipt-row"><span>المستفيد:</span><span>${tx.beneficiary}</span></div>
-        <div class="receipt-row"><span>الهاتف:</span><span>${tx.phone || "---"}</span></div>
+        <div class="receipt-row"><span>اسم المستفيد:</span><span>${tx.beneficiary}</span></div>
+        <div class="receipt-row"><span>هاتف المستفيد:</span><span>${tx.phone || "---"}</span></div>
         <div class="receipt-row"><span>الجهة:</span><span>${tx.destination || "---"}</span></div>
-        <div class="receipt-row"><span>نوع الحوالة:</span><span>${tx.type}</span></div>
-        <div class="receipt-row"><span>المبلغ:</span><span>${tx.amount} ${tx.currency}</span></div>
-        <div class="receipt-row"><span>العمولة:</span><span>${tx.fee} ${tx.currency}</span></div>
+        <div class="receipt-row"><span>مبلغ الإرسال:</span><span>${tx.amount} ${tx.currency}</span></div>
+        <div class="receipt-row"><span>الأجور:</span><span>${tx.fee} ${tx.currency}</span></div>
+        <div class="receipt-row"><span>عنوان:</span><span>${tx.addressField || "---"}</span></div>
+        <div class="receipt-row"><span>ملاحظات:</span><span>${tx.notes || "---"}</span></div>
         <div style="margin-top:10px; padding:8px; background:#f1f5f9; border-radius:6px; font-size:13px; font-weight:800; text-align:center;">
           فقط: ${words}
         </div>
