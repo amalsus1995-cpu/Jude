@@ -754,4 +754,835 @@
         }
         body.dark-mode .form-control {
             background-color: #1d2021;
-            border-color: #4
+            border-color: #495057;
+            color: #f8f9fa;
+        }
+        body.dark-mode .client-item {
+            background-color: #1d2021;
+            border-color: #343a40;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- إشعار العمليات -->
+    <div id="toastAlert" class="alert-modal"></div>
+
+    <!-- ==================== شاشة تسجيل الدخول المطابقة للصورة ==================== -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <!-- شعار JUDI الذهبي والأزرق مع الجبل والسفينة -->
+            <div class="judi-emblem-wrap">
+                <svg viewBox="0 0 240 165" width="185" height="128" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3d27a"/>
+                            <stop offset="50%" stop-color="#c69336"/>
+                            <stop offset="100%" stop-color="#8b621b"/>
+                        </linearGradient>
+                        <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1b3b5c"/>
+                            <stop offset="100%" stop-color="#0b1e33"/>
+                        </linearGradient>
+                        <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#4b5563"/>
+                            <stop offset="60%" stop-color="#374151"/>
+                            <stop offset="100%" stop-color="#4d6b3c"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- الهلال الذهبي المحيط بالجبل -->
+                    <path d="M 135 16 A 52 52 0 1 0 92 106 A 47 47 0 1 1 135 16 Z" fill="url(#goldGrad)"/>
+
+                    <!-- الشمس الذهبية -->
+                    <circle cx="144" cy="36" r="11" fill="#f5b041" opacity="0.85"/>
+
+                    <!-- الجبل (جبل الجودي) -->
+                    <polygon points="62,92 108,24 156,92" fill="url(#mountainGrad)"/>
+                    <polygon points="108,24 126,52 114,56 108,44 98,55 91,48" fill="#e5e7eb" opacity="0.75"/>
+                    <polygon points="82,92 128,42 168,92" fill="#4f6d3a" opacity="0.7"/>
+
+                    <!-- السفينة الخشبية -->
+                    <path d="M 82 82 L 136 82 L 128 97 L 90 97 Z" fill="#6e3b18" stroke="#d4a359" stroke-width="1.2"/>
+                    <rect x="94" y="75" width="30" height="7" rx="1.5" fill="#8c4e24"/>
+                    <line x1="86" y1="87" x2="132" y2="87" stroke="#d4a359" stroke-width="1"/>
+
+                    <!-- الكرة الأرضية الصغيرة على اليمين -->
+                    <circle cx="158" cy="76" r="16" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                    <path d="M 150 68 Q 158 64 164 72 Q 160 80 152 82 Z" fill="#d4a359" opacity="0.65"/>
+                    <path d="M 140 66 A 20 20 0 0 1 174 64" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+                    <polygon points="174,64 170,59 177,60" fill="url(#goldGrad)"/>
+                    <path d="M 176 86 A 20 20 0 0 1 142 88" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+                    <polygon points="142,88 146,93 139,92" fill="url(#goldGrad)"/>
+
+                    <!-- الموجة الذهبية تحت السفينة -->
+                    <path d="M 48 104 Q 95 93 140 100 Q 175 105 195 96 Q 165 110 125 104 Q 85 98 48 104 Z" fill="url(#goldGrad)"/>
+
+                    <!-- كلمة JUDI -->
+                    <text x="58" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)" letter-spacing="4">J U</text>
+                    <text x="128" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#navyGrad)" letter-spacing="4">D</text>
+                    <text x="167" y="148" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="url(#goldGrad)">I</text>
+                </svg>
+            </div>
+
+            <h2 class="login-title">مرحبا بكم في شركة جودي</h2>
+
+            <div id="loginError" class="login-error">اسم المستخدم أو كلمة السر غير صحيحة</div>
+
+            <form onsubmit="handleLogin(event)">
+                <!-- اسم المستخدم (يقبل عربي، إنجليزي، أرقام) -->
+                <div class="login-input-group">
+                    <input type="text" id="loginUsername" class="login-input" placeholder="اسم المستخدم" autocomplete="off" required>
+                    <i class="fa-solid fa-user login-input-icon"></i>
+                </div>
+
+                <!-- كلمة السر (أرقام بأي طول) -->
+                <div class="login-input-group">
+                    <input type="password" inputmode="numeric" pattern="[0-9]*" id="loginPassword" class="login-input" placeholder="كلمة السر" required>
+                    <i class="fa-solid fa-lock login-input-icon"></i>
+                </div>
+
+                <button type="submit" class="btn-login-black">
+                    <span>تسجيل الدخول</span>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== لوحة تحكم المدير (إضافة عملاء وتعديل أرصدة) ==================== -->
+    <div id="adminModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title"><i class="fa-solid fa-users-gear"></i> إدارة العملاء والأرصدة (المدير)</span>
+                <button class="close-modal" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form id="clientForm" onsubmit="saveClientAccount(event)">
+                <input type="hidden" id="editingIndex" value="-1">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                    <div>
+                        <label class="form-label">اسم المستخدم للعميل</label>
+                        <input type="text" id="clientUser" class="form-control" placeholder="عربي / انجليزي / أرقام" required>
+                    </div>
+                    <div>
+                        <label class="form-label">كلمة السر (أرقام فقط)</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]+" id="clientPass" class="form-control" placeholder="مثال: 123 أو 55" required>
+                    </div>
+                </div>
+
+                <!-- ليرة تركية -->
+                <div class="form-group">
+                    <label class="form-label">رصيد الليرة التركية</label>
+                    <div class="balance-edit-row">
+                        <input type="number" step="any" id="editTryAmount" class="form-control" value="0" required>
+                        <select id="editTryType" class="form-control">
+                            <option value="عليكم">عليكم</option>
+                            <option value="لكم">لكم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- دولار -->
+                <div class="form-group">
+                    <label class="form-label">رصيد الدولار ($)</label>
+                    <div class="balance-edit-row">
+                        <input type="number" step="any" id="editUsdAmount" class="form-control" value="0" required>
+                        <select id="editUsdType" class="form-control">
+                            <option value="عليكم">عليكم</option>
+                            <option value="لكم">لكم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- يورو -->
+                <div class="form-group">
+                    <label class="form-label">رصيد اليورو (€)</label>
+                    <div class="balance-edit-row">
+                        <input type="number" step="any" id="editEurAmount" class="form-control" value="0" required>
+                        <select id="editEurType" class="form-control">
+                            <option value="عليكم">عليكم</option>
+                            <option value="لكم">لكم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- مقوم -->
+                <div class="form-group">
+                    <label class="form-label">رصيد المقوم</label>
+                    <div class="balance-edit-row">
+                        <input type="number" step="any" id="editMqAmount" class="form-control" value="0" required>
+                        <select id="editMqType" class="form-control">
+                            <option value="عليكم">عليكم</option>
+                            <option value="لكم">لكم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <button type="submit" class="btn-send" style="flex: 1;" id="saveClientBtn">
+                        <span>حفظ العميل والرصيد</span>
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+                    <button type="button" class="btn-send" style="background: #6c757d; padding: 9px 14px;" onclick="resetClientForm()">
+                        جديد
+                    </button>
+                </div>
+            </form>
+
+            <!-- قائمة العملاء المسجلين -->
+            <div class="client-list-box">
+                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون حالياً (اضغط تعديل لتغيير رصيد أي عميل):</label>
+                <div id="clientsListContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="top-header">
+        <div class="brand-section" onclick="switchPage('home')">
+            <span class="dots-icon">•••</span>
+            <div class="brand-logo">
+                <div class="logo-badge">
+                    <span>JUDI</span>
+                </div>
+                <span class="brand-name">شركة جودي</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <i class="fa-solid fa-power-off" title="تسجيل الخروج" onclick="handleLogout()"></i>
+            <!-- زر إدارة العملاء والأرصدة يظهر للمدير فقط -->
+            <i id="adminGearBtn" class="fa-solid fa-gear" title="إدارة العملاء والأرصدة" style="display: none;" onclick="openAdminModal()"></i>
+            <i class="fa-solid fa-rotate" title="تحديث" onclick="location.reload()"></i>
+            <i class="fa-solid fa-moon" title="الوضع الليلي" onclick="toggleDarkMode()"></i>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الثانوي -->
+    <div id="subNavBar" class="sub-nav-bar" style="display: none;">
+        <span class="company-pill">شركة جودي</span>
+        <span class="sub-nav-item" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> الصفحة الرئيسية</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item"><i class="fa-solid fa-box-archive"></i> الصندوق ▾</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item" onclick="switchPage('send')"><i class="fa-solid fa-paper-plane"></i> الحوالات ▾</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item"><i class="fa-solid fa-envelope-open-text"></i> الاعتمادات ▾</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item"><i class="fa-solid fa-calculator"></i> الحسابات ▾</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item"><i class="fa-solid fa-bullhorn"></i> المنشورات ▾</span>
+        <span class="sub-nav-sep">|</span>
+        <span class="sub-nav-item"><i class="fa-solid fa-gear"></i> أدوات ▾</span>
+    </div>
+
+    <!-- الشريط الجانبي العائم -->
+    <div id="leftFloatingBar" class="left-floating-bar">
+        <div class="left-float-btn" onclick="switchPage('send')" title="حوالة جديدة"><i class="fa-solid fa-square-plus"></i></div>
+        <div class="left-float-btn" onclick="showToast('تحويل بين العملات')" title="تحويل"><i class="fa-solid fa-right-left"></i></div>
+        <div class="left-float-btn" onclick="showToast('مسح رمز QR')" title="QR"><i class="fa-solid fa-qrcode"></i></div>
+        <div class="left-float-btn" onclick="toggleDarkMode()" title="المظهر"><i class="fa-solid fa-palette"></i></div>
+    </div>
+
+    <!-- ==================== الصفحة الرئيسية ==================== -->
+    <main id="homePage" class="page-view active">
+        <div class="container">
+            <!-- بطاقات الأرصدة -->
+            <div class="balances-list">
+                <!-- ليرة تركية -->
+                <div class="balance-card" id="card-try">
+                    <div class="balance-info">
+                        <span class="balance-amount" id="disp-try-amount">0</span>
+                        <span class="balance-label" id="disp-try-label">ليره تركيه عليكم</span>
+                    </div>
+                    <div class="currency-icon" style="background: #e30a17;">
+                        <svg width="44" height="44" viewBox="0 0 44 44">
+                            <circle cx="22" cy="22" r="22" fill="#e30a17"/>
+                            <circle cx="20" cy="22" r="9" fill="#ffffff"/>
+                            <circle cx="22.5" cy="22" r="7.2" fill="#e30a17"/>
+                            <polygon points="29,22 33.5,23.5 31.8,19.2 31.8,24.8 33.5,20.5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- دولار -->
+                <div class="balance-card" id="card-usd">
+                    <div class="balance-info">
+                        <span class="balance-amount" id="disp-usd-amount">0</span>
+                        <span class="balance-label" id="disp-usd-label">دولار عليكم</span>
+                    </div>
+                    <div class="currency-icon">
+                        <svg width="44" height="44" viewBox="0 0 44 44">
+                            <circle cx="22" cy="22" r="22" fill="#ffffff"/>
+                            <path d="M0 4h44v4H0zm0 8h44v4H0zm0 8h44v4H0zm0 8h44v4H0zm0 8h44v4H0z" fill="#b22234"/>
+                            <rect x="0" y="0" width="23" height="23" fill="#3c3b6e"/>
+                            <circle cx="6" cy="6" r="1.2" fill="#fff"/><circle cx="12" cy="6" r="1.2" fill="#fff"/><circle cx="18" cy="6" r="1.2" fill="#fff"/>
+                            <circle cx="9" cy="11" r="1.2" fill="#fff"/><circle cx="15" cy="11" r="1.2" fill="#fff"/>
+                            <circle cx="6" cy="16" r="1.2" fill="#fff"/><circle cx="12" cy="16" r="1.2" fill="#fff"/><circle cx="18" cy="16" r="1.2" fill="#fff"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- يورو -->
+                <div class="balance-card" id="card-eur">
+                    <div class="balance-info">
+                        <span class="balance-amount" id="disp-eur-amount">0</span>
+                        <span class="balance-label" id="disp-eur-label">يورو عليكم</span>
+                    </div>
+                    <div class="currency-icon" style="background: #003399;">
+                        <svg width="44" height="44" viewBox="0 0 44 44">
+                            <circle cx="22" cy="22" r="22" fill="#003399"/>
+                            <g fill="#ffcc00">
+                                <circle cx="22" cy="9" r="1.5"/><circle cx="22" cy="35" r="1.5"/>
+                                <circle cx="9" cy="22" r="1.5"/><circle cx="35" cy="22" r="1.5"/>
+                                <circle cx="13" cy="13" r="1.5"/><circle cx="31" cy="13" r="1.5"/>
+                                <circle cx="13" cy="31" r="1.5"/><circle cx="31" cy="31" r="1.5"/>
+                                <circle cx="16.5" cy="10.5" r="1.5"/><circle cx="27.5" cy="10.5" r="1.5"/>
+                                <circle cx="16.5" cy="33.5" r="1.5"/><circle cx="27.5" cy="33.5" r="1.5"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- مقوم -->
+                <div class="balance-card" id="card-mq">
+                    <div class="balance-info">
+                        <span class="balance-amount" id="disp-mq-amount">0</span>
+                        <span class="balance-label" id="disp-mq-label">مقوم عليكم</span>
+                    </div>
+                    <div class="currency-icon" style="background: #fdfbf7; border: 1px solid #eee;">
+                        <i class="fa-solid fa-scale-balanced" style="color: #c59b27; font-size: 22px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة الأيقونات (4 أعمدة) -->
+            <div class="services-grid">
+                <div class="service-card" onclick="switchPage('send')">
+                    <div class="service-icon-box bg-navy">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <span class="service-title">ارسال حوالة</span>
+                </div>
+
+                <div class="service-card" onclick="switchPage('send')">
+                    <div class="service-icon-box bg-syria">
+                        <div class="syria-map-badge">
+                            <span class="syria-star">★</span>
+                            <span class="syria-star">★</span>
+                            <span class="syria-star">★</span>
+                        </div>
+                    </div>
+                    <span class="service-title">حوالة سوري</span>
+                </div>
+
+                <div class="service-card" onclick="switchPage('send')">
+                    <div class="service-icon-box bg-globe">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <span class="service-title">حوالة دوليه</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('صفحة كشف الحساب')">
+                    <div class="service-icon-box bg-purple">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <span class="service-title">كشف حساب</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم الحوالات الصادرة')">
+                    <div class="service-icon-box bg-teal">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <span class="service-title">حوالات صادرة</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم الحوالات الواردة')">
+                    <div class="service-icon-box bg-blue">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <span class="service-title">حوالات واردة</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم الحوالات المستلمة')">
+                    <div class="service-icon-box bg-orange">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <span class="service-title">حوالات مستلمة</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم إرسال اعتماد')">
+                    <div class="service-icon-box bg-gold">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <span class="service-title">ارسال اعتماد</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم اعتمادات صادرة')">
+                    <div class="service-icon-box bg-crimson">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <span class="service-title">اعتمادات صادرة</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم اعتمادات واردة')">
+                    <div class="service-icon-box bg-green">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <span class="service-title">اعتمادات واردة</span>
+                </div>
+
+                <div class="service-card" onclick="showToast('قسم الصرافة والتحويل')">
+                    <div class="service-icon-box bg-emerald">
+                        <i class="fa-solid fa-repeat"></i>
+                    </div>
+                    <span class="service-title">صرافة</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط الترحيب العائم -->
+        <div class="welcome-toast">
+            مسا الخير عميلنا
+        </div>
+    </main>
+
+    <!-- ==================== صفحة إرسال حوالة ==================== -->
+    <main id="sendPage" class="page-view">
+        <div class="container">
+            <div class="form-card">
+                <form id="transferForm" onsubmit="handleTransferSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">اسم المستفيد</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon-right"></i>
+                            <input type="text" id="beneficiaryName" class="form-control has-icon" placeholder="اسم المستفيد" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">هاتف المستفيد</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone input-icon-right"></i>
+                            <input type="tel" id="beneficiaryPhone" class="form-control has-icon" placeholder="هاتف المستفيد">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الجهة</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot input-icon-right"></i>
+                            <select id="destinationSelect" class="form-control has-icon" required>
+                                <option value="">. اختر الوجهة</option>
+                                <option value="سوريا - حمص - مكتب تيما حمص المدينة">سوريا - حمص - مكتب تيما حمص المدينة</option>
+                                <option value="كوردستان - دهوك - مكتب دايموند">كوردستان - دهوك - مكتب دايموند</option>
+                                <option value="تركيا - راس العين التركيا - مكتب جيلان بنار">تركيا - راس العين التركيا - مكتب جيلان بنار</option>
+                                <option value="تركيا - ماردين ميردين / - مكتب التاج">تركيا - ماردين ميردين / - مكتب التاج</option>
+                                <option value="سوريا - .. تل ابيض - سوريا - مكتب الخلاوي">سوريا - .. تل ابيض - سوريا - مكتب الخلاوي</option>
+                                <option value="سوريا - الجوادية - مكتب نوح فرع 6 الجوادية">سوريا - الجوادية - مكتب نوح فرع 6 الجوادية</option>
+                                <option value="سوريا - القامشلي / قامشلو - مكتب هيلين المركز الاساسي الشركة جودي">سوريا - القامشلي / قامشلو - مكتب هيلين المركز الاساسي الشركة جودي</option>
+                                <option value="سوريا - دير الزور - مكتب تايغر">سوريا - دير الزور - مكتب تايغر</option>
+                                <option value="سوريا - دير الزور - مكتب الملك">سوريا - دير الزور - مكتب الملك</option>
+                                <option value="سوريا - كوباني - مكتب المحيط للحوالات والصرافة">سوريا - كوباني - مكتب المحيط للحوالات والصرافة</option>
+                                <option value="سوريا - لاذقية - مكتب العماد">سوريا - لاذقية - مكتب العماد</option>
+                                <option value="سوريا - مالكية - مكتب هيلين فرع 2">سوريا - مالكية - مكتب هيلين فرع 2</option>
+                                <option value="سوريا - معبدة - مكتب تبارك">سوريا - معبدة - مكتب تبارك</option>
+                                <option value="سوريا - معبدة - كركي لكي - مكتب شيخاني المركز الأساسي لشركة جودي">سوريا - معبدة - كركي لكي - مكتب شيخاني المركز الأساسي لشركة جودي</option>
+                                <option value="سوريا - معرة النعمان - مكتب الميثاق">سوريا - معرة النعمان - مكتب الميثاق</option>
+                                <option value="كوردستان - كامية دوميز - مكتب اري كروب">كوردستان - كامية دوميز - مكتب اري كروب</option>
+                                <option value="كوردستان - كامبة دوميز - مكتب دايموند دوميز">كوردستان - كامبة دوميز - مكتب دايموند دوميز</option>
+                                <option value="كوردستان - اربيل - مكتب فور باي">كوردستان - اربيل - مكتب فور باي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عملة الإرسال</label>
+                        <select id="sendCurrency" class="form-control" required>
+                            <option value="">اختر العملة</option>
+                            <option value="دولار أمريكي">دولار أمريكي ($)</option>
+                            <option value="ليرة تركية">ليرة تركية (₺)</option>
+                            <option value="يورو">يورو (€)</option>
+                            <option value="ليرة سورية">ليرة سورية (SYP)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">مبلغ الإرسال</label>
+                        <input type="number" id="sendAmount" class="form-control" placeholder="" step="any" required oninput="calculateFees()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الأجور</label>
+                        <input type="text" id="transferFees" class="form-control" value="0" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات</label>
+                        <input type="text" id="transferNotes" class="form-control" placeholder="">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عنوان</label>
+                        <input type="text" id="transferAddress" class="form-control" placeholder="">
+                    </div>
+
+                    <div class="copy-row">
+                        <button type="button" class="copy-btn" onclick="copyTransferDetails()">
+                            <span>نسخ</span>
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="submit-row">
+                        <button type="submit" class="btn-send">
+                            <span>إرسال</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- القائمة السفلية الثابتة -->
+    <nav class="bottom-nav">
+        <div class="nav-item" id="nav-send" onclick="switchPage('send')">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>حواله جديدة</span>
+        </div>
+
+        <div class="nav-item" id="nav-outgoing" onclick="showToast('حوالات صادرة')">
+            <i class="fa-solid fa-square-arrow-up-right"></i>
+            <span>حوالات صادرة</span>
+        </div>
+
+        <div class="nav-item active" id="nav-home" onclick="switchPage('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>الرئيسية</span>
+        </div>
+
+        <div class="nav-item" id="nav-incoming" onclick="showToast('حوالات واردة')">
+            <i class="fa-solid fa-download"></i>
+            <span>حوالات واردة</span>
+        </div>
+
+        <div class="nav-item" id="nav-exchange" onclick="showToast('صرافة')">
+            <i class="fa-solid fa-rotate"></i>
+            <span>صرافه</span>
+        </div>
+    </nav>
+
+    <script>
+        // حساب المدير الأساسي (أنت فقط)
+        const ADMIN_USER = "admin";
+        const ADMIN_PASS = "1234";
+
+        // قائمة العملاء الافتراضية (يمكنك إضافة عملاء من لوحة التحكم أو هنا مباشرة)
+        const initialClients = [
+            {
+                username: "عميل1",
+                password: "123",
+                tryAmount: "0", tryType: "عليكم",
+                usdAmount: "0", usdType: "عليكم",
+                eurAmount: "0", eurType: "عليكم",
+                mqAmount: "0",  mqType: "عليكم"
+            }
+        ];
+
+        function getClients() {
+            const stored = localStorage.getItem('judi_clients_db');
+            if (!stored) {
+                localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
+                return initialClients;
+            }
+            return JSON.parse(stored);
+        }
+
+        function saveClients(list) {
+            localStorage.setItem('judi_clients_db', JSON.stringify(list));
+        }
+
+        // السماح بالأرقام فقط في حقل كلمة السر
+        document.getElementById('loginPassword').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        document.getElementById('clientPass').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const session = JSON.parse(localStorage.getItem('judi_current_session'));
+            if (session) {
+                applySession(session);
+            }
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+            const errBox = document.getElementById('loginError');
+
+            // التحقق من دخول المدير
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                const session = { role: 'admin', username: ADMIN_USER };
+                localStorage.setItem('judi_current_session', JSON.stringify(session));
+                errBox.style.display = 'none';
+                applySession(session);
+                showToast('أهلاً بك أيها المدير ✓');
+                return;
+            }
+
+            // التحقق من دخول العميل
+            const clients = getClients();
+            const found = clients.find(c => c.username === user && c.password === pass);
+            if (found) {
+                const session = { role: 'client', username: found.username };
+                localStorage.setItem('judi_current_session', JSON.stringify(session));
+                errBox.style.display = 'none';
+                applySession(session);
+                showToast('تم تسجيل الدخول بنجاح ✓');
+            } else {
+                errBox.style.display = 'block';
+            }
+        }
+
+        function applySession(session) {
+            document.getElementById('loginScreen').style.display = 'none';
+            const gearBtn = document.getElementById('adminGearBtn');
+
+            if (session.role === 'admin') {
+                gearBtn.style.display = 'inline-block';
+                const clients = getClients();
+                if (clients.length > 0) {
+                    applyBalancesToUI(clients[0]);
+                }
+            } else {
+                gearBtn.style.display = 'none';
+                const clients = getClients();
+                const currentClient = clients.find(c => c.username === session.username);
+                if (currentClient) {
+                    applyBalancesToUI(currentClient);
+                }
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('judi_current_session');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('adminGearBtn').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+        }
+
+        function applyBalancesToUI(data) {
+            document.getElementById('disp-try-amount').textContent = data.tryAmount || "0";
+            document.getElementById('disp-try-label').textContent = `ليره تركيه ${data.tryType || 'عليكم'}`;
+            document.getElementById('card-try').classList.toggle('is-for-you', data.tryType === 'لكم');
+
+            document.getElementById('disp-usd-amount').textContent = data.usdAmount || "0";
+            document.getElementById('disp-usd-label').textContent = `دولار ${data.usdType || 'عليكم'}`;
+            document.getElementById('card-usd').classList.toggle('is-for-you', data.usdType === 'لكم');
+
+            document.getElementById('disp-eur-amount').textContent = data.eurAmount || "0";
+            document.getElementById('disp-eur-label').textContent = `يورو ${data.eurType || 'عليكم'}`;
+            document.getElementById('card-eur').classList.toggle('is-for-you', data.eurType === 'لكم');
+
+            document.getElementById('disp-mq-amount').textContent = data.mqAmount || "0";
+            document.getElementById('disp-mq-label').textContent = `مقوم ${data.mqType || 'عليكم'}`;
+            document.getElementById('card-mq').classList.toggle('is-for-you', data.mqType === 'لكم');
+        }
+
+        /* ================= إدارة العملاء من لوحة المدير ================= */
+        function openAdminModal() {
+            resetClientForm();
+            renderClientsList();
+            document.getElementById('adminModal').classList.add('open');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('open');
+        }
+
+        function resetClientForm() {
+            document.getElementById('editingIndex').value = "-1";
+            document.getElementById('clientUser').value = "";
+            document.getElementById('clientPass').value = "";
+            document.getElementById('editTryAmount').value = "0";
+            document.getElementById('editTryType').value = "عليكم";
+            document.getElementById('editUsdAmount').value = "0";
+            document.getElementById('editUsdType').value = "عليكم";
+            document.getElementById('editEurAmount').value = "0";
+            document.getElementById('editEurType').value = "عليكم";
+            document.getElementById('editMqAmount').value = "0";
+            document.getElementById('editMqType').value = "عليكم";
+            document.getElementById('saveClientBtn').innerHTML = '<span>حفظ العميل والرصيد</span> <i class="fa-solid fa-check"></i>';
+        }
+
+        function saveClientAccount(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editingIndex').value);
+            const username = document.getElementById('clientUser').value.trim();
+            const password = document.getElementById('clientPass').value.trim();
+
+            if (!username || !password) return;
+
+            const clientObj = {
+                username,
+                password,
+                tryAmount: document.getElementById('editTryAmount').value || "0",
+                tryType: document.getElementById('editTryType').value,
+                usdAmount: document.getElementById('editUsdAmount').value || "0",
+                usdType: document.getElementById('editUsdType').value,
+                eurAmount: document.getElementById('editEurAmount').value || "0",
+                eurType: document.getElementById('editEurType').value,
+                mqAmount: document.getElementById('editMqAmount').value || "0",
+                mqType: document.getElementById('editMqType').value
+            };
+
+            const clients = getClients();
+            if (idx >= 0) {
+                clients[idx] = clientObj;
+            } else {
+                const existingIdx = clients.findIndex(c => c.username === username);
+                if (existingIdx >= 0) {
+                    clients[existingIdx] = clientObj;
+                } else {
+                    clients.push(clientObj);
+                }
+            }
+
+            saveClients(clients);
+            applyBalancesToUI(clientObj);
+            renderClientsList();
+            resetClientForm();
+            showToast(`تم حفظ حساب (${username}) وأرصدته بنجاح ✓`);
+        }
+
+        function editClient(idx) {
+            const clients = getClients();
+            const c = clients[idx];
+            if (!c) return;
+
+            document.getElementById('editingIndex').value = idx;
+            document.getElementById('clientUser').value = c.username;
+            document.getElementById('clientPass').value = c.password;
+            document.getElementById('editTryAmount').value = c.tryAmount;
+            document.getElementById('editTryType').value = c.tryType;
+            document.getElementById('editUsdAmount').value = c.usdAmount;
+            document.getElementById('editUsdType').value = c.usdType;
+            document.getElementById('editEurAmount').value = c.eurAmount;
+            document.getElementById('editEurType').value = c.eurType;
+            document.getElementById('editMqAmount').value = c.mqAmount;
+            document.getElementById('editMqType').value = c.mqType;
+            document.getElementById('saveClientBtn').innerHTML = '<span>تحديث بيانات العميل</span> <i class="fa-solid fa-pen"></i>';
+            applyBalancesToUI(c);
+        }
+
+        function deleteClient(idx) {
+            const clients = getClients();
+            clients.splice(idx, 1);
+            saveClients(clients);
+            renderClientsList();
+            showToast('تم حذف حساب العميل');
+        }
+
+        function renderClientsList() {
+            const clients = getClients();
+            const container = document.getElementById('clientsListContainer');
+            if (clients.length === 0) {
+                container.innerHTML = '<div style="font-size:12px; color:#888; text-align:center;">لا يوجد عملاء مضافون بعد</div>';
+                return;
+            }
+
+            container.innerHTML = clients.map((c, idx) => `
+                <div class="client-item">
+                    <div>
+                        <strong>${c.username}</strong> | الرمز: <span style="color:#2b8a3e; font-weight:700;">${c.password}</span>
+                        <div style="font-size:10px; color:#666; margin-top:2px;">
+                            ليرة: ${c.tryAmount} | دولار: ${c.usdAmount} | يورو: ${c.eurAmount} | مقوم: ${c.mqAmount}
+                        </div>
+                    </div>
+                    <div class="client-actions">
+                        <button type="button" class="btn-mini" style="background:#0d6efd;" onclick="editClient(${idx})">تعديل</button>
+                        <button type="button" class="btn-mini" style="background:#dc3545;" onclick="deleteClient(${idx})">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ================= التنقل والوظائف العامة ================= */
+        function switchPage(page) {
+            const homePage = document.getElementById('homePage');
+            const sendPage = document.getElementById('sendPage');
+            const subNavBar = document.getElementById('subNavBar');
+            const leftBar = document.getElementById('leftFloatingBar');
+
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            if (page === 'send') {
+                homePage.classList.remove('active');
+                sendPage.classList.add('active');
+                subNavBar.style.display = 'flex';
+                leftBar.style.display = 'none';
+                document.getElementById('nav-send').classList.add('active');
+            } else {
+                sendPage.classList.remove('active');
+                homePage.classList.add('active');
+                subNavBar.style.display = 'none';
+                leftBar.style.display = 'flex';
+                document.getElementById('nav-home').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function calculateFees() {
+            document.getElementById('transferFees').value = 0;
+        }
+
+        function copyTransferDetails() {
+            const name = document.getElementById('beneficiaryName').value || '-';
+            const phone = document.getElementById('beneficiaryPhone').value || '-';
+            const dest = document.getElementById('destinationSelect').value || '-';
+            const curr = document.getElementById('sendCurrency').value || '-';
+            const amount = document.getElementById('sendAmount').value || '0';
+            const notes = document.getElementById('transferNotes').value || '-';
+
+            const text = `شركة جودي للحوالات\nالمستفيد: ${name}\nالهاتف: ${phone}\nالجهة: ${dest}\nالمبلغ: ${amount} ${curr}\nملاحظات: ${notes}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('تم نسخ بيانات الحوالة بنجاح ✓');
+            }).catch(() => {
+                showToast('تم نسخ البيانات');
+            });
+        }
+
+        function handleTransferSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('beneficiaryName').value;
+            const amount = document.getElementById('sendAmount').value;
+            const curr = document.getElementById('sendCurrency').value;
+            showToast(`تم إرسال حوالة (${amount} ${curr}) باسم ${name} بنجاح ✓`);
+            document.getElementById('transferForm').reset();
+            document.getElementById('transferFees').value = 0;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastAlert');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2600);
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+</body>
+</html>
