@@ -717,7 +717,6 @@
             color: #fff;
         }
 
-        /* إشعار الحوالة المطبوع / سند الاستلام */
         .receipt-modal-card {
             background: #ffffff;
             width: 100%;
@@ -1056,7 +1055,7 @@
             </div>
 
             <form id="clientForm" onsubmit="saveClientAccount(event)">
-                <input type="hidden" id="editingIndex" value="-1">
+                <input type="hidden" id="editingUsername" value="">
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
                     <div>
@@ -1153,7 +1152,7 @@
         <div class="header-actions">
             <i class="fa-solid fa-power-off" title="تسجيل الخروج" onclick="handleLogout()"></i>
             <i id="adminGearBtn" class="fa-solid fa-gear" title="إدارة العملاء والأرصدة" style="display: none;" onclick="openAdminModal()"></i>
-            <i class="fa-solid fa-rotate" title="تحديث" onclick="location.reload()"></i>
+            <i class="fa-solid fa-rotate" title="مزامنة وتحديث" onclick="refreshCurrentSession(true)"></i>
             <i class="fa-solid fa-moon" title="الوضع الليلي" onclick="toggleDarkMode()"></i>
         </div>
     </header>
@@ -1447,36 +1446,46 @@
 
         function mergeWithPresets(list) {
             const arr = Array.isArray(list) ? list.filter(Boolean) : [];
-            presetClients.forEach(preset => {
-                const exists = arr.some(item => normalizeUser(item.username) === normalizeUser(preset.username));
-                if (!exists) arr.push({ ...preset });
+            const map = new Map();
+            presetClients.forEach(p => {
+                map.set(normalizeUser(p.username), { ...p });
             });
-            return arr;
+            arr.forEach(item => {
+                if (item && item.username) {
+                    map.set(normalizeUser(item.username), { ...item });
+                }
+            });
+            return Array.from(map.values());
         }
 
-        async function loadClients() {
+        async function fetchCloudClients() {
+            if (!isCloudEnabled()) return null;
+            const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+            const res = await fetch(`${cleanUrl}/clients.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error('Firebase read failed');
+            const cloudData = await res.json();
+            if (!cloudData) return null;
+            return Array.isArray(cloudData) ? cloudData.filter(Boolean) : Object.values(cloudData);
+        }
+
+        async function loadClients(forceCloud = true) {
             let localList = [];
             try {
                 localList = JSON.parse(localStorage.getItem('judi_clients_v2') || '[]');
             } catch (e) {}
-            let combined = mergeWithPresets(localList);
 
-            if (isCloudEnabled()) {
+            if (forceCloud && isCloudEnabled()) {
                 try {
-                    const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-                    const res = await fetch(`${cleanUrl}/clients.json?t=${Date.now()}`);
-                    if (res.ok) {
-                        const cloudData = await res.json();
-                        if (cloudData) {
-                            const cloudArr = Array.isArray(cloudData) ? cloudData.filter(Boolean) : Object.values(cloudData);
-                            combined = mergeWithPresets(cloudArr);
-                        }
+                    const cloudList = await fetchCloudClients();
+                    if (cloudList) {
+                        const mergedCloud = mergeWithPresets(cloudList);
+                        localStorage.setItem('judi_clients_v2', JSON.stringify(mergedCloud));
+                        return mergedCloud;
                     }
                 } catch (e) {}
             }
 
-            localStorage.setItem('judi_clients_v2', JSON.stringify(combined));
-            return combined;
+            return mergeWithPresets(localList);
         }
 
         async function saveClients(list) {
@@ -1514,7 +1523,7 @@
 
         window.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('transferFees').value = FIXED_FEE;
-            await loadClients();
+            await loadClients(true);
             const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
             if (session) await applySession(session);
         });
@@ -1538,7 +1547,7 @@
                 return;
             }
 
-            const clients = await loadClients();
+            const clients = await loadClients(true);
             const found = clients.find(c => normalizeUser(c.username) === user && normalizeDigits(c.password) === pass);
 
             btn.disabled = false;
@@ -1553,14 +1562,23 @@
             }
         }
 
+        async function refreshCurrentSession(showMsg = false) {
+            const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
+            if (!session) return;
+            await applySession(session);
+            if (showMsg) showToast('تمت مزامنة الأرصدة من قاعدة البيانات ✓');
+        }
+
         async function applySession(session) {
             document.getElementById('loginScreen').style.display = 'none';
-            const clients = await loadClients();
+            const clients = await loadClients(true);
             const gear = document.getElementById('adminGearBtn');
 
             if (session.role === 'admin') {
                 gear.style.display = 'inline-block';
-                if (clients[0]) applyBalances(clients[0]);
+                const activeEditUser = normalizeUser(document.getElementById('editingUsername').value);
+                const target = clients.find(c => normalizeUser(c.username) === activeEditUser) || clients[0];
+                if (target) applyBalances(target);
             } else {
                 gear.style.display = 'none';
                 const current = clients.find(c => normalizeUser(c.username) === normalizeUser(session.username));
@@ -1619,7 +1637,7 @@
         }
 
         function resetClientForm() {
-            document.getElementById('editingIndex').value = "-1";
+            document.getElementById('editingUsername').value = "";
             document.getElementById('clientUser').value = "";
             document.getElementById('clientPass').value = "";
             document.getElementById('editTryAmount').value = "0";
@@ -1635,7 +1653,7 @@
 
         async function saveClientAccount(e) {
             e.preventDefault();
-            const idx = parseInt(document.getElementById('editingIndex').value);
+            const prevUser = normalizeUser(document.getElementById('editingUsername').value);
             const username = normalizeUser(document.getElementById('clientUser').value);
             const password = normalizeDigits(document.getElementById('clientPass').value);
             if (!username || !password) return;
@@ -1653,27 +1671,31 @@
                 mqType: document.getElementById('editMqType').value
             };
 
-            const clients = await loadClients();
-            if (idx >= 0) {
-                clients[idx] = obj;
-            } else {
-                const existing = clients.findIndex(c => normalizeUser(c.username) === username);
-                if (existing >= 0) clients[existing] = obj;
-                else clients.push(obj);
+            let clients = await loadClients(true);
+            if (prevUser && prevUser !== username) {
+                clients = clients.filter(c => normalizeUser(c.username) !== prevUser);
             }
+            const existingIdx = clients.findIndex(c => normalizeUser(c.username) === username);
+            if (existingIdx >= 0) clients[existingIdx] = obj;
+            else clients.push(obj);
 
             const synced = await saveClients(clients);
             applyBalances(obj);
             await renderClients();
-            resetClientForm();
-            showToast(synced ? `تم حفظ (${username}) وأرصدته في قاعدة البيانات ✓` : `تم حفظ (${username}) ✓`);
+            document.getElementById('editingUsername').value = username;
+            showToast(
+                synced
+                    ? `تم حفظ رصيد (${username}) في Firebase بنجاح ✓`
+                    : `تم حفظ (${username}) محلياً — تأكد من قواعد Firebase السحابية`,
+                !synced
+            );
         }
 
-        async function editClient(idx) {
-            const clients = await loadClients();
-            const c = clients[idx];
+        async function editClientByUsername(targetUsername) {
+            const clients = await loadClients(true);
+            const c = clients.find(item => normalizeUser(item.username) === normalizeUser(targetUsername));
             if (!c) return;
-            document.getElementById('editingIndex').value = idx;
+            document.getElementById('editingUsername').value = c.username;
             document.getElementById('clientUser').value = c.username;
             document.getElementById('clientPass').value = c.password;
             document.getElementById('editTryAmount').value = c.tryAmount;
@@ -1688,30 +1710,33 @@
             applyBalances(c);
         }
 
-        async function deleteClient(idx) {
-            const clients = await loadClients();
-            clients.splice(idx, 1);
+        async function deleteClientByUsername(targetUsername) {
+            let clients = await loadClients(true);
+            clients = clients.filter(item => normalizeUser(item.username) !== normalizeUser(targetUsername));
             await saveClients(clients);
             await renderClients();
             showToast('تم الحذف');
         }
 
         async function renderClients() {
-            const clients = await loadClients();
-            document.getElementById('clientsListContainer').innerHTML = clients.map((c, idx) => `
+            const clients = await loadClients(true);
+            document.getElementById('clientsListContainer').innerHTML = clients.map((c) => {
+                const safeUser = encodeURIComponent(c.username);
+                return `
                 <div class="client-item">
                     <div>
                         <strong>${c.username}</strong> | الرمز: <span style="color:#2b8a3e; font-weight:700;">${c.password}</span>
                         <div style="font-size:10px; color:#666; margin-top:2px;">
-                            ليرة: ${c.tryAmount} | دولار: ${c.usdAmount} | يورو: ${c.eurAmount} | مقوم: ${c.mqAmount}
+                            ليرة: ${c.tryAmount} (${c.tryType || 'عليكم'}) | دولار: ${c.usdAmount} (${c.usdType || 'عليكم'}) | يورو: ${c.eurAmount} | مقوم: ${c.mqAmount}
                         </div>
                     </div>
                     <div class="client-actions">
-                        <button type="button" class="btn-mini" style="background:#0d6efd;" onclick="editClient(${idx})">تعديل</button>
-                        <button type="button" class="btn-mini" style="background:#dc3545;" onclick="deleteClient(${idx})">حذف</button>
+                        <button type="button" class="btn-mini" style="background:#0d6efd;" onclick="editClientByUsername(decodeURIComponent('${safeUser}'))">تعديل</button>
+                        <button type="button" class="btn-mini" style="background:#dc3545;" onclick="deleteClientByUsername(decodeURIComponent('${safeUser}'))">حذف</button>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function switchPage(page) {
@@ -1896,7 +1921,7 @@
             }
 
             const session = JSON.parse(localStorage.getItem('judi_session_v2') || 'null');
-            const clients = await loadClients();
+            const clients = await loadClients(true);
 
             if (session && session.role === 'client') {
                 const clientIdx = clients.findIndex(c => normalizeUser(c.username) === normalizeUser(session.username));
@@ -1911,6 +1936,7 @@
                         const currentBalance = parseFloat(client[fieldKey]) || 0;
                         const totalRequired = amount + fees;
                         if (currentBalance < totalRequired) {
+                            applyBalances(client);
                             showToast('عزز رصيدك', true);
                             return;
                         }
