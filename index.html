@@ -616,7 +616,7 @@
         .modal-card {
             background: #ffffff;
             width: 100%;
-            max-width: 430px;
+            max-width: 445px;
             border-radius: 12px;
             padding: 16px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.28);
@@ -658,9 +658,30 @@
 
         .balance-edit-row {
             display: grid;
-            grid-template-columns: 1fr 105px;
-            gap: 8px;
+            grid-template-columns: 1fr 92px 34px 34px;
+            gap: 6px;
             align-items: center;
+        }
+
+        .adj-btn {
+            height: 38px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adj-plus {
+            background-color: #2b8a3e;
+        }
+
+        .adj-minus {
+            background-color: #c92a2a;
         }
 
         .client-list-box {
@@ -811,7 +832,7 @@
         </div>
     </div>
 
-    <!-- لوحة تحكم المدير: إضافة عميل + إضافة/تعديل رصيد -->
+    <!-- لوحة تحكم المدير: إضافة عميل + إضافة/إنقاص/تعديل رصيد -->
     <div id="adminModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
@@ -820,6 +841,11 @@
             </div>
 
             <div id="syncStatusBanner" class="sync-badge"></div>
+
+            <div style="background:#f1f3f5; padding:8px 10px; border-radius:7px; margin-bottom:10px; font-size:11px; display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:700;">مقدار الإضافة/الإنقاص السريع (+ / -):</span>
+                <input type="number" step="any" id="quickStepAmount" class="form-control" value="10" style="width:90px; height:30px; padding:2px 8px;">
+            </div>
 
             <form id="clientForm" onsubmit="saveClientAccount(event)">
                 <input type="hidden" id="editingIndex" value="-1">
@@ -831,7 +857,7 @@
                     </div>
                     <div>
                         <label class="form-label">كلمة السر (أرقام)</label>
-                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 123" required>
+                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 1234" required>
                     </div>
                 </div>
 
@@ -843,6 +869,8 @@
                             <option value="عليكم">عليكم</option>
                             <option value="لكم">لكم</option>
                         </select>
+                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editTryAmount', 1)">+</button>
+                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editTryAmount', -1)">-</button>
                     </div>
                 </div>
 
@@ -854,6 +882,8 @@
                             <option value="عليكم">عليكم</option>
                             <option value="لكم">لكم</option>
                         </select>
+                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editUsdAmount', 1)">+</button>
+                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editUsdAmount', -1)">-</button>
                     </div>
                 </div>
 
@@ -865,6 +895,8 @@
                             <option value="عليكم">عليكم</option>
                             <option value="لكم">لكم</option>
                         </select>
+                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editEurAmount', 1)">+</button>
+                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editEurAmount', -1)">-</button>
                     </div>
                 </div>
 
@@ -876,6 +908,8 @@
                             <option value="عليكم">عليكم</option>
                             <option value="لكم">لكم</option>
                         </select>
+                        <button type="button" class="adj-btn adj-plus" title="إضافة" onclick="adjustAmount('editMqAmount', 1)">+</button>
+                        <button type="button" class="adj-btn adj-minus" title="إنقاص" onclick="adjustAmount('editMqAmount', -1)">-</button>
                     </div>
                 </div>
 
@@ -1179,14 +1213,13 @@
         const ADMIN_PASS = "1234";
 
         const initialClients = [
-            {
-                username: "عميل1",
-                password: "123",
-                tryAmount: "0", tryType: "عليكم",
-                usdAmount: "0", usdType: "عليكم",
-                eurAmount: "0", eurType: "عليكم",
-                mqAmount: "0",  mqType: "عليكم"
-            }
+            { username: "12",   password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "123",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "21",   password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "321",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "1234", password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "369",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" },
+            { username: "147",  password: "1234", tryAmount: "0", tryType: "عليكم", usdAmount: "0", usdType: "عليكم", eurAmount: "0", eurType: "عليكم", mqAmount: "0", mqType: "عليكم" }
         ];
 
         function normalizeDigits(str) {
@@ -1202,6 +1235,15 @@
 
         function isCloudEnabled() {
             return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith("https://"));
+        }
+
+        function adjustAmount(fieldId, sign) {
+            const stepVal = parseFloat(document.getElementById('quickStepAmount').value);
+            const delta = (isNaN(stepVal) ? 1 : stepVal) * sign;
+            const input = document.getElementById(fieldId);
+            const currentVal = parseFloat(input.value) || 0;
+            const updated = currentVal + delta;
+            input.value = updated < 0 ? 0 : updated;
         }
 
         async function fetchClientsFromStorage() {
@@ -1290,11 +1332,25 @@
                 return;
             }
 
-            const clients = await fetchClientsFromStorage();
-            const found = clients.find(c =>
+            let clients = await fetchClientsFromStorage();
+            let found = clients.find(c =>
                 normalizeUsername(c.username) === user &&
                 normalizeDigits(c.password) === pass
             );
+
+            if (!found) {
+                found = initialClients.find(c =>
+                    normalizeUsername(c.username) === user &&
+                    normalizeDigits(c.password) === pass
+                );
+                if (found) {
+                    const exists = clients.some(c => normalizeUsername(c.username) === found.username);
+                    if (!exists) {
+                        clients.push(found);
+                        await pushClientsToStorage(clients);
+                    }
+                }
+            }
 
             btn.disabled = false;
 
@@ -1358,7 +1414,7 @@
             if (isCloudEnabled()) {
                 banner.style.background = '#d3f9d8';
                 banner.style.color = '#2b8a3e';
-                banner.textContent = '✓ قاعدة البيانات السحابية مفعّلة: أي عميل أو رصيد تضيفه يعمل على كل الهواتف';
+                banner.textContent = '✓ قاعدة البيانات السحابية مفعّلة: أي إضافة أو إنقاص يعمل على كل الهواتف';
             } else {
                 banner.style.background = '#fff3bf';
                 banner.style.color = '#856404';
@@ -1403,13 +1459,13 @@
             const clientObj = {
                 username,
                 password,
-                tryAmount: document.getElementById('editTryAmount').value || "0",
+                tryAmount: String(document.getElementById('editTryAmount').value || "0"),
                 tryType: document.getElementById('editTryType').value,
-                usdAmount: document.getElementById('editUsdAmount').value || "0",
+                usdAmount: String(document.getElementById('editUsdAmount').value || "0"),
                 usdType: document.getElementById('editUsdType').value,
-                eurAmount: document.getElementById('editEurAmount').value || "0",
+                eurAmount: String(document.getElementById('editEurAmount').value || "0"),
                 eurType: document.getElementById('editEurType').value,
-                mqAmount: document.getElementById('editMqAmount').value || "0",
+                mqAmount: String(document.getElementById('editMqAmount').value || "0"),
                 mqType: document.getElementById('editMqType').value
             };
 
