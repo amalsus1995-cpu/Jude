@@ -647,6 +647,15 @@
             cursor: pointer;
         }
 
+        .sync-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
         .balance-edit-row {
             display: grid;
             grid-template-columns: 1fr 105px;
@@ -802,7 +811,7 @@
         </div>
     </div>
 
-    <!-- لوحة تحكم المدير -->
+    <!-- لوحة تحكم المدير: إضافة عميل + إضافة/تعديل رصيد -->
     <div id="adminModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
@@ -810,17 +819,19 @@
                 <button class="close-modal" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
+            <div id="syncStatusBanner" class="sync-badge"></div>
+
             <form id="clientForm" onsubmit="saveClientAccount(event)">
                 <input type="hidden" id="editingIndex" value="-1">
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
                     <div>
                         <label class="form-label">اسم المستخدم للعميل</label>
-                        <input type="text" id="clientUser" class="form-control" placeholder="عربي / انجليزي / أرقام" required>
+                        <input type="text" id="clientUser" class="form-control" placeholder="اسم العميل" required>
                     </div>
                     <div>
-                        <label class="form-label">كلمة السر (أرقام فقط)</label>
-                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 123 أو 55" required>
+                        <label class="form-label">كلمة السر (أرقام)</label>
+                        <input type="text" inputmode="numeric" id="clientPass" class="form-control" placeholder="مثال: 123" required>
                     </div>
                 </div>
 
@@ -880,7 +891,7 @@
             </form>
 
             <div class="client-list-box">
-                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون حالياً:</label>
+                <label class="form-label" style="margin-bottom: 8px;">العملاء المسجلون في قاعدة البيانات:</label>
                 <div id="clientsListContainer"></div>
             </div>
         </div>
@@ -1162,15 +1173,11 @@
     </nav>
 
     <script>
-        // ضع رابط Firebase Realtime Database هنا لكي يعمل أي عميل تضيفه من أي هاتف في العالم
-        // مثال: "https://judi-transfer-default-rtdb.firebaseio.com"
-        const FIREBASE_DB_URL = "";
+        const FIREBASE_DB_URL = "https://guddee-35739-default-rtdb.firebaseio.com";
 
-        // بيانات دخول المدير
         const ADMIN_USER = "admin";
         const ADMIN_PASS = "1234";
 
-        // العملاء الافتراضيون (يظهرون على كل الهواتف مباشرة حتى بدون Firebase)
         const initialClients = [
             {
                 username: "عميل1",
@@ -1182,7 +1189,6 @@
             }
         ];
 
-        // تحويل الأرقام العربية والفارسية إلى إنجليزية وتنظيف الفراغات
         function normalizeDigits(str) {
             return String(str || '')
                 .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
@@ -1191,51 +1197,45 @@
         }
 
         function normalizeUsername(str) {
-            return String(str || '').trim();
+            return String(str || '').trim().replace(/\s+/g, ' ');
         }
 
         function isCloudEnabled() {
-            return FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith("https://");
+            return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.trim().startsWith("https://"));
         }
 
         async function fetchClientsFromStorage() {
-            let baseList = initialClients;
-            const stored = localStorage.getItem('judi_clients_db');
-            if (stored) {
-                try {
-                    const parsed = JSON.parse(stored);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        baseList = parsed;
-                    }
-                } catch (e) {}
-            }
-
             if (isCloudEnabled()) {
                 try {
                     const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-                    const res = await fetch(`${cleanUrl}/clients.json`);
+                    const res = await fetch(`${cleanUrl}/clients.json?t=${Date.now()}`);
                     if (res.ok) {
                         const data = await res.json();
                         if (data) {
                             const cloudList = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                            if (cloudList.length > 0) {
-                                localStorage.setItem('judi_clients_db', JSON.stringify(cloudList));
-                                return cloudList;
-                            }
+                            localStorage.setItem('judi_clients_db', JSON.stringify(cloudList));
+                            return cloudList;
                         } else {
-                            await pushClientsToStorage(baseList);
-                            return baseList;
+                            await pushClientsToStorage(initialClients);
+                            return initialClients;
                         }
                     }
                 } catch (err) {
-                    console.warn('Cloud sync fallback:', err);
+                    console.warn('Cloud fetch error:', err);
                 }
             }
 
+            const stored = localStorage.getItem('judi_clients_db');
             if (!stored) {
                 localStorage.setItem('judi_clients_db', JSON.stringify(initialClients));
+                return initialClients;
             }
-            return baseList;
+            try {
+                const parsed = JSON.parse(stored);
+                return Array.isArray(parsed) ? parsed : initialClients;
+            } catch (e) {
+                return initialClients;
+            }
         }
 
         async function pushClientsToStorage(list) {
@@ -1243,15 +1243,18 @@
             if (isCloudEnabled()) {
                 try {
                     const cleanUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-                    await fetch(`${cleanUrl}/clients.json`, {
+                    const res = await fetch(`${cleanUrl}/clients.json`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(list)
                     });
+                    return res.ok;
                 } catch (err) {
-                    console.warn('Cloud push failed:', err);
+                    console.warn('Cloud push error:', err);
+                    return false;
                 }
             }
+            return false;
         }
 
         document.getElementById('loginPassword').addEventListener('input', function() {
@@ -1278,7 +1281,7 @@
             btn.disabled = true;
             errBox.style.display = 'none';
 
-            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+            if (user === normalizeUsername(ADMIN_USER) && pass === normalizeDigits(ADMIN_PASS)) {
                 const session = { role: 'admin', username: ADMIN_USER };
                 localStorage.setItem('judi_current_session', JSON.stringify(session));
                 await applySession(session);
@@ -1350,8 +1353,22 @@
             document.getElementById('card-mq').classList.toggle('is-for-you', data.mqType === 'لكم');
         }
 
+        function updateSyncBanner() {
+            const banner = document.getElementById('syncStatusBanner');
+            if (isCloudEnabled()) {
+                banner.style.background = '#d3f9d8';
+                banner.style.color = '#2b8a3e';
+                banner.textContent = '✓ قاعدة البيانات السحابية مفعّلة: أي عميل أو رصيد تضيفه يعمل على كل الهواتف';
+            } else {
+                banner.style.background = '#fff3bf';
+                banner.style.color = '#856404';
+                banner.textContent = '⚠ ضع رابط Firebase داخل FIREBASE_DB_URL ليعمل على كل الهواتف';
+            }
+        }
+
         async function openAdminModal() {
             resetClientForm();
+            updateSyncBanner();
             await renderClientsList();
             document.getElementById('adminModal').classList.add('open');
         }
@@ -1408,11 +1425,11 @@
                 }
             }
 
-            await pushClientsToStorage(clients);
+            const synced = await pushClientsToStorage(clients);
             applyBalancesToUI(clientObj);
             await renderClientsList();
             resetClientForm();
-            showToast(isCloudEnabled() ? `تم حفظ (${username}) في السحابة ✓` : `تم حفظ (${username}) محلياً ✓`);
+            showToast(synced ? `تم حفظ (${username}) وأرصدته في قاعدة البيانات ✓` : `تم حفظ (${username}) محلياً`);
         }
 
         async function editClient(idx) {
